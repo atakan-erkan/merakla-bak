@@ -1,0 +1,9 @@
+parts/
+*.tmp.mp4
+episodes/*/v.mp4
+episodes/*/v2.mp4
+episodes/*/voice.wav
+episodes/*/video.mp4
+episodes/*/p*.png
+episodes/*/sheet.png
+__pycache__/
