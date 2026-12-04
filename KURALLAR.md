@@ -32,6 +32,15 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 10. `yayin-takvimi.json` içine kaydı ekle (tarih, slot, konu, başlık, video_id), commit + push.
 11. Kullanıcıya kısa bir mesaj: hangi video, hangi saatte, YouTube bağlantısı.
 
+## İzlenme için kalite kuralları
+- **Konu seçimi:** İnsanların gerçekten merak edip arattığı "Neden...?" / "Nasıl...?" soruları. Şaşırtıcı bir gerçeği olan konuları seç (ör. "Ahtapotun 3 kalbi var"). Sıkıcı ansiklopedi bilgisi değil.
+- **İlk 2 saniye:** İlk cümle şaşırtıcı bir iddia veya soru olmalı. "Merhaba", "bugün" gibi girişler yasak. Kanal adı başta söylenmez.
+- **Ritim:** Ekranda her 2-3 saniyede bir şey değişsin (yeni şekil, sayaç, büyüme, hareket). Statik ekran yok.
+- **Süre:** 25-40 saniye. Kısa olan sonuna kadar izlenir.
+- **Kapanış:** Son cümle merakı kapatır, ardından tek bir çağrı: "Mercekle Bak'ı takip et."
+- **Başlık:** Merak boşluğu bırakan soru + somut detay ("Ahtapotun neden 3 kalbi var?"). Abartılı tık tuzağı ve doğru olmayan vaat yok.
+- Kanal açıklamasında vaat edilen konular önce gelsin: "Gökyüzü neden mavi?", "Kediler neden mırlar?".
+
 ## Yükleme yedeği
 Windsor "daily YouTube upload capacity is used up" derse (kapasite her gün 11:00 İstanbul'da sıfırlanır): Buffer'da YouTube kanalı bağlıysa (`get_account` → org `6b130e3915956bd262172674` → `list_channels`) `create_post` ile yükle: `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt`: slot saati, `assets: [{"video": {"url": <raw url>}}]`, `metadata.youtube`: `{"type": "short", "title": ..., "categoryId": "27", "madeForKids": false}`. Buffer da yoksa dur ve kullanıcıya bildir; video depoda hazır kalır.
 
