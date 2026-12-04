@@ -1,4 +1,20 @@
 [
-  {"no": "001", "tarih": "2026-12-04", "slot": "manuel", "konu": "Kanal tanıtımı", "baslik": "Mercekle Bak'a hoş geldin: Her gün 2 kısa video", "video": "videos/001-hos-geldin.mp4", "video_id": null},
-  {"no": "002", "tarih": "2026-12-05", "slot": "12:30", "konu": "Bal neden bozulmaz", "baslik": "Bal neden hiç bozulmaz? 3.000 yıllık bal", "video": "videos/002-bal-neden-bozulmaz.mp4", "video_id": null}
+ {
+  "no": "001",
+  "tarih": "2026-12-04",
+  "slot": "beklemede",
+  "konu": "Kanal tanıtımı",
+  "baslik": "Mercekle Bak'a hoş geldin: Her gün 2 kısa video",
+  "video": "videos/001-hos-geldin.mp4",
+  "video_id": null
+ },
+ {
+  "no": "002",
+  "tarih": "2026-12-05",
+  "slot": "12:30",
+  "konu": "Bal neden bozulmaz",
+  "baslik": "Bal neden hiç bozulmaz? 3.000 yıllık bal",
+  "video": "videos/002-bal-neden-bozulmaz.mp4",
+  "video_id": null
+ }
 ]

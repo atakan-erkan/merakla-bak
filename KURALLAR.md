@@ -9,7 +9,10 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 - Format: dikey 1080x1920, 30 fps, 25-45 saniye, yüzsüz animasyon + seslendirme.
 
 ## Bir görev çalıştığında
-1. `yayin-takvimi.json` dosyasını oku. Bu slot (tarih + saat) zaten doluysa hiçbir şey yapma ve dur.
+1. `yayin-takvimi.json` dosyasını oku.
+   - Bu slot (tarih + saat) için `video_id` dolu bir kayıt varsa hiçbir şey yapma ve dur.
+   - Bu slot için kayıt var, video dosyası var ama `video_id` boşsa: yeni video üretme, sadece 9. adımdaki yüklemeyi yap.
+   - `slot` değeri `"ilk-firsat"` olan ve `video_id` boş kayıtları da bu çalışmada hemen `public` olarak yükle.
 2. Konu seç. `yayin-takvimi.json` içindeki eski konuları tekrar etme. Kanal açıklamasında vaat edilen konular önce: "Gökyüzü neden mavi?", "Kediler neden mırlar?".
 3. **Bilgiyi doğrula:** her sayı ve iddia için web araması yap, en az bir güvenilir kaynakla doğrula. Doğrulanamayan iddiayı kullanma. Sayı uydurma.
 4. Senaryo: 5 sahne. Sahne 1 bir merak sorusu ile başlar (hook), sahne 2-4 cevap, sahne 5 kısa kapanış + "Her gün yeni bir bilgi için Mercekle Bak'ı takip et." Her sahne 1-2 kısa cümle.
@@ -28,6 +31,9 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - Slot saatinden önce çalışıyorsan: `privacy_status: "private"`, `publish_at`: slot saati (ör. `2026-12-06T12:30:00+03:00`). Değilse `public`.
 10. `yayin-takvimi.json` içine kaydı ekle (tarih, slot, konu, başlık, video_id), commit + push.
 11. Kullanıcıya kısa bir mesaj: hangi video, hangi saatte, YouTube bağlantısı.
+
+## Yükleme yedeği
+Windsor "daily YouTube upload capacity is used up" derse (kapasite her gün 11:00 İstanbul'da sıfırlanır): Buffer'da YouTube kanalı bağlıysa (`get_account` → org `6b130e3915956bd262172674` → `list_channels`) `create_post` ile yükle: `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt`: slot saati, `assets: [{"video": {"url": <raw url>}}]`, `metadata.youtube`: `{"type": "short", "title": ..., "categoryId": "27", "madeForKids": false}`. Buffer da yoksa dur ve kullanıcıya bildir; video depoda hazır kalır.
 
 ## Hata olursa
 - Speko, Windsor veya GitHub hata verirse bir kez yeniden dene. Yine olmazsa videoyu yüklemeden dur ve kullanıcıya neyin çalışmadığını bildir.
