@@ -23,7 +23,7 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 6. Video: `episodes/002-bal-neden-bozulmaz/make.py` örneğini kopyala ve konuya göre değiştir. Görsel kimlik sabit: koyu zemin (#15131C civarı), amber vurgu (#FFB300), Inter yazı tipi, üstte ilerleme çubuğu. Her sahneye konuya uygun animasyon çiz (konuyu anlatan basit şekiller, sayaçlar, grafikler). Sahne süresi = ses süresi + 0.65 sn. Çalıştır: `python3 episodes/<NNN-konu>/make.py`.
 7. Önizleme karelerini (`make.py preview`) görüp yazı taşması / üst üste binme var mı kontrol et; varsa düzelt.
 8. `episodes/<NNN-konu>/video.mp4` → `videos/<NNN-konu>.mp4` kopyala. Commit + push (main).
-9. YouTube'a yükle: Windsor.ai `execute_action`, connector `youtube`, hesap `154300`, action `upload_video`:
+9. YouTube'a yükle: Windsor.ai `execute_action`, connector `youtube`, hesap `154556` (merceklebak@gmail.com), action `upload_video`:
    - `video_url`: `https://raw.githubusercontent.com/atakan-erkan/merakla-bak/main/videos/<NNN-konu>.mp4`
    - `title`: ≤ 60 karakter, merak uyandıran soru + somut detay. `#shorts` ekleme (açıklamaya koy).
    - `description`: 2-3 cümle özet + `#shorts #mercekle_bak` + 2-3 konu etiketi.
