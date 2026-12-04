@@ -1,12 +1,12 @@
 [
  {
   "no": "001",
-  "tarih": "2026-12-05",
-  "slot": "ilk-firsat",
+  "tarih": "2026-12-04",
+  "slot": "manuel",
   "konu": "Kanal tanıtımı",
   "baslik": "Mercekle Bak'a hoş geldin: Her gün 2 kısa video",
   "video": "videos/001-hos-geldin.mp4",
-  "video_id": null
+  "video_id": "manuel-yuklendi"
  },
  {
   "no": "002",
