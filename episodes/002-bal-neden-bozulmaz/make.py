@@ -10,7 +10,7 @@ AMBER, HONEY, HONEY_D = (255, 179, 0), (240, 150, 10), (196, 110, 0)
 WHITE, GREY, INK = (245, 245, 245), (200, 198, 210), (21, 19, 28)
 
 SCENES = [
-    dict(d=4.5, tag="", big="3.000 yıllık bal", body="Mısır mezarlarında bulundu…\nve hâlâ bozulmamıştı.", q="Peki bal neden hiç bozulmaz?", art="jar"),
+    dict(d=4.5, tag="", big="Binlerce yıllık bal", body="Mısır mezarlarında bulundu…\nve hâlâ bozulmamıştı.", q="Peki bal neden hiç bozulmaz?", art="jar"),
     dict(d=5.0, tag="SEBEP 1", big="Neredeyse susuz", body="Balın sadece yaklaşık %17'si su.\nBakteriler bu kadar kuru\nbir ortamda çoğalamaz.", art="water"),
     dict(d=5.0, tag="SEBEP 2", big="Fazla ekşi", body="Balın pH'ı ortalama 3,9.\nÇoğu mikrop bu asitliğe\ndayanamaz.", art="ph"),
     dict(d=5.0, tag="SEBEP 3", big="Gizli dezenfektan", body="Arıların eklediği bir enzim,\nbalda az miktarda\nhidrojen peroksit üretir.", art="bee"),
@@ -125,7 +125,7 @@ def art(d, s, t):
     kind = s["art"]
     if kind == "jar":
         pyramids(d, a)
-        jar(d, 540, 1120 + (1 - a) * 200, t, label="3000+")
+        jar(d, 540, 1120 + (1 - a) * 200, t, label="BAL")
         for i in range(3):
             bx, by = bee_path(t, 540, 1080, 380, 160, 1.6, i * 2.1)
             bee(d, bx, by, t + i, 0.9)
