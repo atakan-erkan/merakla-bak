@@ -5,7 +5,7 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 ## Kanal
 - Ad: **Mercekle Bak** · Slogan: "Merak ettiğin her şey, yakından."
 - Dil: Türkçe. Konu: genel bilgi (bilim, tarih, doğa, uzay, gündelik hayat, insan bedeni, hayvanlar...).
-- Yayın: her gün 12:30 ve 20:00 (Europe/Istanbul).
+- Yayın: günde **1 video**, her gün 20:00 (Europe/Istanbul). (7 Aralık 2026'ya kadar 12:30 ve 20:00 olmak üzere günde 2 videoydu.)
 - Format: dikey 1080x1920, 30 fps, 25-45 saniye, yüzsüz animasyon + seslendirme.
 
 ## Bir görev çalıştığında
@@ -15,12 +15,12 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - `slot` değeri `"ilk-firsat"` olan ve `video_id` boş kayıtları da bu çalışmada hemen `public` olarak yükle.
 2. **Format ve konu seç.**
    - Format sırayla döner (aşağıdaki "Formatlar" tablosu): `yayin-takvimi.json` içinde `format` alanı olan en son kaydın formatından sonraki formatı kullan (son format `tahmin` ise başa, `neden`e dön). Seçtiğin formatı kayda `format` olarak yaz.
-   - Konuyu formata uygun seç. Takvimdeki eski konuları tekrar etme; aynı günün diğer slotuyla farklı konu seç.
+   - Konuyu formata uygun seç. Takvimdeki eski konuları tekrar etme; yakın zamanda işlenen konulara benzemeyen bir konu seç.
 3. **Bilgiyi doğrula:** her sayı ve iddia için web araması yap, en az bir güvenilir kaynakla doğrula. Doğrulanamayan iddiayı kullanma. Sayı uydurma.
 4. Senaryo: 5 sahne (s0-s4), her sahne 1-2 kısa cümle, toplam 25-40 sn.
    - **s0 (kanca):** Formatın kanca kalıbıyla başlar. İlk virgüle/noktaya kadar olan ilk 2-4 kelime tek başına merak uyandırmalı, çünkü ilk karede altyazı olarak yalnız onlar görünür. Ayrıca ekranın üstünde sabit duracak kısa bir `hook` sorusu yaz (en fazla 2 satır, ör. "Soğan seni\nneden ağlatır?").
    - **s1-s3:** Cevap, her sahnede tek yeni bilgi.
-   - **s4 (kapanış + döngü):** Sırasıyla (1) merakı kapatan cümle, (2) "Her gün iki yeni soru için Mercekle Bak'ı takip et.", (3) videonun ilk cümlesine bağlanan kısa bir köprü cümlesi. Video bitip başa döndüğünde konuşma devam ediyormuş gibi olmalı (ör. son: "...bir dahaki sefere hatırla:" → başa dönünce "Soğan, sen onu kesene kadar..."). Köprü doğal değilse zorlamadan (1) ve (2) ile bitir.
+   - **s4 (kapanış + döngü):** Sırasıyla (1) merakı kapatan cümle, (2) "Her gün yeni bir soru için Mercekle Bak'ı takip et.", (3) videonun ilk cümlesine bağlanan kısa bir köprü cümlesi. Video bitip başa döndüğünde konuşma devam ediyormuş gibi olmalı (ör. son: "...bir dahaki sefere hatırla:" → başa dönünce "Soğan, sen onu kesene kadar..."). Köprü doğal değilse zorlamadan (1) ve (2) ile bitir.
 5. Seslendirme: Speko `audio.synthesize`, her sahne ayrı dosya →
    `episodes/<NNN-konu>/vo/s0.wav ... s4.wav`
    - body: `{"text": ..., "intent": {"language": "tr", "optimizeFor": "balanced"}, "voice": "39f753ef-b0eb-41cd-aa53-2f3c284f948f", "constraints": {"allowedProviders": {"tts": ["cartesia"]}}}` (ses: Emre)
@@ -36,7 +36,7 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - `title`: ≤ 60 karakter, merak uyandıran soru + somut detay. `#shorts` ekleme (açıklamaya koy).
    - `description`: 2-3 cümle özet + izleyiciye yorum yazdıracak tek bir soru (ör. "Sen soğanı nasıl doğruyorsun? Yorumlara yaz.") + `#shorts #mercekle_bak` + 2-3 konu etiketi.
    - `made_for_kids`: false, `category_id`: "27" (Eğitim)
-   - Slot saatinden önce çalışıyorsan: `privacy_status: "private"`, `publish_at`: slot saati (ör. `2026-12-06T12:30:00+03:00`). Değilse `public`.
+   - Slot saatinden önce çalışıyorsan: `privacy_status: "private"`, `publish_at`: slot saati (ör. `2026-12-08T20:00:00+03:00`). Değilse `public`.
 10. `yayin-takvimi.json` içine kaydı ekle (no, tarih, slot, konu, format, baslik, video, video_id), commit + push.
 11. Kullanıcıya kısa bir mesaj: hangi video, hangi saatte, YouTube bağlantısı.
 
@@ -58,7 +58,7 @@ Her video bir deney: hangi formatın daha çok izlendiğini görmek için format
 - **Altyazı:** Ekrandaki ana yazı, sesle eşzamanlı ilerleyen büyük altyazıdır (şablon otomatik yapar). İzleyici sesi beklemeden okuyup geçmesin diye paragraf metin yok.
 - **Ritim:** Ekranda her 2-3 saniyede bir şey değişsin (yeni şekil, sayaç, büyüme, hareket). Statik ekran yok.
 - **Süre:** 25-40 saniye. Kısa olan sonuna kadar izlenir.
-- **Kapanış ve döngü:** Merakı kapat, tek çağrı ("Her gün iki yeni soru için Mercekle Bak'ı takip et."), sonra mümkünse ilk cümleye bağlanan köprü. Sonda müzik kısılmaz, son kare beklemez: video başa döndüğünde kesintisiz hissettirmeli (tekrar izlenme güçlü bir sinyal).
+- **Kapanış ve döngü:** Merakı kapat, tek çağrı ("Her gün yeni bir soru için Mercekle Bak'ı takip et."), sonra mümkünse ilk cümleye bağlanan köprü. Sonda müzik kısılmaz, son kare beklemez: video başa döndüğünde kesintisiz hissettirmeli (tekrar izlenme güçlü bir sinyal).
 - **Başlık:** Merak boşluğu bırakan soru + somut detay ("Ahtapotun neden 3 kalbi var?"). Abartılı tık tuzağı ve doğru olmayan vaat yok.
 - Başlıklar formatla birlikte değişsin; art arda hepsi "X neden Y?" olmasın.
 
