@@ -13,6 +13,7 @@
   "tarih": "2026-12-05",
   "slot": "12:30",
   "konu": "Bal neden bozulmaz",
+  "format": "neden",
   "baslik": "Bal neden hiç bozulmaz? Binlerce yıllık bal",
   "video": "videos/002-bal-neden-bozulmaz.mp4",
   "video_id": "2O5_rnhl07o"
@@ -22,6 +23,7 @@
   "tarih": "2026-12-05",
   "slot": "20:00",
   "konu": "Gökyüzü neden mavi",
+  "format": "neden",
   "baslik": "Gökyüzü neden mavi, neden mor değil?",
   "video": "videos/003-gokyuzu-neden-mavi.mp4",
   "video_id": "yeEyRv1skcI"
@@ -31,6 +33,7 @@
   "tarih": "2026-12-06",
   "slot": "12:30",
   "konu": "Kediler neden mırlar",
+  "format": "neden",
   "baslik": "Kediler neden mırlar? Veterinerde bile mırlıyorlar",
   "video": "videos/004-kediler-neden-mirlar.mp4",
   "video_id": "KzrrBuMuxAk"
@@ -40,6 +43,7 @@
   "tarih": "2026-12-06",
   "slot": "20:00",
   "konu": "Ahtapotun neden üç kalbi var",
+  "format": "neden",
   "baslik": "Ahtapotun neden 3 kalbi var? Kanı da mavi",
   "video": "videos/005-ahtapotun-uc-kalbi.mp4",
   "video_id": "IzqP9OeVlx0"
@@ -49,6 +53,7 @@
   "tarih": "2026-12-07",
   "slot": "12:30",
   "konu": "Flamingolar neden pembe",
+  "format": "neden",
   "baslik": "Flamingolar neden pembe? Yavruları gri doğuyor",
   "video": "videos/006-flamingolar-neden-pembe.mp4",
   "video_id": "7IG21cs0kB4"
@@ -58,6 +63,7 @@
   "tarih": "2026-12-07",
   "slot": "20:00",
   "konu": "Soğan neden ağlatır",
+  "format": "neden",
   "baslik": "Soğan neden ağlatır? Kesene kadar o gaz yok",
   "video": "videos/007-sogan-neden-aglatir.mp4",
   "video_id": "Jb19dk6Bg0Q"

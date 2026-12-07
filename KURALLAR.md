@@ -13,33 +13,54 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - Bu slot (tarih + saat) için `video_id` dolu bir kayıt varsa hiçbir şey yapma ve dur.
    - Bu slot için kayıt var, video dosyası var ama `video_id` boşsa: yeni video üretme, sadece 9. adımdaki yüklemeyi yap.
    - `slot` değeri `"ilk-firsat"` olan ve `video_id` boş kayıtları da bu çalışmada hemen `public` olarak yükle.
-2. Konu seç. `yayin-takvimi.json` içindeki eski konuları tekrar etme. Kanal açıklamasında vaat edilen konular önce: "Gökyüzü neden mavi?", "Kediler neden mırlar?".
+2. **Format ve konu seç.**
+   - Format sırayla döner (aşağıdaki "Formatlar" tablosu): `yayin-takvimi.json` içinde `format` alanı olan en son kaydın formatından sonraki formatı kullan (son format `tahmin` ise başa, `neden`e dön). Seçtiğin formatı kayda `format` olarak yaz.
+   - Konuyu formata uygun seç. Takvimdeki eski konuları tekrar etme; aynı günün diğer slotuyla farklı konu seç.
 3. **Bilgiyi doğrula:** her sayı ve iddia için web araması yap, en az bir güvenilir kaynakla doğrula. Doğrulanamayan iddiayı kullanma. Sayı uydurma.
-4. Senaryo: 5 sahne. Sahne 1 bir merak sorusu ile başlar (hook), sahne 2-4 cevap, sahne 5 kısa kapanış + "Her gün yeni bir bilgi için Mercekle Bak'ı takip et." Her sahne 1-2 kısa cümle.
+4. Senaryo: 5 sahne (s0-s4), her sahne 1-2 kısa cümle, toplam 25-40 sn.
+   - **s0 (kanca):** Formatın kanca kalıbıyla başlar. İlk virgüle/noktaya kadar olan ilk 2-4 kelime tek başına merak uyandırmalı, çünkü ilk karede altyazı olarak yalnız onlar görünür. Ayrıca ekranın üstünde sabit duracak kısa bir `hook` sorusu yaz (en fazla 2 satır, ör. "Soğan seni\nneden ağlatır?").
+   - **s1-s3:** Cevap, her sahnede tek yeni bilgi.
+   - **s4 (kapanış + döngü):** Sırasıyla (1) merakı kapatan cümle, (2) "Her gün iki yeni soru için Mercekle Bak'ı takip et.", (3) videonun ilk cümlesine bağlanan kısa bir köprü cümlesi. Video bitip başa döndüğünde konuşma devam ediyormuş gibi olmalı (ör. son: "...bir dahaki sefere hatırla:" → başa dönünce "Soğan, sen onu kesene kadar..."). Köprü doğal değilse zorlamadan (1) ve (2) ile bitir.
 5. Seslendirme: Speko `audio.synthesize`, her sahne ayrı dosya →
    `episodes/<NNN-konu>/vo/s0.wav ... s4.wav`
    - body: `{"text": ..., "intent": {"language": "tr", "optimizeFor": "balanced"}, "voice": "39f753ef-b0eb-41cd-aa53-2f3c284f948f", "constraints": {"allowedProviders": {"tts": ["cartesia"]}}}` (ses: Emre)
    - Sayıları ve kısaltmaları okunduğu gibi yaz ("pH" → "pe ha", "%17" → "yüzde on yedi").
-6. Video: `episodes/002-bal-neden-bozulmaz/make.py` örneğini kopyala ve konuya göre değiştir. Görsel kimlik sabit: koyu zemin (#15131C civarı), amber vurgu (#FFB300), Inter yazı tipi, üstte ilerleme çubuğu. Her sahneye konuya uygun animasyon çiz (konuyu anlatan basit şekiller, sayaçlar, grafikler). Sahne süresi = ses süresi + 0.65 sn. Çalıştır: `python3 episodes/<NNN-konu>/make.py`.
-7. Önizleme karelerini (`make.py preview`) görüp yazı taşması / üst üste binme var mı kontrol et; varsa düzelt.
+6. Video: **`sablon/make.py`** dosyasını `episodes/<NNN-konu>/make.py` olarak kopyala (eski bölümlerin make.py'lerini örnek alma; onlarda altyazı yok). Yalnızca iki yeri değiştir:
+   - `SCENES`: her sahnenin `say` metni o sahnenin seslendirme metniyle **birebir aynı** olmalı (altyazı zamanlaması buradan, sesteki duraklamalara göre otomatik çıkar). Ekranda farklı yazım gerekiyorsa (`yüzde on yedi` → `%17`) `show` ile ver; kelime sayısı aynı kalmalı. s0'a `hook`, s4'e `cta=True`.
+   - "BÖLÜME ÖZEL ÇİZİMLER": konuya uygun animasyonlar (basit şekiller, sayaçlar, grafikler), çizim alanı y 960-1780. Ekranda paragraf metni yok; yazı = sesle eşzamanlı altyazı + en fazla kısa etiketler.
+   - Motor kısmına dokunma (görsel kimlik, ilerleme çubuğu, altyazı, sahne süresi, döngüye uygun ses miksajı orada). Çalıştır: `python3 episodes/<NNN-konu>/make.py`.
+7. Önizleme: `python3 episodes/<NNN-konu>/make.py preview` → `sheet.png`'ye bak. **İlk kare (p0, t=0)** boş olmamalı: hook sorusu + görsel + ilk altyazı görünmeli. Yazı taşması / üst üste binme varsa düzelt.
 8. `episodes/<NNN-konu>/video.mp4` → `videos/<NNN-konu>.mp4` kopyala. Commit + push (main).
 9. YouTube'a yükle: Windsor.ai `execute_action`, connector `youtube`, hesap `154556` (merceklebak@gmail.com), action `upload_video`:
    - `video_url`: `https://raw.githubusercontent.com/atakan-erkan/merakla-bak/main/videos/<NNN-konu>.mp4`
    - `title`: ≤ 60 karakter, merak uyandıran soru + somut detay. `#shorts` ekleme (açıklamaya koy).
-   - `description`: 2-3 cümle özet + `#shorts #mercekle_bak` + 2-3 konu etiketi.
+   - `description`: 2-3 cümle özet + izleyiciye yorum yazdıracak tek bir soru (ör. "Sen soğanı nasıl doğruyorsun? Yorumlara yaz.") + `#shorts #mercekle_bak` + 2-3 konu etiketi.
    - `made_for_kids`: false, `category_id`: "27" (Eğitim)
    - Slot saatinden önce çalışıyorsan: `privacy_status: "private"`, `publish_at`: slot saati (ör. `2026-12-06T12:30:00+03:00`). Değilse `public`.
-10. `yayin-takvimi.json` içine kaydı ekle (tarih, slot, konu, başlık, video_id), commit + push.
+10. `yayin-takvimi.json` içine kaydı ekle (no, tarih, slot, konu, format, baslik, video, video_id), commit + push.
 11. Kullanıcıya kısa bir mesaj: hangi video, hangi saatte, YouTube bağlantısı.
 
+## Formatlar (sırayla döner)
+Her video bir deney: hangi formatın daha çok izlendiğini görmek için formatlar sırayla döner. Her formatta bilgi doğrulaması kuralı aynen geçerli.
+
+| `format` | Kanca kalıbı (s0) | Başlık kalıbı | Örnek |
+|---|---|---|---|
+| `neden` | Şaşırtıcı gerçek + soru | "X neden Y? + somut detay" | "Soğan neden ağlatır? Kesene kadar o gaz yok" |
+| `bilmiyordun` | Yaygın inanışı çürüten ya da şaşırtan doğrulanmış iddia ("X aslında Y.") | İddia + merak boşluğu | "Arılar dans ederek yol tarif ediyor" |
+| `karsilastirma` | "X mi, Y mi?" iki seçenek ekranda; cevap s3'te | "X mi Y mi? + detay" | "Fil mi daha ağır, mavi balina mı?" |
+| `tahmin` | "3 saniyede tahmin et: ...?" 2-3 seçenek ekranda, s1'de geri sayım; cevap s2'de | "Tahmin et: ...?" | "Tahmin et: Bir arının kaç gözü var?" |
+
+(Örnek başlıklar yalnızca kalıbı gösterir; içerik yine web aramasıyla doğrulanmalı.)
+
 ## İzlenme için kalite kuralları
-- **Konu seçimi:** İnsanların gerçekten merak edip arattığı "Neden...?" / "Nasıl...?" soruları. Şaşırtıcı bir gerçeği olan konuları seç (ör. "Ahtapotun 3 kalbi var"). Sıkıcı ansiklopedi bilgisi değil.
-- **İlk 2 saniye:** İlk cümle şaşırtıcı bir iddia veya soru olmalı. "Merhaba", "bugün" gibi girişler yasak. Kanal adı başta söylenmez.
+- **Konu seçimi:** İnsanların gerçekten merak edip arattığı sorular. Şaşırtıcı bir gerçeği olan konuları seç (ör. "Ahtapotun 3 kalbi var"). Sıkıcı ansiklopedi bilgisi değil.
+- **İlk kare ve ilk 2 saniye:** Kaydırma kararı ilk saniyede verilir. İlk kare hareketli bir görsel, `hook` sorusu ve ilk altyazıyla açılır; boş ekran, fade-in veya başlık kartı yok. İlk cümle şaşırtıcı bir iddia veya soru olmalı. "Merhaba", "bugün" gibi girişler yasak. Kanal adı başta söylenmez.
+- **Altyazı:** Ekrandaki ana yazı, sesle eşzamanlı ilerleyen büyük altyazıdır (şablon otomatik yapar). İzleyici sesi beklemeden okuyup geçmesin diye paragraf metin yok.
 - **Ritim:** Ekranda her 2-3 saniyede bir şey değişsin (yeni şekil, sayaç, büyüme, hareket). Statik ekran yok.
 - **Süre:** 25-40 saniye. Kısa olan sonuna kadar izlenir.
-- **Kapanış:** Son cümle merakı kapatır, ardından tek bir çağrı: "Mercekle Bak'ı takip et."
+- **Kapanış ve döngü:** Merakı kapat, tek çağrı ("Her gün iki yeni soru için Mercekle Bak'ı takip et."), sonra mümkünse ilk cümleye bağlanan köprü. Sonda müzik kısılmaz, son kare beklemez: video başa döndüğünde kesintisiz hissettirmeli (tekrar izlenme güçlü bir sinyal).
 - **Başlık:** Merak boşluğu bırakan soru + somut detay ("Ahtapotun neden 3 kalbi var?"). Abartılı tık tuzağı ve doğru olmayan vaat yok.
-- Kanal açıklamasında vaat edilen konular önce gelsin: "Gökyüzü neden mavi?", "Kediler neden mırlar?".
+- Başlıklar formatla birlikte değişsin; art arda hepsi "X neden Y?" olmasın.
 
 ## Yükleme yedeği
 Windsor "daily YouTube upload capacity is used up" derse (kapasite her gün 11:00 İstanbul'da sıfırlanır): Buffer'da YouTube kanalı bağlıysa (`get_account` → org `6b130e3915956bd262172674` → `list_channels`) `create_post` ile yükle: `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt`: slot saati, `assets: [{"video": {"url": <raw url>}}]`, `metadata.youtube`: `{"type": "short", "title": ..., "categoryId": "27", "madeForKids": false}`. Buffer da yoksa dur ve kullanıcıya bildir; video depoda hazır kalır.
