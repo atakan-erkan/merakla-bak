@@ -5,10 +5,11 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 ## Kanal
 - Ad: **Mercekle Bak** · Slogan: "Merak ettiğin her şey, yakından."
 - Dil: Türkçe. Konu: genel bilgi (bilim, tarih, doğa, uzay, gündelik hayat, insan bedeni, hayvanlar...).
-- Yayın: günde **1 video**, her gün 20:00 (Europe/Istanbul). (7 Aralık 2026'ya kadar 12:30 ve 20:00 olmak üzere günde 2 videoydu.)
+- Yayın: günde **1 video**, her gün 20:00 (Europe/Istanbul), aynı video hem YouTube Shorts hem Instagram Reels'te. (7 Aralık 2026'ya kadar YouTube'da 12:30 ve 20:00 olmak üzere günde 2 videoydu.)
+- İki ayrı zamanlanmış görev var: **üretim görevi** (öğleden sonra; videoyu üretir, YouTube'a 20:00'ye zamanlar) ve **Instagram görevi** (20:00 civarı; aynı videoyu Reels olarak paylaşır, çünkü Instagram ileri tarihli gönderiye izin vermiyor). Her görev aşağıda kendi bölümünü uygular.
 - Format: dikey 1080x1920, 30 fps, 25-45 saniye, yüzsüz animasyon + seslendirme.
 
-## Bir görev çalıştığında
+## Üretim görevi çalıştığında
 1. `yayin-takvimi.json` dosyasını oku.
    - Bu slot (tarih + saat) için `video_id` dolu bir kayıt varsa hiçbir şey yapma ve dur.
    - Bu slot için kayıt var, video dosyası var ama `video_id` boşsa: yeni video üretme, sadece 9. adımdaki yüklemeyi yap.
@@ -37,8 +38,21 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - `description`: 2-3 cümle özet + izleyiciye yorum yazdıracak tek bir soru (ör. "Sen soğanı nasıl doğruyorsun? Yorumlara yaz.") + `#shorts #mercekle_bak` + 2-3 konu etiketi.
    - `made_for_kids`: false, `category_id`: "27" (Eğitim)
    - Slot saatinden önce çalışıyorsan: `privacy_status: "private"`, `publish_at`: slot saati (ör. `2026-12-08T20:00:00+03:00`). Değilse `public`.
-10. `yayin-takvimi.json` içine kaydı ekle (no, tarih, slot, konu, format, baslik, video, video_id), commit + push.
+10. `yayin-takvimi.json` içine kaydı ekle (no, tarih, slot, konu, format, baslik, video, video_id, instagram_aciklama, instagram_media_id: ""), commit + push. `instagram_aciklama`yı Instagram bölümündeki kurala göre şimdi yaz; Instagram görevi onu kullanır.
 11. Kullanıcıya kısa bir mesaj: hangi video, hangi saatte, YouTube bağlantısı.
+
+## Instagram görevi çalıştığında
+1. Depoyu çek, `yayin-takvimi.json`'u oku. Bugünün tarihli, `video_id`'si dolu ve `instagram_media_id`'si boş kaydı bul.
+   - Yoksa (üretim başarısız olduysa ya da zaten paylaşıldıysa) hiçbir şey paylaşma; üretim başarısızsa kullanıcıya bildir.
+2. Windsor.ai **for Social Media** `execute_action`: connector `instagram`, hesap `17841409775315135` (merceklebak), action `create_video_post`:
+   - `video_url`: kaydın `video` dosyasının raw URL'si (`https://raw.githubusercontent.com/atakan-erkan/merakla-bak/main/<video>`)
+   - `caption`: kaydın `instagram_aciklama`sı
+   - `share_to_feed`: true
+   - Instagram hemen yayınlar; aynı kaydı iki kez paylaşma.
+3. Dönen media id'yi kaydın `instagram_media_id` alanına yaz, commit + push (main).
+4. Kullanıcıya kısa bir mesaj: hangi video Instagram'da paylaşıldı.
+
+**`instagram_aciklama` kuralı:** 1. satır başlık sorusu (+ en fazla 1 emoji); boş satır; videodaki bilginin 2-3 cümlelik özeti; boş satır; yorum sorusu ("... Yorumlara yaz 👇"); "Her gün yeni bir soru için takip et."; boş satır; en fazla 5 hashtag (Instagram sınırı), her zaman `#merceklebak` dahil. `#shorts` yok. En fazla 2.200 karakter.
 
 ## Formatlar (sırayla döner)
 Her video bir deney: hangi formatın daha çok izlendiğini görmek için formatlar sırayla döner. Her formatta bilgi doğrulaması kuralı aynen geçerli.
