@@ -61,6 +61,9 @@ Instagram API ileri tarihe zamanlama yapmıyor; video yüklendiği anda yayınla
 ## Yöntem
 YouTube skill paketindeki yöntemleri kullanabilirsin (anthropic-skills:yt-script kanca formülleri, yt-package başlık kontrolü, yt-seo açıklama/etiket, yt-chapters uzun video bölümleri).
 
+## Windsor yükleme sınırı
+Windsor'ın ücretsiz planı bu hesap için **günde 1 YouTube yüklemesi** veriyor (her gün 11:00 İstanbul'da / gece yarısı Pasifik'te sıfırlanır). Günlük Short bu hakkı kullanır. Çarşamba uzun video günü: uzun videoyu Windsor ile, o günün Short'unu Buffer ile yükle (Buffer'da kanal yoksa Short'u ertesi günün kaydına `slot: "ilk-firsat"` ile bırak ve kullanıcıya bildir). Instagram yüklemeleri bu sınıra dahil değil.
+
 ## Hata ve yedek
 - Speko, Windsor veya GitHub hata verirse bir kez yeniden dene. Yine olmazsa yüklemeden dur, video depoda hazır kalsın, kullanıcıya neyin çalışmadığını bildir.
 - Windsor "daily YouTube upload capacity is used up" derse (her gün 11:00 İstanbul'da sıfırlanır): Buffer'da Touchline Vault YouTube kanalı bağlıysa (`get_account` → org `6b130e3915956bd262172674` → `list_channels`) `create_post` ile yükle (`schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` slot saati, `assets: [{"video": {"url": <raw url>}}]`, `metadata.youtube: {"type": "short", "title", "categoryId": "17", "madeForKids": false}`). Yoksa dur ve bildir.
