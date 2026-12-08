@@ -7,3 +7,8 @@ episodes/*/video.mp4
 episodes/*/p*.png
 episodes/*/sheet.png
 __pycache__/
+episodes/*/v3/frames.mp4
+episodes/*/v3/pv_*.png
+episodes/*/v3/f_*.png
+episodes/*/v3/*sheet*.png
+episodes/*/v3/check.png
