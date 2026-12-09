@@ -43,7 +43,10 @@ def mix(c1, c2, t): return tuple(int(lerp(a, b, t)) for a, b in zip(c1, c2))
 def A(c, a): return c + (int(255 * max(0, min(1, a))),)
 
 # ---------------- ses zamanlaması (altyazı) ----------------
-LEAD, TAIL, HOOK_HEAD = 0.25, 0.4, 1.4
+# Sahneler arası boşluk: eskiden 0.25 + 0.4 (+ wav'daki sessizlik) ~1 sn duraksama yaratıyordu.
+# Ses dosyaları artık akicilik.py ile kırpıldığından toplam geçiş ~0.4 sn = cümle arası doğal duraksama.
+LEAD, TAIL, HOOK_HEAD = 0.05, 0.26, 1.4
+GIRIS, CIKIS = 0.32, 0.22   # sahne içeriğinin giriş / çıkış hareket süreleri
 def probe(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 def speech_segments(p, dur):
@@ -105,6 +108,18 @@ def make_bg():
     return Image.composite(bg, dark, vig).convert("RGBA")
 BG = None
 ROZET = None
+GLOW = None
+_GC = {}
+def make_glow():
+    g = Image.new("L", (900, 900), 0); dg = ImageDraw.Draw(g)
+    for k in range(60):
+        r = 450 * (1 - k / 60); dg.ellipse([450 - r, 450 - r, 450 + r, 450 + r], fill=int(38 * (k / 60) ** 2))
+    im = Image.new("RGBA", (900, 900), GOLD + (0,)); im.putalpha(g); return im
+def _glow(a):
+    q = round(a, 2)
+    if q not in _GC:
+        im = GLOW.copy(); im.putalpha(GLOW.getchannel("A").point(lambda v: int(v * q))); _GC[q] = im
+    return _GC[q]
 
 def stripes(d, gt):
     off = (gt * 18) % 180
@@ -124,10 +139,16 @@ def card(d, x, y, w, h, value, label, a, k, col=GOLD):
     v = value
     m = re.match(r"^(\D*)(\d+)(.*)$", value)
     if m and k < 1: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(k)))}{m.group(3)}"
-    fv = font("anton", 96)
-    while d.textlength(v, font=fv) > w - 50 and fv.size > 40: fv = font("anton", fv.size - 6)
-    d.text((x + 32, y + 12), v, font=fv, fill=A(col, a))
-    d.text((x + 34, y + h - 54), tr_upper(label), font=font("xb", 30), fill=A(CREAM, a))
+    fv = font("anton", 118)
+    while d.textlength(v, font=fv) > w - 60 and fv.size > 40: fv = font("anton", fv.size - 6)
+    d.text((x + 34, y + 10), v, font=fv, fill=A(col, a))
+    fl = font("xb", 34); lab = tr_upper(label)
+    while d.textlength(lab, font=fl) > w - 60 and fl.size > 22: fl = font("xb", fl.size - 2)
+    d.text((x + 36, y + h - 58), lab, font=fl, fill=A(CREAM, a))
+    sw = (k - 1.05) / 0.5  # kart oturduktan sonra üzerinden geçen ışık
+    if 0 < sw < 1:
+        sx = x + (w + 200) * ease(sw) - 100
+        d.polygon([(sx, y + 4), (sx + 60, y + 4), (sx - 10, y + h - 4), (sx - 70, y + h - 4)], fill=A((255, 255, 255), 0.18 * (1 - sw)))
 
 def jersey(d, cx, cy, s, c1, c2, num, a, sway=0.0):
     if a <= 0: return
@@ -170,6 +191,9 @@ def block_vs(d, b, t):
         if info.get("sub"):
             ks = ease((t - 0.9) / 0.4); fs = font("xb", 30); s = tr_upper(info["sub"])
             d.text((cx - d.textlength(s, font=fs) / 2, y1 - 40), s, font=fs, fill=A(CREAM, ks))
+    ks = ease((t - 0.3) / 0.4)
+    if ks > 0:  # iki panel arasındaki ışıklı çapraz ek yeri
+        d.line([(595, y0), (595 - 100 * ks, y0 + (y1 - y0) * ks)], fill=A(GOLD, 0.9), width=8)
     kv = back((t - 0.4) / 0.5)
     if kv > 0:
         r = 70 * kv; cx, cy = 545, (y0 + y1) / 2
@@ -186,7 +210,7 @@ def block_cards(d, b, t, step):
         if n == 1: x, w = 60, 960
         elif n == 3 and i == 2: x, w = 60, 960
         else: x, w = (60 if c == 0 else 550), 470
-        card(d, x, 775 + r * 200, w, 175, val, lab, a, k, col)
+        card(d, x, 760 + r * 225, w, 200, val, lab, a, k, col)
 
 def block_bars(d, b, t, step):
     items = b["items"]; mx = b.get("max") or max(float(it[1]) for it in items)
@@ -205,12 +229,16 @@ def block_list(d, b, t, step):
     for i, s in enumerate(b["items"]):
         st = 0.15 + i * step; a = ease((t - st) / 0.3)
         if a <= 0: continue
-        y = 785 + i * 112; x = 60 - (1 - a) * 80
-        d.rounded_rectangle([x, y, x + 960, y + 92], 12, fill=A(PANEL, 0.9 * a), outline=A((255, 255, 255), 0.12 * a), width=2)
-        d.rounded_rectangle([x + 22, y + 22, x + 70, y + 70], 8, outline=A(GOLD, a), width=4)
+        y = 770 + i * 150; x = 60 - (1 - a) * 120
+        act = (t - st) < step + 0.2  # o an anlatılan madde vurgulu
+        d.rounded_rectangle([x, y, x + 960, y + 126], 16, fill=A(mix(PANEL, (40, 34, 10), 0.6 if act else 0), 0.92 * a),
+                            outline=A(GOLD if act else (255, 255, 255), (0.8 if act else 0.12) * a), width=3)
+        d.rounded_rectangle([x + 28, y + 33, x + 88, y + 93], 10, outline=A(GOLD, a), width=5)
         ck = ease((t - st - 0.2) / 0.25)
-        if ck > 0: d.line([(x + 32, y + 46), (x + 44, y + 58), (x + 32 + 30 * ck, y + 58 - 28 * ck)], fill=A(GOLD, 1), width=6)
-        d.text((x + 92, y + 22), s, font=font("xb", 40), fill=A(CREAM, a))
+        if ck > 0: d.line([(x + 40, y + 63), (x + 55, y + 78), (x + 40 + 38 * ck, y + 78 - 36 * ck)], fill=A(GOLD, 1), width=8)
+        f = font("xb", 50)
+        while d.textlength(s, font=f) > 820 and f.size > 30: f = font("xb", f.size - 2)
+        d.text((x + 116, y + 63), s, font=f, fill=A(CREAM, a), anchor="lm")
 
 def block_kit(d, b, t):
     c1, c2 = team(b["team"]); k = back(t / 0.5)
@@ -232,10 +260,22 @@ def block_timeline(d, b, t, step):
         x = 80 + 920 * m / 90
         d.line([(x, y - 18), (x, y + 18)], fill=A(CREAM, a0), width=6)
         d.text((x - 20, y + 30), lab, font=font("b", 30), fill=A(CREAM, a0 * 0.7))
+    # bir sonraki gole doğru çizgi üzerinde yuvarlanan top
+    its = b["items"]; nxt = min(len(its) - 1, max(0, int((t - 0.4) // step) + 1)) if step > 0 else 0
+    if t > 0.2:
+        pi = max(0, nxt - 1); x0 = 80 + 920 * min(its[pi][0], 90) / 90 if t > 0.4 else 80
+        x1 = 80 + 920 * min(its[nxt][0], 90) / 90; u = ease(((t - 0.4) % step) / max(0.2, step * 0.8)) if t > 0.4 else ease((t - 0.2) / 0.2)
+        if t - 0.4 > step * (len(its) - 1) + 0.45: x0 = x1; u = 1
+        bx_ = lerp(x0, x1, u)
+        ball(d, bx_, y - 46 - 10 * abs(math.sin(t * 9)), 16, a0, rot=t * 8)
     for i, it in enumerate(b["items"]):
         mn, who = it[0], it[1]; st = 0.4 + i * step; k = back((t - st) / 0.45)
         if k <= 0: continue
         x = 80 + 920 * min(mn, 90) / 90; up = i % 2 == 0
+        rk = (t - st) / 0.6
+        if 0 < rk < 1:
+            rr = 30 + 90 * ease(rk)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=A(GOLD, 0.8 * (1 - rk)), width=int(8 * (1 - rk)) + 2)
         ball(d, x, y, 26 * k + 1, 1, rot=t * 2)
         yy = y - 190 if up else y + 90
         f = font("anton", 54); s = tr_upper(who); tw = d.textlength(s, font=f)
@@ -250,8 +290,17 @@ def block_bignum(d, b, t):
     k = back(t / 0.5); v = b["value"]
     m = re.match(r"^(\D*)(\d+)(.*)$", v)
     if m: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(t / 0.8)))}{m.group(3)}"
-    f = font("anton", int(380 * max(k, 0.05))); tw = d.textlength(v, font=f)
-    d.text((540 - tw / 2, 1040 - 260 * k), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
+    rt = (t - 0.3) / 0.7
+    if 0 < rt < 1:
+        for j, gap in enumerate((0, 0.18)):
+            u = rt - gap
+            if 0 < u < 1:
+                r = 180 + 460 * ease(u)
+                d.ellipse([540 - r, 990 - r, 540 + r, 990 + r], outline=A(GOLD, 0.6 * (1 - u)), width=int(16 * (1 - u)) + 2)
+    sh = 12 * math.sin(t * 60) * max(0.0, 1 - (t - 0.3) / 0.3) if t > 0.3 else 0.0
+    br = 1 + 0.02 * math.sin(max(0.0, t - 0.8) * 3.0)
+    f = font("anton", int(380 * max(k, 0.05) * br)); tw = d.textlength(v, font=f)
+    d.text((540 - tw / 2 + sh, 1040 - 260 * k * br), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
     a = ease((t - 0.5) / 0.4); s = tr_upper(b.get("label", "")); fl = font("xb", 44); tw = d.textlength(s, font=fl)
     d.text((540 - tw / 2, 1275), s, font=fl, fill=A(CREAM, a))
 
@@ -312,12 +361,15 @@ def captions(d, s, t, first):
     x, y = (W - tw) / 2, 1385 + (1 - pop) * 24
     for w, a0, b0 in c:
         wl = d.textlength(w, font=CAP_F)
+        live = a0 - 0.04 <= t < b0 + 0.04
+        lift = 6 * ease((t - a0 + 0.04) / 0.1) if live else 0
         if w.lower().strip(",.:;?!'’") in hl:
-            d.rounded_rectangle([x - 10, y - 4, x + wl + 10, y + 86], 10, fill=A(GOLD, pop))
-            d.text((x, y), w, font=CAP_F, fill=A(INK, pop))
+            d.rounded_rectangle([x - 10, y - 4 - lift, x + wl + 10, y + 86 - lift], 10, fill=A(GOLD, pop))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(INK, pop))
         else:
-            d.text((x + 3, y + 4), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
-            d.text((x, y), w, font=CAP_F, fill=A(CREAM, pop), stroke_width=3, stroke_fill=A((0, 0, 0), pop * 0.8))
+            col = GOLD if live else (CREAM if t >= b0 else (200, 200, 190))
+            d.text((x + 3, y + 4 - lift), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(col, pop), stroke_width=3, stroke_fill=A((0, 0, 0), pop * 0.8))
         x += wl + sp
 
 def cta(d, t):
@@ -333,9 +385,27 @@ def frame(S, TOTAL, i, t, t0):
     s = S[i]; gt = t0 + t; first = i == 0
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     stripes(d, gt)
+    # blokların arkasında nefes alan altın ışıma
+    ga = 0.55 + 0.25 * math.sin(gt * 2.2)
+    ov.alpha_composite(_glow(ga), (540 - GLOW.width // 2, 1030 - GLOW.height // 2))
+    cl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(cl)
     tt = t + (HOOK_HEAD if first else 0)
-    draw_blocks(d, ov, s, tt)
-    header(d, s, t, first)
+    draw_blocks(dc, cl, s, tt)
+    header(dc, s, t, first)
+    last = i == len(S) - 1
+    ein = 1.0 if first else ease(t / GIRIS)
+    eout = 0.0 if last else ease((t - (s["d"] - CIKIS)) / CIKIS)
+    z = 1 + 0.035 * (t / s["d"]) + 0.04 * (1 - ein)  # yavaş yakınlaşma (Ken Burns) + girişte hafif büyükten oturma
+    if z > 1.001:
+        cw, chh = int(W * z), int(H * z)
+        big = cl.resize((cw, chh), Image.BILINEAR)
+        ox, oy = int(540 * z - 540), int(1000 * z - 1000)
+        cl = big.crop((ox, oy, ox + W, oy + H))
+    alpha = ein * (1 - eout)
+    if alpha < 0.999: cl.putalpha(cl.getchannel("A").point(lambda v: int(v * alpha)))
+    dx = int((1 - ein) * 110 - eout * 110)
+    if dx >= 0: ov.alpha_composite(cl.crop((0, 0, W - dx, H)), (dx, 0))
+    else: ov.alpha_composite(cl.crop((-dx, 0, W, H)), (0, 0))
     # ilerleme çubuğu + rozet
     d.rounded_rectangle([60, 120, W - 60, 128], 4, fill=(255, 255, 255, 50))
     d.rounded_rectangle([60, 120, 60 + (W - 120) * (gt / TOTAL), 128], 4, fill=A(GOLD, 1))
@@ -346,9 +416,9 @@ def frame(S, TOTAL, i, t, t0):
     return Image.alpha_composite(BG, ov).convert("RGB")
 
 def run(SCENES):
-    global CAP_F, BG, ROZET, LOGO
+    global CAP_F, BG, ROZET, LOGO, GLOW
     CAP_F = font("xb", 70)
-    BG = make_bg()
+    BG = make_bg(); GLOW = make_glow()
     ROZET = Image.open(os.path.join(ROOT, "brand", "rozet-160.png")).convert("RGBA").resize((60, 60), Image.LANCZOS)
     LOGO = Image.open(os.path.join(ROOT, "brand", "rozet-160.png")).convert("RGBA").resize((420, 420), Image.LANCZOS)
     for i, s in enumerate(SCENES):
