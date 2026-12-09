@@ -1,5 +1,79 @@
 [
-  {"no": 1, "tarih": "2026-12-07", "slot": "ilk-firsat", "konu": "Kanal tanıtımı", "baslik": "Touchline Vault: Türk futbolunun kasası açılıyor", "video": "videos/001-tanitim.mp4", "video_id": "hM4E1K7i4oE", "ig_media_id": "18085365470439656"},
-  {"no": 2, "tarih": "2026-12-08", "slot": "20:00", "konu": "Trabzonspor üst üste 9 galibiyet, 13 Aralık FB deplasmanı öncesi (14. hafta)", "baslik": "Trabzonspor 9'da 9: Kadıköy'de seri bozulur mu?", "video": "videos/002-trabzonspor-9da9.mp4", "video_id": "BFI5xmJxMmw", "ig_media_id": "18197994445398324", "aciklama": "Trabzonspor, Çorum FK'yı 3-0 yenerek Süper Lig'de üst üste 9. galibiyetini aldı ve son 5 maçta kalesini gole kapattı. Lider Galatasaray ile fark artık sadece 1 puan. Serinin en zor sınavı 13 Aralık'ta Kadıköy'de: Fenerbahçe.\n\nSence seri 10 maça çıkar mı? Yorumlara yaz.\n\nHer akşam 20.00'de Türk futbolunun gündemi Touchline Vault'ta.\n\n#shorts #süperlig #touchlinevault #trabzonspor #fenerbahçe", "etiketler": ["trabzonspor", "süper lig", "fenerbahçe trabzonspor", "trabzonspor çorum", "galatasaray", "puan durumu", "onuachu", "süper lig 14. hafta", "trabzonspor galibiyet serisi"]},
-  {"no": 3, "tarih": "2026-12-09", "slot": "uzun-20:00", "konu": "Uzun video: Süper Lig 14. haftanın toplu analizi (GS 3-2 Rize, TS 9'da 9, BJK 6-2 Miretti hat-trick, Başakşehir 2-2 FB, Amedspor 4., 15. hafta FB-TS)", "baslik": "Zirvede fark 1 puan: Süper Lig 14. haftanın 5 büyük hikâyesi", "video": "videos/003-uzun-14-hafta.mp4", "video_id": "qf281Msn-EY", "ig_media_id": "", "sure": "6:39", "bolumler": ["00:00 Giriş: 14. haftada zirve", "00:24 Galatasaray 3-2 Rizespor", "01:24 Trabzonspor 9'da 9", "02:32 Beşiktaş 6-2 Samsunspor: Miretti şov", "03:34 Başakşehir 2-2 Fenerbahçe", "04:48 Amedspor 4. sırada ve haftanın diğer maçları", "05:46 15. hafta: Fenerbahçe - Trabzonspor"]}
+  {
+    "no": 1,
+    "tarih": "2026-12-07",
+    "slot": "ilk-firsat",
+    "konu": "Kanal tanıtımı",
+    "baslik": "Touchline Vault: Türk futbolunun kasası açılıyor",
+    "video": "videos/001-tanitim.mp4",
+    "video_id": "hM4E1K7i4oE",
+    "ig_media_id": "18085365470439656"
+  },
+  {
+    "no": 2,
+    "tarih": "2026-12-08",
+    "slot": "20:00",
+    "konu": "Trabzonspor üst üste 9 galibiyet, 13 Aralık FB deplasmanı öncesi (14. hafta)",
+    "baslik": "Trabzonspor 9'da 9: Kadıköy'de seri bozulur mu?",
+    "video": "videos/002-trabzonspor-9da9.mp4",
+    "video_id": "BFI5xmJxMmw",
+    "ig_media_id": "18197994445398324",
+    "aciklama": "Trabzonspor, Çorum FK'yı 3-0 yenerek Süper Lig'de üst üste 9. galibiyetini aldı ve son 5 maçta kalesini gole kapattı. Lider Galatasaray ile fark artık sadece 1 puan. Serinin en zor sınavı 13 Aralık'ta Kadıköy'de: Fenerbahçe.\n\nSence seri 10 maça çıkar mı? Yorumlara yaz.\n\nHer akşam 20.00'de Türk futbolunun gündemi Touchline Vault'ta.\n\n#shorts #süperlig #touchlinevault #trabzonspor #fenerbahçe",
+    "etiketler": [
+      "trabzonspor",
+      "süper lig",
+      "fenerbahçe trabzonspor",
+      "trabzonspor çorum",
+      "galatasaray",
+      "puan durumu",
+      "onuachu",
+      "süper lig 14. hafta",
+      "trabzonspor galibiyet serisi"
+    ]
+  },
+  {
+    "no": 3,
+    "tarih": "2026-12-09",
+    "slot": "uzun-20:00",
+    "konu": "Uzun video: Süper Lig 14. haftanın toplu analizi (GS 3-2 Rize, TS 9'da 9, BJK 6-2 Miretti hat-trick, Başakşehir 2-2 FB, Amedspor 4., 15. hafta FB-TS)",
+    "baslik": "Zirvede fark 1 puan: Süper Lig 14. haftanın 5 büyük hikâyesi",
+    "video": "videos/003-uzun-14-hafta.mp4",
+    "video_id": "qf281Msn-EY",
+    "ig_media_id": "",
+    "sure": "6:39",
+    "bolumler": [
+      "00:00 Giriş: 14. haftada zirve",
+      "00:24 Galatasaray 3-2 Rizespor",
+      "01:24 Trabzonspor 9'da 9",
+      "02:32 Beşiktaş 6-2 Samsunspor: Miretti şov",
+      "03:34 Başakşehir 2-2 Fenerbahçe",
+      "04:48 Amedspor 4. sırada ve haftanın diğer maçları",
+      "05:46 15. hafta: Fenerbahçe - Trabzonspor"
+    ]
+  },
+  {
+    "no": 4,
+    "tarih": "2026-12-10",
+    "slot": "ilk-firsat",
+    "konu": "AEK 3-3 Galatasaray (Şampiyonlar Ligi 6. maç, 8 Aralık): 90+2'de yenen golle 12 puanlık kulüp rekoru kaçtı; Barış Alper 2 gol + kırmızı, Okan Buruk'un hakem tepkisi. 9 Aralık 20:00 için üretildi; Windsor günlük hakkı uzun videoya gitti, Buffer'da YouTube kanalı yok.",
+    "baslik": "Galatasaray 90+2'de rekoru kaçırdı: Atina'da ne oldu?",
+    "aciklama": "Galatasaray, Şampiyonlar Ligi'nde AEK deplasmanında iki kez öne geçti ama 90+2'de yediği golle 3-3 berabere kaldı. Barış Alper iki gol attı, maç sonunda kırmızı kart gördü; Okan Buruk hakem kararlarını eleştirdi. Galatasaray 6 maçta 10 puana ulaştı, sırada evde Feyenoord var.\n\nSence Galatasaray kalan iki maçtan kaç puan çıkarır?\n\nHer akşam 20.00'de Türk futbolunun gündemi Touchline Vault'ta.\n\n#shorts #süperlig #touchlinevault #galatasaray #şampiyonlarligi",
+    "etiketler": [
+      "galatasaray",
+      "aek galatasaray",
+      "aek 3-3 galatasaray",
+      "şampiyonlar ligi",
+      "galatasaray şampiyonlar ligi puan durumu",
+      "barış alper yılmaz",
+      "okan buruk",
+      "torreira",
+      "zini",
+      "süper lig",
+      "türk futbolu",
+      "touchline vault"
+    ],
+    "video": "videos/004-gs-aek-3-3.mp4",
+    "video_id": "",
+    "ig_media_id": ""
+  }
 ]
