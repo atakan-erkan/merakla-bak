@@ -53,9 +53,9 @@
   },
   {
     "no": 4,
-    "tarih": "2026-12-10",
-    "slot": "ilk-firsat",
-    "konu": "AEK 3-3 Galatasaray (Şampiyonlar Ligi 6. maç, 8 Aralık): 90+2'de yenen golle 12 puanlık kulüp rekoru kaçtı; Barış Alper 2 gol + kırmızı, Okan Buruk'un hakem tepkisi. 9 Aralık 20:00 için üretildi; Windsor günlük hakkı uzun videoya gitti, Buffer'da YouTube kanalı yok.",
+    "tarih": "2026-12-09",
+    "slot": "20:00",
+    "konu": "AEK 3-3 Galatasaray (Şampiyonlar Ligi 6. maç, 8 Aralık): 90+2'de yenen golle 12 puanlık kulüp rekoru kaçtı; Barış Alper 2 gol + kırmızı, Okan Buruk'un hakem tepkisi. Windsor günlük hakkı uzun videoya gittiği için Buffer ile 9 Aralık 20:00'ye zamanlandı (Buffer post 6b19783e02596107882f2d70); YouTube video kimliği yayından sonra yazılacak.",
     "baslik": "Galatasaray 90+2'de rekoru kaçırdı: Atina'da ne oldu?",
     "aciklama": "Galatasaray, Şampiyonlar Ligi'nde AEK deplasmanında iki kez öne geçti ama 90+2'de yediği golle 3-3 berabere kaldı. Barış Alper iki gol attı, maç sonunda kırmızı kart gördü; Okan Buruk hakem kararlarını eleştirdi. Galatasaray 6 maçta 10 puana ulaştı, sırada evde Feyenoord var.\n\nSence Galatasaray kalan iki maçtan kaç puan çıkarır?\n\nHer akşam 20.00'de Türk futbolunun gündemi Touchline Vault'ta.\n\n#shorts #süperlig #touchlinevault #galatasaray #şampiyonlarligi",
     "etiketler": [
@@ -73,7 +73,7 @@
       "touchline vault"
     ],
     "video": "videos/004-gs-aek-3-3.mp4",
-    "video_id": "",
+    "video_id": "buffer:6b19783e02596107882f2d70",
     "ig_media_id": ""
   }
 ]
