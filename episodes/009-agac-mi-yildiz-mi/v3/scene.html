@@ -1,0 +1,384 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:Inter;font-weight:900;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let D = null;
+const AMBER = '#ffb300', CREAM = '#fff4dc';
+
+// ---------- yardımcılar ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function wordT(prefix, fromScene = 0, which = 't0') { const w = D.words.find(w => w.s >= fromScene && w.w.startsWith(prefix)); return w ? w[which] : 0; }
+
+// ---------- arka plan: derin uzay, bulutsu, yıldızlar ----------
+const R = rnd(7);
+const STARS = Array.from({length: 220}, () => ({x: R() * W * 1.4 - W * .2, y: R() * H * 1.4 - H * .2, r: Math.pow(R(), 3) * 3.2 + .5, ph: R() * 6.28, z: .2 + R() * .8}));
+const NEB = [{x: 200, y: 500, r: 700, c: [120, 60, 200]}, {x: 900, y: 1300, r: 800, c: [40, 90, 200]}, {x: 400, y: 1700, r: 600, c: [220, 110, 60]}];
+function background(t, cam) {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#07061a'); gr.addColorStop(.55, '#0d0c2b'); gr.addColorStop(1, '#1a1033');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  NEB.forEach((n, i) => {
+    const x = n.x + 60 * Math.sin(t * .15 + i) - cam.x * .15, y = n.y + 50 * Math.cos(t * .12 + i * 2) - cam.y * .15;
+    const rg = g.createRadialGradient(x, y, 0, x, y, n.r);
+    rg.addColorStop(0, `rgba(${n.c},0.22)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  });
+  STARS.forEach(s => {
+    const x = ((s.x - cam.x * s.z * .4 + t * 6 * s.z) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * .2;
+    const y = s.y - cam.y * s.z * .4;
+    const a = .35 + .65 * (.5 + .5 * Math.sin(t * 2.2 + s.ph));
+    g.fillStyle = `rgba(220,230,255,${a * (.4 + .6 * s.z)})`;
+    g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
+    if (s.r > 2.6) { g.fillStyle = `rgba(200,220,255,${a * .25})`; g.fillRect(x - s.r * 4, y - .7, s.r * 8, 1.4); g.fillRect(x - .7, y - s.r * 4, 1.4, s.r * 8); }
+  });
+  g.globalCompositeOperation = 'source-over';
+}
+
+// ---------- Venüs dokusu (prosedürel bulut bantları) ----------
+const TEX = document.createElement('canvas'); TEX.width = 1024; TEX.height = 512;
+(function buildTex() {
+  const t = TEX.getContext('2d'), img = t.createImageData(1024, 512), R2 = rnd(11);
+  const P = Array.from({length: 512}, () => R2());
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const h = (a, b) => P[((a & 255) + P[(b & 255)] * 255 | 0) & 511];
+    const s = v => v * v * (3 - 2 * v);
+    return lerp(lerp(h(xi, yi), h(xi + 1, yi), s(xf)), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), s(xf)), s(yf)); };
+  const fbm = (x, y) => { let v = 0, a = .5, f = 1; for (let o = 0; o < 5; o++) { v += a * vn(x * f, y * f); a *= .5; f *= 2; } return v; };
+  const K = (u, v) => { const warp = fbm(u, v * 6) * 2.2;
+    const band = .5 + .5 * Math.sin(v * 26 + warp * 3 + Math.sin(u * .785) * 1.2);
+    return clamp(band * .3 + fbm(u * 1.5 + 9, v * 10) * .85 - .05); };
+  for (let y = 0; y < 512; y++) for (let x = 0; x < 1024; x++) {
+    const u = x / 1024 * 8, v = y / 512;
+    let k = K(u, v);
+    if (x > 832) { const w = (x - 832) / 192; k = lerp(k, K(u - 8, v), w * w * (3 - 2 * w)); }
+    const i = (y * 1024 + x) * 4;
+    img.data[i] = lerp(196, 255, k); img.data[i + 1] = lerp(128, 228, k); img.data[i + 2] = lerp(58, 168, k); img.data[i + 3] = 255;
+  }
+  t.putImageData(img, 0, 0);
+})();
+
+const TEX2 = document.createElement('canvas'); TEX2.width = 2048; TEX2.height = 512;
+TEX2.getContext('2d').drawImage(TEX, 0, 0); TEX2.getContext('2d').drawImage(TEX, 1024, 0);
+function venus(cx, cy, r, rot, light = {x: -1, y: -.3}, glow = 1) {
+  // dış atmosfer ışıması
+  const ag = g.createRadialGradient(cx, cy, r * .9, cx, cy, r * 1.35);
+  ag.addColorStop(0, `rgba(255,200,120,${.45 * glow})`); ag.addColorStop(1, 'rgba(255,160,80,0)');
+  g.fillStyle = ag; g.beginPath(); g.arc(cx, cy, r * 1.35, 0, 6.283); g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.clip();
+  // küresel izdüşüm: dikey dilimler
+  const N = 90, off = ((rot / 6.283) % 1 + 1) % 1 * 1024;
+  for (let i = 0; i < N; i++) {
+    const a0 = -Math.PI / 2 + Math.PI * i / N, a1 = -Math.PI / 2 + Math.PI * (i + 1) / N;
+    const x0 = cx + r * Math.sin(a0), x1 = cx + r * Math.sin(a1);
+    const sx = (off + (i / N) * 512) % 1024;
+    const sw = 512 / N;
+    g.drawImage(TEX2, sx, 0, sw, 512, x0, cy - r, Math.max(1, x1 - x0 + .6), r * 2);
+  }
+  // gölgelendirme (ışık yönü)
+  const lx = cx + light.x * r * .55, ly = cy + light.y * r * .55;
+  const sh = g.createRadialGradient(lx, ly, r * .1, cx, cy, r * 1.05);
+  sh.addColorStop(0, 'rgba(255,240,210,0.35)'); sh.addColorStop(.55, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(10,0,20,0.85)');
+  g.fillStyle = sh; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  g.restore();
+  // ince kenar parlaması
+  g.strokeStyle = 'rgba(255,220,170,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.stroke();
+}
+
+function sun(cx, cy, r, t, a = 1) {
+  g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'lighter';
+  const gl = g.createRadialGradient(cx, cy, 0, cx, cy, r * 5);
+  gl.addColorStop(0, 'rgba(255,210,90,0.9)'); gl.addColorStop(.2, 'rgba(255,150,40,0.35)'); gl.addColorStop(1, 'rgba(255,100,20,0)');
+  g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, r * 5, 0, 6.283); g.fill();
+  for (let k = 0; k < 14; k++) {
+    const ang = k * 6.283 / 14 + t * .25, L = r * (2.1 + .5 * Math.sin(t * 3 + k * 1.7));
+    const lg = g.createLinearGradient(cx, cy, cx + Math.cos(ang) * L, cy + Math.sin(ang) * L);
+    lg.addColorStop(0, 'rgba(255,220,120,0.5)'); lg.addColorStop(1, 'rgba(255,180,60,0)');
+    g.strokeStyle = lg; g.lineWidth = r * .16; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(ang) * L, cy + Math.sin(ang) * L); g.stroke();
+  }
+  g.globalCompositeOperation = 'source-over';
+  const core = g.createRadialGradient(cx - r * .2, cy - r * .2, 0, cx, cy, r);
+  core.addColorStop(0, '#fffbe8'); core.addColorStop(.6, '#ffd54a'); core.addColorStop(1, '#ff9a1f');
+  g.fillStyle = core; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.fill();
+  g.restore();
+}
+
+function earth(cx, cy, r) {
+  const gr = g.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r);
+  gr.addColorStop(0, '#9fd3ff'); gr.addColorStop(.6, '#2f7fe0'); gr.addColorStop(1, '#0c2a66');
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.fill();
+  g.fillStyle = 'rgba(80,190,110,0.85)';
+  g.beginPath(); g.ellipse(cx - r * .2, cy - r * .1, r * .35, r * .22, .5, 0, 6.283); g.fill();
+  g.beginPath(); g.ellipse(cx + r * .35, cy + r * .3, r * .2, r * .14, -.3, 0, 6.283); g.fill();
+}
+
+function glowText(txt, x, y, size, color, a = 1, weight = 900, glow = 28, align = 'center') {
+  if (a <= 0.01) return;
+  g.save(); g.globalAlpha = clamp(a); g.font = `${weight} ${size}px Inter`; g.textAlign = align; g.textBaseline = 'middle';
+  g.shadowColor = color; g.shadowBlur = glow; g.fillStyle = color; g.fillText(txt, x, y);
+  g.shadowBlur = 0; g.fillText(txt, x, y); g.restore();
+}
+
+function pill(txt, x, y, size, bg, fg, a = 1, scale = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(scale, scale);
+  g.font = `800 ${size}px Inter`; const w = g.measureText(txt).width + size * 1.2, h = size * 1.7;
+  g.shadowColor = bg; g.shadowBlur = 30; g.fillStyle = bg;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, size * .04);
+  g.restore();
+}
+
+function arrowArc(cx, cy, rx, ry, a0, a1, color, w, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.strokeStyle = color; g.lineWidth = w; g.lineCap = 'round';
+  g.shadowColor = color; g.shadowBlur = 20;
+  g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, a0, a1, a1 < a0); g.stroke();
+  const ex = cx + rx * Math.cos(a1), ey = cy + ry * Math.sin(a1);
+  const dir = a1 > a0 ? 1 : -1, tx = -rx * Math.sin(a1) * dir, ty = ry * Math.cos(a1) * dir, L = Math.hypot(tx, ty);
+  const ux = tx / L, uy = ty / L, s = w * 2.6;
+  g.fillStyle = color; g.beginPath(); g.moveTo(ex + ux * s, ey + uy * s);
+  g.lineTo(ex - uy * s * .8, ey + ux * s * .8); g.lineTo(ex + uy * s * .8, ey - ux * s * .8); g.closePath(); g.fill();
+  g.restore();
+}
+
+// ---------- altyazı ----------
+let CHUNKS = [];
+function buildChunks() {
+  g.font = '900 92px Inter';
+  let cur = [];
+  const push = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+  D.words.forEach((w, i) => {
+    const trial = cur.concat([w]).map(x => x.w).join(' ');
+    if (cur.length && (cur.length >= 3 || g.measureText(trial).width > 920 || cur[0].s !== w.s)) push();
+    cur.push(w);
+    if (/[,.:;?!]$/.test(w.w)) push();
+  });
+  push();
+}
+function captions(t) {
+  let k = -1;
+  CHUNKS.forEach((c, j) => { if (t >= c[0].t0 - .1) k = j; });
+  if (k < 0) k = 0;
+  const c = CHUNKS[k];
+  const lastEnd = c[c.length - 1].t1;
+  const next = CHUNKS[k + 1];
+  // sahnedeki son chunk okunduktan sonra kısa süre kalır
+  const p = k === 0 && t < c[0].t0 ? 1 : back((t - (c[0].t0 - .1)) / .22);
+  g.save(); g.font = '900 92px Inter'; g.textBaseline = 'middle';
+  const sp = 24, ws = c.map(w => g.measureText(w.w).width);
+  const tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
+  const y = 720;
+  g.translate(W / 2, y); g.scale(.75 + .25 * p, .75 + .25 * p); g.globalAlpha = clamp(p * 1.5);
+  let x = -tw / 2;
+  c.forEach((w, j) => {
+    const active = t >= w.t0 - .05 && (j === c.length - 1 || t < c[j + 1].t0 - .05);
+    const said = t >= w.t0 - .05;
+    if (active) {
+      g.fillStyle = AMBER; g.shadowColor = 'rgba(255,179,0,.6)'; g.shadowBlur = 30;
+      g.beginPath(); g.roundRect(x - 14, -62, ws[j] + 28, 120, 22); g.fill(); g.shadowBlur = 0;
+    }
+    g.lineWidth = 14; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)';
+    if (!active) g.strokeText(w.w, x, 4);
+    g.fillStyle = active ? '#14111f' : (said ? '#ffffff' : 'rgba(255,255,255,.92)');
+    g.fillText(w.w, x, 4);
+    x += ws[j] + sp;
+  });
+  g.restore();
+}
+
+// ---------- sahneler ----------
+function sceneAt(t) { let i = 0; D.scenes.forEach((s, j) => { if (t >= s.start) i = j; }); return i; }
+
+// ---------- bu bölüme özel: ağaç, yıldız, gezegen ----------
+function tree(x, y, s, a = 1, sway = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s); g.rotate(sway);
+  const tr = g.createLinearGradient(-20, 0, 20, 0); tr.addColorStop(0, '#6b4226'); tr.addColorStop(1, '#a8743f');
+  g.fillStyle = tr; g.beginPath(); g.roundRect(-20, -40, 40, 140, 10); g.fill();
+  [[0, -70, 105, '#2e9e5b'], [-45, -130, 80, '#38b36a'], [45, -135, 78, '#2f9f5c'], [0, -200, 82, '#4cc77c'], [0, -255, 50, '#64d991']].forEach(([cx, cy, r, c]) => {
+    const gr = g.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
+    gr.addColorStop(0, '#8af0b0'); gr.addColorStop(.35, c); gr.addColorStop(1, '#1b6b3d');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.fill();
+  });
+  g.restore();
+}
+function star5(x, y, r, a = 1, rot = 0, col = '#ffe27a', glow = 30) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.rotate(rot);
+  g.shadowColor = col; g.shadowBlur = glow; g.fillStyle = col; g.beginPath();
+  for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * .45 : r, an = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(rr * Math.cos(an), rr * Math.sin(an)); }
+  g.closePath(); g.fill(); g.restore();
+}
+function globe(cx, cy, r, rot) {
+  const ag = g.createRadialGradient(cx, cy, r * .9, cx, cy, r * 1.25);
+  ag.addColorStop(0, 'rgba(120,190,255,.45)'); ag.addColorStop(1, 'rgba(80,150,255,0)');
+  g.fillStyle = ag; g.beginPath(); g.arc(cx, cy, r * 1.25, 0, 6.283); g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.clip();
+  const oc = g.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r);
+  oc.addColorStop(0, '#6fb8ff'); oc.addColorStop(.6, '#2266c4'); oc.addColorStop(1, '#0b2557');
+  g.fillStyle = oc; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  const L = [[-.5, -.35, .38, .25], [.15, -.45, .45, .22], [.35, .2, .3, .35], [-.35, .35, .25, .3], [-.05, .02, .2, .16]];
+  for (let rep = -1; rep <= 1; rep++) L.forEach(([dx, dy, rx, ry]) => {
+    const x = cx + ((dx + rot) % 2 + 2) % 2 * r - r + rep * 2 * r;
+    g.fillStyle = '#3aa866'; g.beginPath(); g.ellipse(x, cy + dy * r, rx * r, ry * r, .3, 0, 6.283); g.fill();
+  });
+  const sh = g.createRadialGradient(cx - r * .45, cy - r * .4, r * .1, cx, cy, r * 1.05);
+  sh.addColorStop(0, 'rgba(255,255,255,.18)'); sh.addColorStop(.6, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,20,.75)');
+  g.fillStyle = sh; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  g.restore();
+}
+const GAL = (() => { const r = rnd(21); return Array.from({length: 900}, (_, i) => ({arm: i % 2, u: Math.pow(r(), .8), j: (r() - .5) * .6, s: .6 + r() * 2.6, c: r()})); })();
+function galaxy(cx, cy, R0, rot, n, a = 1) {
+  g.save(); g.globalAlpha = clamp(a); g.globalCompositeOperation = 'lighter';
+  const cg = g.createRadialGradient(cx, cy, 0, cx, cy, R0 * .45);
+  cg.addColorStop(0, 'rgba(255,240,200,.95)'); cg.addColorStop(.3, 'rgba(255,190,120,.4)'); cg.addColorStop(1, 'rgba(120,80,200,0)');
+  g.fillStyle = cg; g.beginPath(); g.ellipse(cx, cy, R0 * .45, R0 * .45 * .55, 0, 0, 6.283); g.fill();
+  for (let i = 0; i < Math.min(n, GAL.length); i++) {
+    const p = GAL[i], rr = 25 + R0 * p.u, an = p.arm * Math.PI + p.u * 5.2 + rot + p.j;
+    const x = cx + rr * Math.cos(an), y = cy + rr * Math.sin(an) * .55;
+    g.fillStyle = p.c > .7 ? 'rgba(170,200,255,.9)' : p.c > .35 ? 'rgba(255,235,190,.9)' : 'rgba(255,255,255,.85)';
+    g.beginPath(); g.arc(x, y, p.s, 0, 6.283); g.fill();
+  }
+  g.restore();
+}
+function countUp(v0, v1, k) { return Math.round(lerp(v0, v1, easeIO(k))); }
+
+const ART = {
+  vs(lt, t, S) {
+    const bob = 14 * Math.sin(t * 2.6);
+    tree(250, 1470 + bob, 1.25, 1, .03 * Math.sin(t * 1.7));
+    star5(830, 1280 - bob, 140, 1, t * .6);
+    for (let m = 0; m < 7; m++) { const ph = (t * .45 + m / 7) % 1; star5(700 + 330 * ph * Math.cos(m * 1.7), 1280 - 300 * ph * Math.sin(m * 1.1 + 1), 16, 1 - ph, t, '#fff4c0', 12); }
+    const p = 1 + .07 * Math.sin(t * 6);
+    g.save(); g.translate(540, 1290); g.scale(p, p);
+    g.shadowColor = AMBER; g.shadowBlur = 40; g.fillStyle = AMBER; g.beginPath(); g.arc(0, 0, 78, 0, 6.283); g.fill(); g.restore();
+    glowText('VS', 540, 1294, 80, '#14111f', 1, 900, 0);
+    glowText('AĞAÇLAR', 250, 1640, 62, '#64d991', 1, 900, 14);
+    glowText('YILDIZLAR', 830, 1640, 62, '#ffe27a', 1, 900, 14);
+  },
+  galaxy(lt, t, S) {
+    const k = ease(lt / .5), z = lerp(1.3, 1, k);
+    g.save(); g.translate(540, 1290); g.scale(z, z); g.translate(-540, -1290);
+    galaxy(540, 1290, 400, t * .25, Math.floor(900 * ease(lt / 1.4)), k);
+    g.restore();
+    const a0 = wordT('100', 1, 't0') - S.start - .1, a1 = wordT('400', 1, 't1') - S.start;
+    const v = countUp(0, 100, clamp((lt - a0) / .5)), v2 = countUp(100, 400, clamp((lt - (wordT('400', 1, 't0') - S.start) + .1) / (a1 - (wordT('400', 1, 't0') - S.start) + .3)));
+    const txt = lt < wordT('400', 1, 't0') - S.start - .1 ? `${v} milyar` : `100 - ${v2} milyar`;
+    const ka = clamp((lt - a0) / .2);
+    pill(txt, 540, 1700, 66, '#ffe27a', '#14111f', ka, .7 + .3 * back((lt - a0) / .35));
+    glowText('yıldız', 540, 1800, 46, '#d9d4ff', ka, 700, 10);
+  },
+  count(lt, t, S) {
+    const cx = 540, cy = 1320, r = 290;
+    globe(cx, cy, r, t * .12);
+    const tStart = wordT('400', 2, 't0') - S.start - .2, tEnd = S.end - S.start - .3;
+    const n = Math.floor(70 * clamp((lt - tStart) / (tEnd - tStart)));
+    const R2 = rnd(5);
+    for (let i = 0; i < 70; i++) {
+      let x, y; do { x = (R2() * 2 - 1) * .8; y = (R2() * 2 - 1) * .8; } while (x * x + y * y > .64);
+      if (i >= n) continue;
+      const pp = back(clamp((lt - tStart - i * (tEnd - tStart) / 70) / .25));
+      g.save(); g.shadowColor = AMBER; g.shadowBlur = 14; g.fillStyle = AMBER;
+      g.beginPath(); g.arc(cx + x * r, cy + y * r, 9 * pp, 0, 6.283); g.fill(); g.restore();
+    }
+    // uydu yörüngesi ve tarama ışını
+    const an = t * 1.2, sx = cx + 420 * Math.cos(an), sy = cy - 80 + 150 * Math.sin(an);
+    const tU = wordT('uydu', 2, 't0') - S.start - .3, ku = ease((lt - tU) / .3);
+    g.save(); g.globalAlpha = .5 * ku; g.strokeStyle = '#fff'; g.lineWidth = 3; g.setLineDash([12, 14]);
+    g.beginPath(); g.ellipse(cx, cy - 80, 420, 150, 0, 0, 6.283); g.stroke(); g.restore();
+    if (ku > .01) {
+      if (Math.sin(an) > -.2) { g.save(); g.globalAlpha = .35 * ku; const bg2 = g.createLinearGradient(sx, sy, sx, sy + 260);
+        bg2.addColorStop(0, 'rgba(255,220,120,.9)'); bg2.addColorStop(1, 'rgba(255,220,120,0)'); g.fillStyle = bg2;
+        g.beginPath(); g.moveTo(sx - 10, sy); g.lineTo(sx - 90, sy + 260); g.lineTo(sx + 90, sy + 260); g.lineTo(sx + 10, sy); g.fill(); g.restore(); }
+      g.save(); g.globalAlpha = ku; g.translate(sx, sy); g.rotate(.2 * Math.sin(t));
+      g.fillStyle = '#dfe4ee'; g.fillRect(-24, -18, 48, 36); g.fillStyle = '#4f8fe8'; g.fillRect(-84, -12, 52, 24); g.fillRect(32, -12, 52, 24); g.restore();
+    }
+    const tc = wordT('400', 2, 't1') - S.start;
+    pill(`${countUp(0, 400, clamp((lt - tc + .4) / .7))}.000+ orman alanı`, 540, 1760, 52, AMBER, '#14111f', clamp((lt - tc + .4) / .2), .7 + .3 * back((lt - tc + .4) / .35));
+  },
+  bars(lt, t, S) {
+    const base = 1780, tT = wordT('trilyon', 3, 't0') - S.start - .3, t7 = wordT('7', 3, 't0') - S.start;
+    const k1 = easeIO((lt - tT) / .9), k2 = ease((lt - tT - .3) / .6);
+    const hT = 660 * k1, hS = Math.max(14, 660 * (.4 / 3.04) * k2);
+    g.save(); g.shadowColor = '#3fbf74'; g.shadowBlur = 30;
+    const gT = g.createLinearGradient(0, base - 660, 0, base); gT.addColorStop(0, '#64d991'); gT.addColorStop(1, '#1f7a46');
+    g.fillStyle = gT; g.beginPath(); g.roundRect(170, base - hT, 300, hT, 26); g.fill();
+    g.shadowColor = '#ffe27a'; g.fillStyle = '#ffd54a'; g.globalAlpha = clamp(k2 * 3);
+    g.beginPath(); g.roundRect(610, base - hS, 300, hS, 20); g.fill(); g.restore();
+    for (let m = 0; m < 6; m++) if (k1 * 660 > 110 * (m + 1)) tree(320, base - 30 - m * 110, .3, 1, .05 * Math.sin(t * 3 + m));
+    star5(760, base - hS - 40, 32, k2, t);
+    glowText('~3 trilyon', 320, base - hT - 60, 60, '#64d991', clamp((k1 - .5) * 3), 900, 14);
+    glowText('en fazla', 760, base - hS - 165, 42, '#ffe27a', k2, 700, 8);
+    glowText('400 milyar', 760, base - hS - 115, 50, '#ffe27a', k2, 900, 10);
+    const b = back((lt - t7 + .15) / .4), ka = clamp((lt - t7 + .15) / .15);
+    if (ka > 0) { g.save(); g.globalAlpha = ka; g.translate(760, 1150); g.scale(.4 + .6 * b, .4 + .6 * b);
+      g.shadowColor = AMBER; g.shadowBlur = 50; g.fillStyle = AMBER; g.beginPath(); g.arc(0, 0, 105, 0, 6.283); g.fill(); g.restore();
+      glowText('7x', 760, 1156, 104 * (.4 + .6 * b), '#14111f', ka, 900, 0); }
+  },
+  end(lt, t, S) {
+    const tY = wordT('yarısı', 4, 't0') - S.start, tHer = wordT('Her', 4, 't0') - S.start, tP = wordT('Peki', 4, 't0') - S.start;
+    const fade = clamp(1 - (lt - tP + .1) / .35);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+      const i = r * 5 + c, gone = i % 2 === 1, x = 160 + c * 190, y = 1330 + r * 200;
+      const ff = gone ? 1 - ease((lt - tY + .6 - i * .04) / .45) : 1;
+      tree(x, y, .5, ease((lt - i * .03) / .3) * ff * fade, .04 * Math.sin(t * 2 + i));
+      if (gone && ff < .95) { g.save(); g.globalAlpha = fade; g.fillStyle = '#7a4d2b'; g.beginPath(); g.roundRect(x - 12, y + 10, 24, 40, 6); g.fill(); g.restore(); }
+    }
+    const kb = clamp((lt - tY) / .15);
+    pill('yaklaşık %46', 540, 1080, 56, '#e8604f', '#fff', kb * fade, .7 + .3 * back((lt - tY) / .35));
+    const ca = ease((lt - tHer) / .3);
+    if (ca > .01) pill('+ Takip et', 540, 920, 60, AMBER, '#14111f', ca, (1 + .05 * Math.sin(lt * 7)) * (.7 + .3 * back((lt - tHer) / .4)));
+    // döngü köprüsü: açılış karesi (ağaç VS yıldız) geri gelir
+    const lp = easeIO((lt - tP + .1) / (S.end - S.start - tP + .1));
+    if (lp > 0) {
+      tree(lerp(-150, 250, lp), 1470, 1.25, lp);
+      star5(lerp(1250, 830, lp), 1280, 140, lp, t * .6);
+    }
+  },
+};
+
+function render(t) {
+  const si = sceneAt(t), S = D.scenes[si], lt = t - S.start;
+  const cam = {x: 40 * Math.sin(t * .3), y: si * 60 + 30 * Math.cos(t * .25)};
+  background(t, cam);
+  // sahne geçişi: hafif yakınlaşma darbesi
+  const punch = si > 0 ? 1 + .06 * (1 - ease(lt / .35)) : 1;
+  g.save(); g.translate(W / 2, 1300); g.scale(punch, punch); g.translate(-W / 2, -1300);
+  ART[S.art](lt, t, S);
+  g.restore();
+  if (si > 0 && lt < .18) { g.fillStyle = `rgba(255,240,220,${.22 * (1 - lt / .18)})`; g.fillRect(0, 0, W, H); }
+  // üst: ilerleme çubuğu
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.roundRect(60, 140, W - 120, 10, 5); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, 140, (W - 120) * clamp(t / D.total), 10, 5); g.fill();
+  if (S.hook) {
+    S.hook.split('\n').forEach((ln, i) => {
+      g.save(); g.font = '900 86px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)'; g.strokeText(ln, W / 2, 290 + i * 106);
+      g.shadowColor = 'rgba(255,179,0,.5)'; g.shadowBlur = 24; g.fillStyle = AMBER; g.fillText(ln, W / 2, 290 + i * 106);
+      g.restore();
+    });
+  } else if (S.tag) {
+    pill(S.tag, W / 2, 320, 46, AMBER, '#14111f', ease(lt / .3), .8 + .2 * back(lt / .35));
+  }
+  captions(t);
+}
+
+window.setup = async (data) => { D = data; await document.fonts.load('900 92px Inter'); await document.fonts.load('800 60px Inter'); await document.fonts.load('700 50px Inter'); buildChunks(); return true; };
+window.render = render;
+</script></body></html>
