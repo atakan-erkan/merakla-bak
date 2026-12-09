@@ -4,3 +4,6 @@ episodes/*/voice.wav
 episodes/*/video.mp4
 episodes/*/p*.png
 episodes/*/sheet.png
+episodes/*/render.log
+episodes/*/vo/.done
+episodes/*/chapters.txt.tmp
