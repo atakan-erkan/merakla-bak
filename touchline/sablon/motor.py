@@ -43,7 +43,9 @@ def mix(c1, c2, t): return tuple(int(lerp(a, b, t)) for a, b in zip(c1, c2))
 def A(c, a): return c + (int(255 * max(0, min(1, a))),)
 
 # ---------------- ses zamanlaması (altyazı) ----------------
-LEAD, TAIL, HOOK_HEAD = 0.25, 0.4, 1.4
+# v2 (9 Ara 2026, izleyici yorumları): sahneler arası boşluk kısaldı (eski 0.25/0.4 -> akıcı değildi)
+LEAD, TAIL, HOOK_HEAD = 0.06, 0.14, 1.4
+TRANS = 0.32  # sahne geçişi (altın süpürme + kamera itişi) süresi
 def probe(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 def speech_segments(p, dur):
@@ -106,6 +108,9 @@ def make_bg():
 BG = None
 ROZET = None
 
+import random as _rnd
+_R = _rnd.Random(7)
+PARTS = [(_R.uniform(0, W), _R.uniform(0, H), _R.uniform(2, 6), _R.uniform(12, 40), _R.uniform(0, 6.28)) for _ in range(46)]
 def stripes(d, gt):
     off = (gt * 18) % 180
     for k in range(-1, 8):
@@ -114,6 +119,22 @@ def stripes(d, gt):
     cx, cy = W / 2, 1000 + 30 * math.sin(gt * 0.3)
     d.ellipse([cx - 330, cy - 330, cx + 330, cy + 330], outline=(255, 255, 255, 16), width=4)
     d.line([(0, cy), (W, cy)], fill=(255, 255, 255, 14), width=4)
+    # stadyum ışığı: yavaşça gezinen geniş çapraz ışık bandı
+    lx = (gt * 140) % (W + 1400) - 700
+    d.polygon([(lx, 0), (lx + 260, 0), (lx - 340, H), (lx - 600, H)], fill=(255, 240, 200, 7))
+    # yukarı süzülen altın tozlar
+    for x0, y0, r, sp, ph in PARTS:
+        y = (y0 - gt * sp) % H; x = x0 + 14 * math.sin(gt * 0.7 + ph)
+        a = 0.10 + 0.10 * math.sin(gt * 1.3 + ph)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=A(GOLD, a))
+
+def transition(d, t):
+    # sahne başında soldan sağa çapraz altın süpürme; arkasında kısa beyaz parlama
+    if t >= TRANS: return
+    u = ease(t / TRANS); x = -500 + (W + 900) * u
+    d.polygon([(x, 0), (x + 220, 0), (x - 280, H), (x - 500, H)], fill=A(GOLD, 0.9 * (1 - u * 0.6)))
+    d.polygon([(x - 260, 0), (x - 230, 0), (x - 730, H), (x - 760, H)], fill=A(CREAM, 0.6 * (1 - u)))
+    if t < 0.12: d.rectangle([0, 0, W, H], fill=(255, 255, 255, int(70 * (1 - t / 0.12))))
 
 # ---------------- bloklar ----------------
 def card(d, x, y, w, h, value, label, a, k, col=GOLD):
@@ -250,8 +271,15 @@ def block_bignum(d, b, t):
     k = back(t / 0.5); v = b["value"]
     m = re.match(r"^(\D*)(\d+)(.*)$", v)
     if m: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(t / 0.8)))}{m.group(3)}"
-    f = font("anton", int(380 * max(k, 0.05))); tw = d.textlength(v, font=f)
-    d.text((540 - tw / 2, 1040 - 260 * k), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
+    # iniş anında genişleyen halka + sarsıntı, sonra hafif nefes alma
+    rt = (t - 0.35) / 0.6
+    if 0 < rt < 1:
+        r = 200 + 420 * ease(rt)
+        d.ellipse([540 - r, 1000 - r, 540 + r, 1000 + r], outline=A(GOLD, 0.55 * (1 - rt)), width=int(14 * (1 - rt)) + 2)
+    sh = 10 * math.sin(t * 70) * max(0, 1 - (t - 0.35) / 0.25) if t > 0.35 else 0
+    br = 1 + 0.025 * math.sin(max(0, t - 0.8) * 3.2)
+    f = font("anton", int(380 * max(k, 0.05) * br)); tw = d.textlength(v, font=f)
+    d.text((540 - tw / 2 + sh, 1040 - 260 * k * br), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
     a = ease((t - 0.5) / 0.4); s = tr_upper(b.get("label", "")); fl = font("xb", 44); tw = d.textlength(s, font=fl)
     d.text((540 - tw / 2, 1275), s, font=fl, fill=A(CREAM, a))
 
@@ -312,12 +340,17 @@ def captions(d, s, t, first):
     x, y = (W - tw) / 2, 1385 + (1 - pop) * 24
     for w, a0, b0 in c:
         wl = d.textlength(w, font=CAP_F)
+        live = a0 - 0.05 <= t < b0 + 0.05  # karaoke: o an söylenen kelime
+        lift = 8 * ease((t - a0 + 0.05) / 0.1) if live else 0
         if w.lower().strip(",.:;?!'’") in hl:
-            d.rounded_rectangle([x - 10, y - 4, x + wl + 10, y + 86], 10, fill=A(GOLD, pop))
-            d.text((x, y), w, font=CAP_F, fill=A(INK, pop))
+            g = 8 if live else 0
+            d.rounded_rectangle([x - 10 - g / 2, y - 4 - lift - g / 2, x + wl + 10 + g / 2, y + 86 - lift + g / 2], 10, fill=A(GOLD, pop))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(INK, pop))
         else:
-            d.text((x + 3, y + 4), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
-            d.text((x, y), w, font=CAP_F, fill=A(CREAM, pop), stroke_width=3, stroke_fill=A((0, 0, 0), pop * 0.8))
+            spoken = t >= b0
+            col = GOLD if live else (CREAM if spoken else (205, 205, 195))
+            d.text((x + 3, y + 4 - lift), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(col, pop), stroke_width=4 if live else 3, stroke_fill=A((0, 0, 0), pop * 0.85))
         x += wl + sp
 
 def cta(d, t):
@@ -343,7 +376,14 @@ def frame(S, TOTAL, i, t, t0):
     d.text((134, 180), "TOUCHLINE VAULT", font=font("xb", 30), fill=A(CREAM, 0.95))
     captions(d, s, t, first)
     if s.get("cta"): cta(d, t)
-    return Image.alpha_composite(BG, ov).convert("RGB")
+    if not first: transition(d, t)
+    im = Image.alpha_composite(BG, ov).convert("RGB")
+    # kamera itişi: sahne başında hafif yakından başlayıp yerine oturur; ilk sahnede yavaş yaklaşma
+    z = 1 + 0.06 * (1 - ease(t / (TRANS + 0.2))) if not first else 1 + 0.035 * min(1, t / 3)
+    if z > 1.001:
+        cw, chh = int(W / z), int(H / z)
+        im = im.crop(((W - cw) // 2, (H - chh) // 2, (W - cw) // 2 + cw, (H - chh) // 2 + chh)).resize((W, H), Image.BILINEAR)
+    return im
 
 def run(SCENES):
     global CAP_F, BG, ROZET, LOGO
@@ -384,9 +424,42 @@ def run(SCENES):
         filt.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono,adelay={int(LEAD*1000)},apad,atrim=0:{sc['d']}[v{i}]")
     filt.append("".join(f"[v{i}]" for i in range(len(SCENES))) + f"concat=n={len(SCENES)}:v=0:a=1[voice]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[voice]", "voice.wav"], check=True)
-    # ambiyans: düşük tribün uğultusu (filtrelenmiş gürültü) + yumuşak bas nabız; başta/sonda fade yok (döngü)
-    amb = (f"aevalsrc=0.05*(random(0)*2-1)+0.025*sin(2*PI*55*t)*(0.5+0.5*sin(2*PI*2*t)):s=44100:d={TOTAL}")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "v2.mp4", "-i", "voice.wav", "-f", "lavfi", "-i", amb,
-                    "-filter_complex", "[2:a]lowpass=f=700,volume=0.6[bed];[1:a]volume=1.6[vo];[vo][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "video.mp4"], check=True)
+    bed, sfx = music_bed(SCENES, TOTAL)
+    # ses: konuşma öne, müzik konuşurken otomatik kısılır (sidechain), sonra -14 LUFS'a normalize
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "v2.mp4", "-i", "voice.wav", "-i", bed, "-i", sfx,
+                    "-filter_complex",
+                    "[1:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=120,volume=1.4,asplit=2[vo][sc];"
+                    "[2:a]volume=0.42[m];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[duck];"
+                    "[3:a]volume=0.8[fx];[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "video.mp4"], check=True)
     print("ok", round(TOTAL, 2))
+
+MUZIK_DIR = os.path.join(ROOT, "muzik")
+def music_bed(SCENES, TOTAL):
+    """Müzik altlığı + geçiş efektleri -> bed.wav.
+    touchline/muzik/ içinde lisanslı parça (.mp3/.wav/.m4a) varsa bölüm numarasına göre sırayla biri seçilir;
+    yoksa sablon/muzik.py telifsiz bir parça üretir. Sahne geçişlerine 'whoosh', ilk kareye 'impact' eklenir."""
+    import numpy as np, wave, hashlib
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import muzik as M
+    ep = os.path.basename(os.getcwd()); seed = int(hashlib.md5(ep.encode()).hexdigest(), 16) % 1000
+    tracks = sorted(f for f in os.listdir(MUZIK_DIR) if f.lower().endswith((".mp3", ".wav", ".m4a"))) if os.path.isdir(MUZIK_DIR) else []
+    N = int(TOTAL * M.SR)
+    if tracks:
+        src = os.path.join(MUZIK_DIR, tracks[seed % len(tracks)]); print("müzik:", tracks[seed % len(tracks)])
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-t", str(TOTAL), "-ac", "1", "-ar", str(M.SR), "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        mus = np.frombuffer(raw, np.float32).astype(np.float64)
+        if len(mus) < N: mus = np.tile(mus, N // max(1, len(mus)) + 1)
+        mus = mus[:N] / (np.max(np.abs(mus[:N])) + 1e-9) * 0.8
+        fo = int(1.2 * M.SR); mus[-fo:] *= np.linspace(1, 0, fo)
+    else:
+        print("müzik: üretilen (seed", seed, ")"); mus = M.make_track(TOTAL, seed)[:N]
+    sfx = np.zeros(N + M.SR * 2)
+    imp = M.impact(seed); sfx[: len(imp)] += imp * 0.55
+    t0 = 0.0
+    for i, s in enumerate(SCENES[:-1]):
+        t0 += s["d"]; w = M.whoosh(0.45, seed + i)
+        j = max(0, int((t0 - 0.3) * M.SR)); sfx[j: j + len(w)] += w * 0.45
+    M.write_wav("bed.wav", mus); M.write_wav("sfx.wav", sfx[:N])
+    return "bed.wav", "sfx.wav"
