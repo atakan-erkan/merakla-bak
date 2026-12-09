@@ -158,3 +158,50 @@ def write_wav(path, y):
 if __name__ == "__main__":
     import sys
     write_wav(sys.argv[1] if len(sys.argv) > 1 else "muzik_test.wav", make_track(30, int(sys.argv[2]) if len(sys.argv) > 2 else 1))
+
+# ---------------- sakin arka fon (v3) ----------------
+# Davul ve bas nabzı yok: yumuşak sinüs/üçgen pad + seyrek, keçe piyano benzeri notalar.
+# Konuşmanın altında "hissedilen ama dinlenmeyen" bir doku olsun diye tasarlandı.
+CALM_PROGS = [
+    [("D", 0), ("A", 0), ("B", 1), ("G", 0)],
+    [("C", 0), ("G", 0), ("A", 1), ("F", 0)],
+    [("F", 0), ("C", 0), ("D", 1), ("A#", 0)],
+    [("G", 0), ("D", 0), ("E", 1), ("C", 0)],
+]
+def _soft(f, n, t0=0.0):
+    t = np.arange(n) / SR + t0
+    return np.sin(2 * np.pi * f * t) + 0.18 * np.sin(4 * np.pi * f * t) + 0.05 * np.sin(6 * np.pi * f * t)
+
+def make_calm(duration, seed=1, bpm=84):
+    rng = np.random.default_rng(seed)
+    prog = CALM_PROGS[seed % len(CALM_PROGS)]
+    beat = 60.0 / bpm; span = 4 * beat  # her akor bir ölçü
+    N = int((duration + 3) * SR)
+    pad, keys, sub = np.zeros(N), np.zeros(N), np.zeros(N)
+    for k in range(int(duration / span) + 2):
+        root, minor = prog[k % 4]
+        i0 = int(k * span * SR)
+        if i0 >= N: break
+        n = min(int((span + 1.2) * SR), N - i0)
+        env = np.minimum(1, np.arange(n) / (0.9 * SR)) * np.minimum(1, (n - np.arange(n)) / (1.2 * SR))
+        p = np.zeros(n)
+        for nm, o in chord_notes(root, minor, 3):
+            for det in (-0.05, 0.05):
+                p += _soft(hz(nm, o) * 2 ** (det / 12), n, rng.uniform(0, 1))
+        pad[i0:i0 + n] += p * env * 0.12
+        s = _soft(hz(root, 2), n) * env * 0.10; sub[i0:i0 + n] += s
+        notes = chord_notes(root, minor, 4) + [chord_notes(root, minor, 5)[0]]
+        for b in (0, 1.5, 2.5, 3):  # seyrek, sakin melodi vuruşları
+            j = i0 + int(b * beat * SR)
+            if j >= N: break
+            m = min(int(1.6 * SR), N - j)
+            nm, o = notes[rng.integers(0, len(notes))]
+            keys[j:j + m] += _soft(hz(nm, o), m) * _env(m, 0.012, 0.55) * (0.09 if b == 0 else 0.06)
+    lfo = 0.85 + 0.15 * np.sin(2 * np.pi * 0.18 * np.arange(N) / SR)
+    pad = _f(pad * lfo, "low", 1400)
+    keys = _f(keys, "low", 3500)
+    d = int(beat * 0.75 * SR); echo = np.zeros(N); echo[d:] = keys[:-d] * 0.3
+    y = (pad + sub + keys + echo)[: int(duration * SR)]
+    fo = int(1.5 * SR); y[-fo:] *= np.linspace(1, 0, fo)
+    fi = int(0.6 * SR); y[:fi] *= np.linspace(0, 1, fi)
+    return y / (np.max(np.abs(y)) + 1e-9) * 0.7

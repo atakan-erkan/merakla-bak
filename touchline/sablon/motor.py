@@ -425,16 +425,22 @@ def run(SCENES):
     filt.append("".join(f"[v{i}]" for i in range(len(SCENES))) + f"concat=n={len(SCENES)}:v=0:a=1[voice]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[voice]", "voice.wav"], check=True)
     bed, sfx = music_bed(SCENES, TOTAL)
-    # ses: konuşma öne, müzik konuşurken otomatik kısılır (sidechain), sonra -14 LUFS'a normalize
+    # v3: müzik konuşmanın MUZIK_DB altında kalacak şekilde ölçülerek ayarlanır, konuşurken ayrıca kısılır
+    lv, lm = lufs("voice.wav"), lufs(bed)
+    g = 10 ** ((lv - MUZIK_DB - lm) / 20); print(f"konuşma {lv:.1f} LUFS, müzik {lm:.1f} -> kazanç {20*math.log10(g):.1f} dB")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "v2.mp4", "-i", "voice.wav", "-i", bed, "-i", sfx,
                     "-filter_complex",
-                    "[1:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=120,volume=1.4,asplit=2[vo][sc];"
-                    "[2:a]volume=0.42[m];[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[duck];"
-                    "[3:a]volume=0.8[fx];[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[a]",
+                    "[1:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=5:release=120,asplit=2[vo][sc];"
+                    f"[2:a]volume={g:.5f}[m];[m][sc]sidechaincompress=threshold=0.015:ratio=8:attack=20:release=400[duck];"
+                    f"[3:a]volume={g * 2.5:.5f}[fx];[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "video.mp4"], check=True)
     print("ok", round(TOTAL, 2))
 
 MUZIK_DIR = os.path.join(ROOT, "muzik")
+MUZIK_DB = 22  # müzik, konuşmadan bu kadar dB (LU) kısık; konuşma anında sidechain ile daha da iner
+def lufs(p):
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out)[-1])
 def music_bed(SCENES, TOTAL):
     """Müzik altlığı + geçiş efektleri -> bed.wav.
     touchline/muzik/ içinde lisanslı parça (.mp3/.wav/.m4a) varsa bölüm numarasına göre sırayla biri seçilir;
@@ -454,9 +460,9 @@ def music_bed(SCENES, TOTAL):
         mus = mus[:N] / (np.max(np.abs(mus[:N])) + 1e-9) * 0.8
         fo = int(1.2 * M.SR); mus[-fo:] *= np.linspace(1, 0, fo)
     else:
-        print("müzik: üretilen (seed", seed, ")"); mus = M.make_track(TOTAL, seed)[:N]
+        print("müzik: üretilen (seed", seed, ")"); mus = M.make_calm(TOTAL, seed)[:N]
     sfx = np.zeros(N + M.SR * 2)
-    imp = M.impact(seed); sfx[: len(imp)] += imp * 0.55
+    imp = M.impact(seed); sfx[: len(imp)] += imp * 0.35
     t0 = 0.0
     for i, s in enumerate(SCENES[:-1]):
         t0 += s["d"]; w = M.whoosh(0.45, seed + i)
