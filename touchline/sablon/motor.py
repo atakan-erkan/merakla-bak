@@ -150,20 +150,91 @@ def card(d, x, y, w, h, value, label, a, k, col=GOLD):
         sx = x + (w + 200) * ease(sw) - 100
         d.polygon([(sx, y + 4), (sx + 60, y + 4), (sx - 10, y + h - 4), (sx - 70, y + h - 4)], fill=A((255, 255, 255), 0.18 * (1 - sw)))
 
-def jersey(d, cx, cy, s, c1, c2, num, a, sway=0.0):
+# ---------------- forma (v3: gölgeli, yumuşak kenarlı, desenli; dönerek gelir) ----------------
+from PIL import ImageFilter, ImageChops
+JDESEN = {  # forma deseni: stripes (dikey çubuk), halves (parçalı), plain (düz), sleeves (düz gövde + renkli kol)
+    "Galatasaray": "halves", "Fenerbahçe": "stripes", "Beşiktaş": "stripes", "Trabzonspor": "sleeves",
+    "AEK": "plain", "Türkiye": "plain", "Başakşehir": "plain", "Samsunspor": "plain", "Göztepe": "halves",
+    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves",
+}
+_JC = {}
+def _jersey_shape(S):
+    # 1000x1100'lük tasarım alanında yumuşak hatlı forma silüeti (S: süper örnekleme ölçeği)
+    pts = [(300, 60), (400, 30), (440, 70), (500, 95), (560, 70), (600, 30), (700, 60), (860, 170), (960, 330),
+           (820, 420), (760, 360), (760, 1040), (500, 1070), (240, 1040), (240, 360), (180, 420), (40, 330), (140, 170)]
+    return [(x * S, y * S) for x, y in pts]
+def jersey_img(team_name, c1, c2, num, W0=520):
+    key = (team_name, c1, c2, num, W0)
+    if key in _JC: return _JC[key]
+    S = 2; FW, FH = 1000 * S, 1100 * S
+    shape = _jersey_shape(S)
+    mask = Image.new("L", (FW, FH), 0); ImageDraw.Draw(mask).polygon(shape, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.2 * S))
+    body = Image.new("RGB", (FW, FH), c1); db = ImageDraw.Draw(body)
+    pat = JDESEN.get(team_name, "stripes")
+    if pat == "stripes":
+        for k in range(-3, 4):
+            x0 = 500 * S + k * 130 * S - 34 * S
+            db.rectangle([x0, 0, x0 + 68 * S, FH], fill=c2)
+    elif pat == "halves":
+        db.rectangle([0, 0, 500 * S, FH], fill=c2)
+    elif pat == "sleeves":
+        db.polygon([(p[0], p[1]) for p in [(140*S,170*S),(300*S,60*S),(250*S,380*S),(180*S,420*S),(40*S,330*S)]], fill=c2)
+        db.polygon([(p[0], p[1]) for p in [(860*S,170*S),(700*S,60*S),(750*S,380*S),(820*S,420*S),(960*S,330*S)]], fill=c2)
+    # yaka ve kol ağızları ikinci renk (düz formada koyu ton)
+    trim = c2 if pat != "halves" else mix(c1, (0, 0, 0), 0.25)
+    db.line([(400*S, 32*S), (440*S, 72*S), (500*S, 98*S), (560*S, 72*S), (600*S, 32*S)], fill=trim, width=26 * S, joint="curve")
+    db.line([(40*S, 330*S), (180*S, 420*S)], fill=trim, width=34 * S)
+    db.line([(960*S, 330*S), (820*S, 420*S)], fill=trim, width=34 * S)
+    db.line([(240*S, 1030*S), (500*S, 1060*S), (760*S, 1030*S)], fill=mix(trim, (0, 0, 0), 0.2), width=18 * S)
+    # silindir gölgelendirme: kenarlar koyu, orta hafif açık
+    sh = Image.new("L", (FW, 1), 0)
+    for x in range(FW):
+        u = (x / FW - 0.5) * 2; sh.putpixel((x, 0), int(255 * (0.62 + 0.38 * (1 - u * u) ** 0.8)))
+    sh = sh.resize((FW, FH))
+    body = ImageChops.multiply(body, Image.merge("RGB", (sh, sh, sh)))
+    # kumaş kırışıkları: yumuşak açık/koyu çapraz bantlar
+    fold = Image.new("L", (FW, FH), 128); df = ImageDraw.Draw(fold)
+    for (x0, y0, x1, y1, v, w) in [(300, 250, 420, 900, 165, 50), (640, 200, 560, 950, 95, 60), (250, 480, 480, 560, 150, 30),
+                                   (700, 600, 520, 700, 100, 30), (420, 120, 560, 200, 150, 30)]:
+        df.line([(x0 * S, y0 * S), (x1 * S, y1 * S)], fill=v, width=w * S)
+    fold = fold.filter(ImageFilter.GaussianBlur(40 * S))
+    body = ImageChops.overlay(body, Image.merge("RGB", (fold, fold, fold)))
+    # üstten yumuşak ışık
+    gl = Image.new("L", (FW, FH), 0); ImageDraw.Draw(gl).ellipse([200*S, -300*S, 800*S, 500*S], fill=70)
+    gl = gl.filter(ImageFilter.GaussianBlur(120 * S))
+    body = Image.composite(Image.new("RGB", (FW, FH), (255, 255, 255)), body, gl)
+    im = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); im.paste(body, (0, 0), mask)
+    # dış hat
+    ol = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); ImageDraw.Draw(ol).line(shape + [shape[0]], fill=(0, 0, 0, 110), width=6 * S, joint="curve")
+    im = Image.alpha_composite(im, ol)
+    if num:
+        f = font("anton", 420 * S); tw = ImageDraw.Draw(im).textlength(num, font=f)
+        sl = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); ds = ImageDraw.Draw(sl)
+        ds.text((500 * S - tw / 2 + 10 * S, 300 * S + 14 * S), num, font=f, fill=(0, 0, 0, 120))
+        sl = sl.filter(ImageFilter.GaussianBlur(8 * S)); im = Image.alpha_composite(im, sl)
+        dn = ImageDraw.Draw(im)
+        dn.text((500 * S - tw / 2, 300 * S), num, font=f, fill=CREAM + (255,), stroke_width=16 * S, stroke_fill=mix(c1, (0, 0, 0), 0.35) + (255,))
+    # yere düşen gölge
+    out = Image.new("RGBA", (FW, FH + 160 * S), (0, 0, 0, 0))
+    shd = Image.new("L", out.size, 0); ImageDraw.Draw(shd).ellipse([220 * S, FH + 20 * S, 780 * S, FH + 110 * S], fill=120)
+    shd = shd.filter(ImageFilter.GaussianBlur(30 * S))
+    out.paste((0, 0, 0, 255), (0, 0), shd); out.alpha_composite(im)
+    w0 = W0; h0 = int(out.height * w0 / out.width)
+    out = out.resize((w0, h0), Image.LANCZOS)
+    _JC[key] = out; return out
+
+def jersey(d, cx, cy, s, c1, c2, num, a, sway=0.0, team_name=None, turn=1.0):
+    """turn: 0..1 yatay ölçek (dönerek gelme efekti), sway: hafif sallanma açısı (radyan)."""
     if a <= 0: return
-    pts = [(-150, -200), (-60, -230), (-30, -205), (30, -205), (60, -230), (150, -200), (250, -90), (190, -20),
-           (150, -60), (150, 230), (-150, 230), (-150, -60), (-190, -20), (-250, -90)]
-    ca, sa = math.cos(sway), math.sin(sway)
-    P = [(cx + s * (x * ca - y * sa), cy + s * (x * sa + y * ca)) for x, y in pts]
-    d.polygon(P, fill=A(c1, a))
-    for k in range(-2, 3):  # dikey şeritler
-        x0, x1 = k * 60 - 15, k * 60 + 15
-        q = [(cx + s * (xx * ca - yy * sa), cy + s * (xx * sa + yy * ca)) for xx, yy in [(x0, -200), (x1, -200), (x1, 230), (x0, 230)]]
-        d.polygon(q, fill=A(c2, a * 0.85))
-    d.line(P + [P[0]], fill=A((0, 0, 0), a * 0.5), width=max(3, int(6 * s)))
-    f = font("anton", int(230 * s)); tw = d.textlength(num, font=f)
-    d.text((cx - tw / 2, cy - 140 * s), num, font=f, fill=A(CREAM, a), stroke_width=int(10 * s), stroke_fill=A(c1, a))
+    base = jersey_img(team_name or "", c1, c2, num)
+    w = max(2, int(520 * s * max(0.04, abs(turn)) / 0.62 * 0.62 * 1.0 * 1.15)); h = max(2, int(base.height * 520 * s * 1.15 / base.width))
+    im = base.resize((w, h), Image.BILINEAR)
+    if abs(sway) > 0.002: im = im.rotate(math.degrees(sway), resample=Image.BICUBIC, expand=True)
+    if a < 0.999: im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    target = getattr(d, "_image", None)
+    if target is None: return
+    target.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height * 0.47)))
 
 def ball(d, x, y, r, a, rot=0):
     d.ellipse([x - r, y - r, x + r, y + r], fill=A(CREAM, a), outline=A(INK, a), width=3)
@@ -181,16 +252,21 @@ def block_vs(d, b, t):
         poly = [(x + off, y) for x, y in poly]
         d.polygon(poly, fill=A(mix(c1, (0, 0, 0), 0.35), 0.95))
         cx = (250 if side == "L" else 830) + off
-        jersey(d, cx, 1010, 0.58, c1, c2, info.get("num", ""), k, sway=0.04 * math.sin(t * 2 + (0 if side == "L" else 2)))
+        tr = ease(t / 0.8) * (0.92 + 0.08 * math.cos(t * 1.6 + (0 if side == "L" else 1.5)))  # dönerek gelir, sonra hafifçe döner
+        jersey(d, cx, 1000 - 8 * math.sin(t * 2.2 + (0 if side == "L" else 1.2)), 0.38, c1, c2, info.get("num", ""), k,
+               sway=0.05 * math.sin(t * 1.8 + (0 if side == "L" else 2)), team_name=info["team"], turn=tr)
         nm = tr_upper(info.get("label", info["team"])); f = font("anton", 64)
         while d.textlength(nm, font=f) > 440 and f.size > 34: f = font("anton", f.size - 4)
         d.text((cx - d.textlength(nm, font=f) / 2, y0 + 18), nm, font=f, fill=A(CREAM, k), stroke_width=4, stroke_fill=A((0, 0, 0), k))
-        if info.get("big"):
-            kb = ease((t - 0.6) / 0.4); fb = font("anton", 120); s = info["big"]
-            d.text((cx - d.textlength(s, font=fb) / 2, y1 - 210), s, font=fb, fill=A(GOLD if side == "L" else CREAM, kb), stroke_width=8, stroke_fill=A((0, 0, 0), kb))
-        if info.get("sub"):
-            ks = ease((t - 0.9) / 0.4); fs = font("xb", 30); s = tr_upper(info["sub"])
-            d.text((cx - d.textlength(s, font=fs) / 2, y1 - 40), s, font=fs, fill=A(CREAM, ks))
+        if info.get("big") and t > 0.6:
+            # skor: büyükten "çakılarak" yerine oturur (saydamlık yok; RGBA üzerine yarı saydam yazı formada delik açıyordu)
+            u = ease((t - 0.6 - (0 if side == "L" else 0.15)) / 0.3)
+            if u > 0:
+                fb = font("anton", int(118 * (1 + 1.4 * (1 - u)))); sc = info["big"]; tw = d.textlength(sc, font=fb)
+                d.text((cx, 1232), sc, font=fb, anchor="ms", fill=A(GOLD if side == "L" else CREAM, 1), stroke_width=8, stroke_fill=A((0, 0, 0), 1))
+        if info.get("sub") and t > 0.9:
+            ks = ease((t - 0.9) / 0.4); fs = font("xb", 30); sb = tr_upper(info["sub"])
+            if ks > 0.05: d.text((cx - d.textlength(sb, font=fs) / 2, y1 - 44 + (1 - ks) * 20), sb, font=fs, fill=A(CREAM, 1))
     ks = ease((t - 0.3) / 0.4)
     if ks > 0:  # iki panel arasındaki ışıklı çapraz ek yeri
         d.line([(595, y0), (595 - 100 * ks, y0 + (y1 - y0) * ks)], fill=A(GOLD, 0.9), width=8)
@@ -242,7 +318,8 @@ def block_list(d, b, t, step):
 
 def block_kit(d, b, t):
     c1, c2 = team(b["team"]); k = back(t / 0.5)
-    jersey(d, 540, 1030, 0.9 * max(k, 0.01), c1, c2, b.get("num", ""), min(1, k + 0.01), sway=0.05 * math.sin(t * 1.8))
+    jersey(d, 540, 1030 - 10 * math.sin(t * 2), 0.9 * max(k, 0.01), c1, c2, b.get("num", ""), min(1, k + 0.01),
+           sway=0.05 * math.sin(t * 1.8), team_name=b["team"], turn=ease(t / 0.8) * (0.93 + 0.07 * math.cos(t * 1.4)))
     for i, ch in enumerate(b.get("chips", [])):
         a = ease((t - 0.5 - i * 0.35) / 0.3)
         f = font("xb", 34); s = tr_upper(ch); tw = d.textlength(s, font=f)
