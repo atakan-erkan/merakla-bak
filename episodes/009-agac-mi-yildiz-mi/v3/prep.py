@@ -4,9 +4,9 @@ import numpy as np
 from scipy.io import wavfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-LEAD = 0.30          # video başında sesten önce
+LEAD = 0.0           # video başında sesten önce boşluk yok (döngüde duraksama olmasın)
 MAXGAP = 0.16        # bundan uzun sessizlik bu kadara indirilir
-TAIL = 0.25
+TAIL = 0.0           # son kelimeden sonra bekleme yok: video hemen başa döner
 
 SCENES = [
     dict(art="vs", tag="", hook="Ağaç mı daha çok,\nyıldız mı?",
@@ -57,7 +57,7 @@ while i < n:
         i += 1
 # sondaki ve baştaki sessizliği kırp
 nz = np.where(~quiet)[0]
-head, tail = max(0, nz[0] / sr - 0.03), min(n / sr, nz[-1] / sr + 0.08)
+head, tail = max(0, nz[0] / sr - 0.03), min(n / sr, nz[-1] / sr + 0.04)
 
 def tmap(t):
     t = max(head, min(tail, t))
