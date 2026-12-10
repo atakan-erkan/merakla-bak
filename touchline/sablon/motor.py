@@ -43,7 +43,10 @@ def mix(c1, c2, t): return tuple(int(lerp(a, b, t)) for a, b in zip(c1, c2))
 def A(c, a): return c + (int(255 * max(0, min(1, a))),)
 
 # ---------------- ses zamanlaması (altyazı) ----------------
-LEAD, TAIL, HOOK_HEAD = 0.25, 0.4, 1.4
+# Sahneler arası boşluk: eskiden 0.25 + 0.4 (+ wav'daki sessizlik) ~1 sn duraksama yaratıyordu.
+# Ses dosyaları artık akicilik.py ile kırpıldığından toplam geçiş ~0.4 sn = cümle arası doğal duraksama.
+LEAD, TAIL, HOOK_HEAD = 0.05, 0.26, 1.4
+GIRIS, CIKIS = 0.32, 0.22   # sahne içeriğinin giriş / çıkış hareket süreleri
 def probe(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 def speech_segments(p, dur):
@@ -105,6 +108,18 @@ def make_bg():
     return Image.composite(bg, dark, vig).convert("RGBA")
 BG = None
 ROZET = None
+GLOW = None
+_GC = {}
+def make_glow():
+    g = Image.new("L", (900, 900), 0); dg = ImageDraw.Draw(g)
+    for k in range(60):
+        r = 450 * (1 - k / 60); dg.ellipse([450 - r, 450 - r, 450 + r, 450 + r], fill=int(38 * (k / 60) ** 2))
+    im = Image.new("RGBA", (900, 900), GOLD + (0,)); im.putalpha(g); return im
+def _glow(a):
+    q = round(a, 2)
+    if q not in _GC:
+        im = GLOW.copy(); im.putalpha(GLOW.getchannel("A").point(lambda v: int(v * q))); _GC[q] = im
+    return _GC[q]
 
 def stripes(d, gt):
     off = (gt * 18) % 180
@@ -124,25 +139,102 @@ def card(d, x, y, w, h, value, label, a, k, col=GOLD):
     v = value
     m = re.match(r"^(\D*)(\d+)(.*)$", value)
     if m and k < 1: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(k)))}{m.group(3)}"
-    fv = font("anton", 96)
-    while d.textlength(v, font=fv) > w - 50 and fv.size > 40: fv = font("anton", fv.size - 6)
-    d.text((x + 32, y + 12), v, font=fv, fill=A(col, a))
-    d.text((x + 34, y + h - 54), tr_upper(label), font=font("xb", 30), fill=A(CREAM, a))
+    fv = font("anton", 118)
+    while d.textlength(v, font=fv) > w - 60 and fv.size > 40: fv = font("anton", fv.size - 6)
+    d.text((x + 34, y + 10), v, font=fv, fill=A(col, a))
+    fl = font("xb", 34); lab = tr_upper(label)
+    while d.textlength(lab, font=fl) > w - 60 and fl.size > 22: fl = font("xb", fl.size - 2)
+    d.text((x + 36, y + h - 58), lab, font=fl, fill=A(CREAM, a))
+    sw = (k - 1.05) / 0.5  # kart oturduktan sonra üzerinden geçen ışık
+    if 0 < sw < 1:
+        sx = x + (w + 200) * ease(sw) - 100
+        d.polygon([(sx, y + 4), (sx + 60, y + 4), (sx - 10, y + h - 4), (sx - 70, y + h - 4)], fill=A((255, 255, 255), 0.18 * (1 - sw)))
 
-def jersey(d, cx, cy, s, c1, c2, num, a, sway=0.0):
+# ---------------- forma (v3: gölgeli, yumuşak kenarlı, desenli; dönerek gelir) ----------------
+from PIL import ImageFilter, ImageChops
+JDESEN = {  # forma deseni: stripes (dikey çubuk), halves (parçalı), plain (düz), sleeves (düz gövde + renkli kol)
+    "Galatasaray": "halves", "Fenerbahçe": "stripes", "Beşiktaş": "stripes", "Trabzonspor": "sleeves",
+    "AEK": "plain", "Türkiye": "plain", "Başakşehir": "plain", "Samsunspor": "plain", "Göztepe": "halves",
+    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves",
+}
+_JC = {}
+def _jersey_shape(S):
+    # 1000x1100'lük tasarım alanında yumuşak hatlı forma silüeti (S: süper örnekleme ölçeği)
+    pts = [(300, 60), (400, 30), (440, 70), (500, 95), (560, 70), (600, 30), (700, 60), (860, 170), (960, 330),
+           (820, 420), (760, 360), (760, 1040), (500, 1070), (240, 1040), (240, 360), (180, 420), (40, 330), (140, 170)]
+    return [(x * S, y * S) for x, y in pts]
+def jersey_img(team_name, c1, c2, num, W0=520):
+    key = (team_name, c1, c2, num, W0)
+    if key in _JC: return _JC[key]
+    S = 2; FW, FH = 1000 * S, 1100 * S
+    shape = _jersey_shape(S)
+    mask = Image.new("L", (FW, FH), 0); ImageDraw.Draw(mask).polygon(shape, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.2 * S))
+    body = Image.new("RGB", (FW, FH), c1); db = ImageDraw.Draw(body)
+    pat = JDESEN.get(team_name, "stripes")
+    if pat == "stripes":
+        for k in range(-3, 4):
+            x0 = 500 * S + k * 130 * S - 34 * S
+            db.rectangle([x0, 0, x0 + 68 * S, FH], fill=c2)
+    elif pat == "halves":
+        db.rectangle([0, 0, 500 * S, FH], fill=c2)
+    elif pat == "sleeves":
+        db.polygon([(p[0], p[1]) for p in [(140*S,170*S),(300*S,60*S),(250*S,380*S),(180*S,420*S),(40*S,330*S)]], fill=c2)
+        db.polygon([(p[0], p[1]) for p in [(860*S,170*S),(700*S,60*S),(750*S,380*S),(820*S,420*S),(960*S,330*S)]], fill=c2)
+    # yaka ve kol ağızları ikinci renk (düz formada koyu ton)
+    trim = c2 if pat != "halves" else mix(c1, (0, 0, 0), 0.25)
+    db.line([(400*S, 32*S), (440*S, 72*S), (500*S, 98*S), (560*S, 72*S), (600*S, 32*S)], fill=trim, width=26 * S, joint="curve")
+    db.line([(40*S, 330*S), (180*S, 420*S)], fill=trim, width=34 * S)
+    db.line([(960*S, 330*S), (820*S, 420*S)], fill=trim, width=34 * S)
+    db.line([(240*S, 1030*S), (500*S, 1060*S), (760*S, 1030*S)], fill=mix(trim, (0, 0, 0), 0.2), width=18 * S)
+    # silindir gölgelendirme: kenarlar koyu, orta hafif açık
+    sh = Image.new("L", (FW, 1), 0)
+    for x in range(FW):
+        u = (x / FW - 0.5) * 2; sh.putpixel((x, 0), int(255 * (0.62 + 0.38 * (1 - u * u) ** 0.8)))
+    sh = sh.resize((FW, FH))
+    body = ImageChops.multiply(body, Image.merge("RGB", (sh, sh, sh)))
+    # kumaş kırışıkları: yumuşak açık/koyu çapraz bantlar
+    fold = Image.new("L", (FW, FH), 128); df = ImageDraw.Draw(fold)
+    for (x0, y0, x1, y1, v, w) in [(300, 250, 420, 900, 165, 50), (640, 200, 560, 950, 95, 60), (250, 480, 480, 560, 150, 30),
+                                   (700, 600, 520, 700, 100, 30), (420, 120, 560, 200, 150, 30)]:
+        df.line([(x0 * S, y0 * S), (x1 * S, y1 * S)], fill=v, width=w * S)
+    fold = fold.filter(ImageFilter.GaussianBlur(40 * S))
+    body = ImageChops.overlay(body, Image.merge("RGB", (fold, fold, fold)))
+    # üstten yumuşak ışık
+    gl = Image.new("L", (FW, FH), 0); ImageDraw.Draw(gl).ellipse([200*S, -300*S, 800*S, 500*S], fill=70)
+    gl = gl.filter(ImageFilter.GaussianBlur(120 * S))
+    body = Image.composite(Image.new("RGB", (FW, FH), (255, 255, 255)), body, gl)
+    im = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); im.paste(body, (0, 0), mask)
+    # dış hat
+    ol = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); ImageDraw.Draw(ol).line(shape + [shape[0]], fill=(0, 0, 0, 110), width=6 * S, joint="curve")
+    im = Image.alpha_composite(im, ol)
+    if num:
+        f = font("anton", 420 * S); tw = ImageDraw.Draw(im).textlength(num, font=f)
+        sl = Image.new("RGBA", (FW, FH), (0, 0, 0, 0)); ds = ImageDraw.Draw(sl)
+        ds.text((500 * S - tw / 2 + 10 * S, 300 * S + 14 * S), num, font=f, fill=(0, 0, 0, 120))
+        sl = sl.filter(ImageFilter.GaussianBlur(8 * S)); im = Image.alpha_composite(im, sl)
+        dn = ImageDraw.Draw(im)
+        dn.text((500 * S - tw / 2, 300 * S), num, font=f, fill=CREAM + (255,), stroke_width=16 * S, stroke_fill=mix(c1, (0, 0, 0), 0.35) + (255,))
+    # yere düşen gölge
+    out = Image.new("RGBA", (FW, FH + 160 * S), (0, 0, 0, 0))
+    shd = Image.new("L", out.size, 0); ImageDraw.Draw(shd).ellipse([220 * S, FH + 20 * S, 780 * S, FH + 110 * S], fill=120)
+    shd = shd.filter(ImageFilter.GaussianBlur(30 * S))
+    out.paste((0, 0, 0, 255), (0, 0), shd); out.alpha_composite(im)
+    w0 = W0; h0 = int(out.height * w0 / out.width)
+    out = out.resize((w0, h0), Image.LANCZOS)
+    _JC[key] = out; return out
+
+def jersey(d, cx, cy, s, c1, c2, num, a, sway=0.0, team_name=None, turn=1.0):
+    """turn: 0..1 yatay ölçek (dönerek gelme efekti), sway: hafif sallanma açısı (radyan)."""
     if a <= 0: return
-    pts = [(-150, -200), (-60, -230), (-30, -205), (30, -205), (60, -230), (150, -200), (250, -90), (190, -20),
-           (150, -60), (150, 230), (-150, 230), (-150, -60), (-190, -20), (-250, -90)]
-    ca, sa = math.cos(sway), math.sin(sway)
-    P = [(cx + s * (x * ca - y * sa), cy + s * (x * sa + y * ca)) for x, y in pts]
-    d.polygon(P, fill=A(c1, a))
-    for k in range(-2, 3):  # dikey şeritler
-        x0, x1 = k * 60 - 15, k * 60 + 15
-        q = [(cx + s * (xx * ca - yy * sa), cy + s * (xx * sa + yy * ca)) for xx, yy in [(x0, -200), (x1, -200), (x1, 230), (x0, 230)]]
-        d.polygon(q, fill=A(c2, a * 0.85))
-    d.line(P + [P[0]], fill=A((0, 0, 0), a * 0.5), width=max(3, int(6 * s)))
-    f = font("anton", int(230 * s)); tw = d.textlength(num, font=f)
-    d.text((cx - tw / 2, cy - 140 * s), num, font=f, fill=A(CREAM, a), stroke_width=int(10 * s), stroke_fill=A(c1, a))
+    base = jersey_img(team_name or "", c1, c2, num)
+    w = max(2, int(520 * s * max(0.04, abs(turn)) / 0.62 * 0.62 * 1.0 * 1.15)); h = max(2, int(base.height * 520 * s * 1.15 / base.width))
+    im = base.resize((w, h), Image.BILINEAR)
+    if abs(sway) > 0.002: im = im.rotate(math.degrees(sway), resample=Image.BICUBIC, expand=True)
+    if a < 0.999: im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    target = getattr(d, "_image", None)
+    if target is None: return
+    target.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height * 0.47)))
 
 def ball(d, x, y, r, a, rot=0):
     d.ellipse([x - r, y - r, x + r, y + r], fill=A(CREAM, a), outline=A(INK, a), width=3)
@@ -160,16 +252,24 @@ def block_vs(d, b, t):
         poly = [(x + off, y) for x, y in poly]
         d.polygon(poly, fill=A(mix(c1, (0, 0, 0), 0.35), 0.95))
         cx = (250 if side == "L" else 830) + off
-        jersey(d, cx, 1010, 0.58, c1, c2, info.get("num", ""), k, sway=0.04 * math.sin(t * 2 + (0 if side == "L" else 2)))
+        tr = ease(t / 0.8) * (0.92 + 0.08 * math.cos(t * 1.6 + (0 if side == "L" else 1.5)))  # dönerek gelir, sonra hafifçe döner
+        jersey(d, cx, 1000 - 8 * math.sin(t * 2.2 + (0 if side == "L" else 1.2)), 0.38, c1, c2, info.get("num", ""), k,
+               sway=0.05 * math.sin(t * 1.8 + (0 if side == "L" else 2)), team_name=info["team"], turn=tr)
         nm = tr_upper(info.get("label", info["team"])); f = font("anton", 64)
         while d.textlength(nm, font=f) > 440 and f.size > 34: f = font("anton", f.size - 4)
         d.text((cx - d.textlength(nm, font=f) / 2, y0 + 18), nm, font=f, fill=A(CREAM, k), stroke_width=4, stroke_fill=A((0, 0, 0), k))
-        if info.get("big"):
-            kb = ease((t - 0.6) / 0.4); fb = font("anton", 120); s = info["big"]
-            d.text((cx - d.textlength(s, font=fb) / 2, y1 - 210), s, font=fb, fill=A(GOLD if side == "L" else CREAM, kb), stroke_width=8, stroke_fill=A((0, 0, 0), kb))
-        if info.get("sub"):
-            ks = ease((t - 0.9) / 0.4); fs = font("xb", 30); s = tr_upper(info["sub"])
-            d.text((cx - d.textlength(s, font=fs) / 2, y1 - 40), s, font=fs, fill=A(CREAM, ks))
+        if info.get("big") and t > 0.6:
+            # skor: büyükten "çakılarak" yerine oturur (saydamlık yok; RGBA üzerine yarı saydam yazı formada delik açıyordu)
+            u = ease((t - 0.6 - (0 if side == "L" else 0.15)) / 0.3)
+            if u > 0:
+                fb = font("anton", int(118 * (1 + 1.4 * (1 - u)))); sc = info["big"]; tw = d.textlength(sc, font=fb)
+                d.text((cx, 1232), sc, font=fb, anchor="ms", fill=A(GOLD if side == "L" else CREAM, 1), stroke_width=8, stroke_fill=A((0, 0, 0), 1))
+        if info.get("sub") and t > 0.9:
+            ks = ease((t - 0.9) / 0.4); fs = font("xb", 30); sb = tr_upper(info["sub"])
+            if ks > 0.05: d.text((cx - d.textlength(sb, font=fs) / 2, y1 - 44 + (1 - ks) * 20), sb, font=fs, fill=A(CREAM, 1))
+    ks = ease((t - 0.3) / 0.4)
+    if ks > 0:  # iki panel arasındaki ışıklı çapraz ek yeri
+        d.line([(595, y0), (595 - 100 * ks, y0 + (y1 - y0) * ks)], fill=A(GOLD, 0.9), width=8)
     kv = back((t - 0.4) / 0.5)
     if kv > 0:
         r = 70 * kv; cx, cy = 545, (y0 + y1) / 2
@@ -186,7 +286,7 @@ def block_cards(d, b, t, step):
         if n == 1: x, w = 60, 960
         elif n == 3 and i == 2: x, w = 60, 960
         else: x, w = (60 if c == 0 else 550), 470
-        card(d, x, 775 + r * 200, w, 175, val, lab, a, k, col)
+        card(d, x, 760 + r * 225, w, 200, val, lab, a, k, col)
 
 def block_bars(d, b, t, step):
     items = b["items"]; mx = b.get("max") or max(float(it[1]) for it in items)
@@ -205,16 +305,21 @@ def block_list(d, b, t, step):
     for i, s in enumerate(b["items"]):
         st = 0.15 + i * step; a = ease((t - st) / 0.3)
         if a <= 0: continue
-        y = 785 + i * 112; x = 60 - (1 - a) * 80
-        d.rounded_rectangle([x, y, x + 960, y + 92], 12, fill=A(PANEL, 0.9 * a), outline=A((255, 255, 255), 0.12 * a), width=2)
-        d.rounded_rectangle([x + 22, y + 22, x + 70, y + 70], 8, outline=A(GOLD, a), width=4)
+        y = 770 + i * 150; x = 60 - (1 - a) * 120
+        act = (t - st) < step + 0.2  # o an anlatılan madde vurgulu
+        d.rounded_rectangle([x, y, x + 960, y + 126], 16, fill=A(mix(PANEL, (40, 34, 10), 0.6 if act else 0), 0.92 * a),
+                            outline=A(GOLD if act else (255, 255, 255), (0.8 if act else 0.12) * a), width=3)
+        d.rounded_rectangle([x + 28, y + 33, x + 88, y + 93], 10, outline=A(GOLD, a), width=5)
         ck = ease((t - st - 0.2) / 0.25)
-        if ck > 0: d.line([(x + 32, y + 46), (x + 44, y + 58), (x + 32 + 30 * ck, y + 58 - 28 * ck)], fill=A(GOLD, 1), width=6)
-        d.text((x + 92, y + 22), s, font=font("xb", 40), fill=A(CREAM, a))
+        if ck > 0: d.line([(x + 40, y + 63), (x + 55, y + 78), (x + 40 + 38 * ck, y + 78 - 36 * ck)], fill=A(GOLD, 1), width=8)
+        f = font("xb", 50)
+        while d.textlength(s, font=f) > 820 and f.size > 30: f = font("xb", f.size - 2)
+        d.text((x + 116, y + 63), s, font=f, fill=A(CREAM, a), anchor="lm")
 
 def block_kit(d, b, t):
     c1, c2 = team(b["team"]); k = back(t / 0.5)
-    jersey(d, 540, 1030, 0.9 * max(k, 0.01), c1, c2, b.get("num", ""), min(1, k + 0.01), sway=0.05 * math.sin(t * 1.8))
+    jersey(d, 540, 1030 - 10 * math.sin(t * 2), 0.9 * max(k, 0.01), c1, c2, b.get("num", ""), min(1, k + 0.01),
+           sway=0.05 * math.sin(t * 1.8), team_name=b["team"], turn=ease(t / 0.8) * (0.93 + 0.07 * math.cos(t * 1.4)))
     for i, ch in enumerate(b.get("chips", [])):
         a = ease((t - 0.5 - i * 0.35) / 0.3)
         f = font("xb", 34); s = tr_upper(ch); tw = d.textlength(s, font=f)
@@ -232,10 +337,22 @@ def block_timeline(d, b, t, step):
         x = 80 + 920 * m / 90
         d.line([(x, y - 18), (x, y + 18)], fill=A(CREAM, a0), width=6)
         d.text((x - 20, y + 30), lab, font=font("b", 30), fill=A(CREAM, a0 * 0.7))
+    # bir sonraki gole doğru çizgi üzerinde yuvarlanan top
+    its = b["items"]; nxt = min(len(its) - 1, max(0, int((t - 0.4) // step) + 1)) if step > 0 else 0
+    if t > 0.2:
+        pi = max(0, nxt - 1); x0 = 80 + 920 * min(its[pi][0], 90) / 90 if t > 0.4 else 80
+        x1 = 80 + 920 * min(its[nxt][0], 90) / 90; u = ease(((t - 0.4) % step) / max(0.2, step * 0.8)) if t > 0.4 else ease((t - 0.2) / 0.2)
+        if t - 0.4 > step * (len(its) - 1) + 0.45: x0 = x1; u = 1
+        bx_ = lerp(x0, x1, u)
+        ball(d, bx_, y - 46 - 10 * abs(math.sin(t * 9)), 16, a0, rot=t * 8)
     for i, it in enumerate(b["items"]):
         mn, who = it[0], it[1]; st = 0.4 + i * step; k = back((t - st) / 0.45)
         if k <= 0: continue
         x = 80 + 920 * min(mn, 90) / 90; up = i % 2 == 0
+        rk = (t - st) / 0.6
+        if 0 < rk < 1:
+            rr = 30 + 90 * ease(rk)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=A(GOLD, 0.8 * (1 - rk)), width=int(8 * (1 - rk)) + 2)
         ball(d, x, y, 26 * k + 1, 1, rot=t * 2)
         yy = y - 190 if up else y + 90
         f = font("anton", 54); s = tr_upper(who); tw = d.textlength(s, font=f)
@@ -250,8 +367,17 @@ def block_bignum(d, b, t):
     k = back(t / 0.5); v = b["value"]
     m = re.match(r"^(\D*)(\d+)(.*)$", v)
     if m: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(t / 0.8)))}{m.group(3)}"
-    f = font("anton", int(380 * max(k, 0.05))); tw = d.textlength(v, font=f)
-    d.text((540 - tw / 2, 1040 - 260 * k), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
+    rt = (t - 0.3) / 0.7
+    if 0 < rt < 1:
+        for j, gap in enumerate((0, 0.18)):
+            u = rt - gap
+            if 0 < u < 1:
+                r = 180 + 460 * ease(u)
+                d.ellipse([540 - r, 990 - r, 540 + r, 990 + r], outline=A(GOLD, 0.6 * (1 - u)), width=int(16 * (1 - u)) + 2)
+    sh = 12 * math.sin(t * 60) * max(0.0, 1 - (t - 0.3) / 0.3) if t > 0.3 else 0.0
+    br = 1 + 0.02 * math.sin(max(0.0, t - 0.8) * 3.0)
+    f = font("anton", int(380 * max(k, 0.05) * br)); tw = d.textlength(v, font=f)
+    d.text((540 - tw / 2 + sh, 1040 - 260 * k * br), v, font=f, fill=A(GOLD, 1), stroke_width=10, stroke_fill=A(INK, 1))
     a = ease((t - 0.5) / 0.4); s = tr_upper(b.get("label", "")); fl = font("xb", 44); tw = d.textlength(s, font=fl)
     d.text((540 - tw / 2, 1275), s, font=fl, fill=A(CREAM, a))
 
@@ -312,12 +438,15 @@ def captions(d, s, t, first):
     x, y = (W - tw) / 2, 1385 + (1 - pop) * 24
     for w, a0, b0 in c:
         wl = d.textlength(w, font=CAP_F)
+        live = a0 - 0.04 <= t < b0 + 0.04
+        lift = 6 * ease((t - a0 + 0.04) / 0.1) if live else 0
         if w.lower().strip(",.:;?!'’") in hl:
-            d.rounded_rectangle([x - 10, y - 4, x + wl + 10, y + 86], 10, fill=A(GOLD, pop))
-            d.text((x, y), w, font=CAP_F, fill=A(INK, pop))
+            d.rounded_rectangle([x - 10, y - 4 - lift, x + wl + 10, y + 86 - lift], 10, fill=A(GOLD, pop))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(INK, pop))
         else:
-            d.text((x + 3, y + 4), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
-            d.text((x, y), w, font=CAP_F, fill=A(CREAM, pop), stroke_width=3, stroke_fill=A((0, 0, 0), pop * 0.8))
+            col = GOLD if live else (CREAM if t >= b0 else (200, 200, 190))
+            d.text((x + 3, y + 4 - lift), w, font=CAP_F, fill=A((0, 0, 0), pop * 0.6))
+            d.text((x, y - lift), w, font=CAP_F, fill=A(col, pop), stroke_width=3, stroke_fill=A((0, 0, 0), pop * 0.8))
         x += wl + sp
 
 def cta(d, t):
@@ -333,9 +462,27 @@ def frame(S, TOTAL, i, t, t0):
     s = S[i]; gt = t0 + t; first = i == 0
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     stripes(d, gt)
+    # blokların arkasında nefes alan altın ışıma
+    ga = 0.55 + 0.25 * math.sin(gt * 2.2)
+    ov.alpha_composite(_glow(ga), (540 - GLOW.width // 2, 1030 - GLOW.height // 2))
+    cl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(cl)
     tt = t + (HOOK_HEAD if first else 0)
-    draw_blocks(d, ov, s, tt)
-    header(d, s, t, first)
+    draw_blocks(dc, cl, s, tt)
+    header(dc, s, t, first)
+    last = i == len(S) - 1
+    ein = 1.0 if first else ease(t / GIRIS)
+    eout = 0.0 if last else ease((t - (s["d"] - CIKIS)) / CIKIS)
+    z = 1 + 0.035 * (t / s["d"]) + 0.04 * (1 - ein)  # yavaş yakınlaşma (Ken Burns) + girişte hafif büyükten oturma
+    if z > 1.001:
+        cw, chh = int(W * z), int(H * z)
+        big = cl.resize((cw, chh), Image.BILINEAR)
+        ox, oy = int(540 * z - 540), int(1000 * z - 1000)
+        cl = big.crop((ox, oy, ox + W, oy + H))
+    alpha = ein * (1 - eout)
+    if alpha < 0.999: cl.putalpha(cl.getchannel("A").point(lambda v: int(v * alpha)))
+    dx = int((1 - ein) * 110 - eout * 110)
+    if dx >= 0: ov.alpha_composite(cl.crop((0, 0, W - dx, H)), (dx, 0))
+    else: ov.alpha_composite(cl.crop((-dx, 0, W, H)), (0, 0))
     # ilerleme çubuğu + rozet
     d.rounded_rectangle([60, 120, W - 60, 128], 4, fill=(255, 255, 255, 50))
     d.rounded_rectangle([60, 120, 60 + (W - 120) * (gt / TOTAL), 128], 4, fill=A(GOLD, 1))
@@ -346,9 +493,9 @@ def frame(S, TOTAL, i, t, t0):
     return Image.alpha_composite(BG, ov).convert("RGB")
 
 def run(SCENES):
-    global CAP_F, BG, ROZET, LOGO
+    global CAP_F, BG, ROZET, LOGO, GLOW
     CAP_F = font("xb", 70)
-    BG = make_bg()
+    BG = make_bg(); GLOW = make_glow()
     ROZET = Image.open(os.path.join(ROOT, "brand", "rozet-160.png")).convert("RGBA").resize((60, 60), Image.LANCZOS)
     LOGO = Image.open(os.path.join(ROOT, "brand", "rozet-160.png")).convert("RGBA").resize((420, 420), Image.LANCZOS)
     for i, s in enumerate(SCENES):
