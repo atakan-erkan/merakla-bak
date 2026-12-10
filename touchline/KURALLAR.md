@@ -28,10 +28,12 @@ Bu klasör (`touchline/`, depo `atakan-erkan/merakla-bak`) Touchline Vault kanal
 5. Seslendirme: Speko `audio.synthesize`, her sahne ayrı → `touchline/episodes/<NNN-konu>/vo/s0.wav ...`
    - body: `{"text": ..., "intent": {"language": "tr", "optimizeFor": "balanced"}, "voice": "91e91d74-8eb4-43cd-97d3-7466c21db00d", "constraints": {"allowedProviders": {"tts": ["cartesia"]}}}`
    - Ses dosyası araç sonucunda verilen yerel yola kaydedilir; oradan `vo/` içine kopyala.
+   - **Akıcılık (zorunlu):** tüm sahneler `vo/` içine kopyalandıktan sonra bölüm klasöründe `python3 ../../sablon/akicilik.py` çalıştır. Konuşmaya dokunmadan baştaki/sondaki boşlukları kırpar ve uzun duraksamaları kısaltır (orijinaller `vo_orijinal/`'e yedeklenir). Seslendirmeyi tek seferde üretip bölme, hızlandırma ya da geçiş sesi ekleme denendi ve kullanıcı istemedi.
    - Sayıları okunuşuyla yaz; çok kelimeli sayıları tireyle birleştir ki altyazıda tek kelime olsun: `say="On-dört maçta"` ↔ `show="14 maçta"`. Yabancı isimleri okunuşuyla (`Onuaçu` ↔ `Onuachu`).
 6. Video: `touchline/episodes/002-trabzonspor-9da9/make.py` dosyasını örnek al, yeni bölüm klasörüne kopyala, sadece `SCENES` verisini değiştir. **Motor `touchline/sablon/motor.py`'ye dokunma** (yeni bir blok türü gerçekten gerekirse ekleyebilirsin, eskileri bozma).
    - Sahne alanları: `kicker` (küçük üst etiket), `title` (2 satır), `say`, `show` (isteğe bağlı, kelime sayısı say ile aynı), `hl` (altyazıda altın kutuya alınacak kelimeler, ekrandaki yazımıyla), `blocks`, `cta`.
    - Blok türleri: `kit` (takım forması + numara + etiketler), `vs` (iki takım, forma, dev rakam), `cards` (2-4 rakam kartı, sayarak gelir), `bars` (puan/gol karşılaştırma çubukları, takım renkli), `list` (işaretlenen maddeler), `timeline` (gol dakikaları), `bignum` (dev rakam), `logo` (kanal rozeti). Takım renkleri motorda `TEAMS` içinde; yoksa ekle.
+   - Animasyon motoru (10 Ara 2026 v3): formalar gölgeli ve takım desenli (`JDESEN`; yeni takım eklerken desenini de yaz), sahneler kayarak girip çıkar, karaoke altyazı. Müzik altlığı değişmedi.
    - **Gerçek fotoğraf, kulüp logosu, maç görüntüsü ve TV ekran görüntüsü kullanma** (telif). Sadece motorun çizdiği formalar, sayılar, şekiller.
    - Ekranda her 2-3 saniyede bir şey değişsin: her sahnede en az bir blok olsun, çok maddeli bloklar sırayla gelir.
 7. Önizleme: `python3 make.py preview` → `sheet.png`'ye bak (Read aracıyla). İlk kare (p0) boş olmamalı. Taşma/üst üste binme varsa düzelt. Sonra `python3 make.py` → `video.mp4`.

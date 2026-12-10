@@ -139,12 +139,12 @@ def card(d, x, y, w, h, value, label, a, k, col=GOLD):
     v = value
     m = re.match(r"^(\D*)(\d+)(.*)$", value)
     if m and k < 1: v = f"{m.group(1)}{int(round(int(m.group(2)) * ease(k)))}{m.group(3)}"
-    fv = font("anton", 118)
+    fv = font("anton", 104)
     while d.textlength(v, font=fv) > w - 60 and fv.size > 40: fv = font("anton", fv.size - 6)
-    d.text((x + 34, y + 10), v, font=fv, fill=A(col, a))
-    fl = font("xb", 34); lab = tr_upper(label)
+    d.text((x + 34, y + 122), v, font=fv, fill=A(col, a), anchor="ls")  # taban çizgisine hizalı: etikete binmez
+    fl = font("xb", 32); lab = tr_upper(label)
     while d.textlength(lab, font=fl) > w - 60 and fl.size > 22: fl = font("xb", fl.size - 2)
-    d.text((x + 36, y + h - 58), lab, font=fl, fill=A(CREAM, a))
+    d.text((x + 36, y + h - 26), lab, font=fl, fill=A(CREAM, a), anchor="ls")
     sw = (k - 1.05) / 0.5  # kart oturduktan sonra üzerinden geçen ışık
     if 0 < sw < 1:
         sx = x + (w + 200) * ease(sw) - 100
