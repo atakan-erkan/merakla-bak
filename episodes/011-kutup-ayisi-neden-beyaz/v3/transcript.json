@@ -1,0 +1,369 @@
+{
+ "words": [
+  {
+   "text": "Kutup",
+   "start_ms": 100,
+   "end_ms": 200
+  },
+  {
+   "text": "ayısı",
+   "start_ms": 200,
+   "end_ms": 500
+  },
+  {
+   "text": "aslında",
+   "start_ms": 500,
+   "end_ms": 900
+  },
+  {
+   "text": "beyaz",
+   "start_ms": 900,
+   "end_ms": 1200
+  },
+  {
+   "text": "değil.",
+   "start_ms": 1200,
+   "end_ms": 1500
+  },
+  {
+   "text": "Peki",
+   "start_ms": 2000,
+   "end_ms": 2200
+  },
+  {
+   "text": "neden",
+   "start_ms": 2200,
+   "end_ms": 2500
+  },
+  {
+   "text": "beyaz",
+   "start_ms": 2500,
+   "end_ms": 2800
+  },
+  {
+   "text": "görünüyor?",
+   "start_ms": 2800,
+   "end_ms": 3300
+  },
+  {
+   "text": "Kalın",
+   "start_ms": 3500,
+   "end_ms": 3800
+  },
+  {
+   "text": "kürkünün",
+   "start_ms": 3800,
+   "end_ms": 4200
+  },
+  {
+   "text": "altındaki",
+   "start_ms": 4200,
+   "end_ms": 4700
+  },
+  {
+   "text": "derisi",
+   "start_ms": 4700,
+   "end_ms": 5100
+  },
+  {
+   "text": "simsiyah.",
+   "start_ms": 5100,
+   "end_ms": 5600
+  },
+  {
+   "text": "Yavruları",
+   "start_ms": 6200,
+   "end_ms": 6700
+  },
+  {
+   "text": "pembe",
+   "start_ms": 6700,
+   "end_ms": 7000
+  },
+  {
+   "text": "derili",
+   "start_ms": 7000,
+   "end_ms": 7400
+  },
+  {
+   "text": "doğar,",
+   "start_ms": 7400,
+   "end_ms": 7800
+  },
+  {
+   "text": "derileri",
+   "start_ms": 8000,
+   "end_ms": 8400
+  },
+  {
+   "text": "birkaç",
+   "start_ms": 8400,
+   "end_ms": 8800
+  },
+  {
+   "text": "ayda",
+   "start_ms": 8800,
+   "end_ms": 9000
+  },
+  {
+   "text": "kararır.",
+   "start_ms": 9000,
+   "end_ms": 9600
+  },
+  {
+   "text": "Dış",
+   "start_ms": 10100,
+   "end_ms": 10300
+  },
+  {
+   "text": "tüyleri",
+   "start_ms": 10300,
+   "end_ms": 10600
+  },
+  {
+   "text": "de",
+   "start_ms": 10600,
+   "end_ms": 10700
+  },
+  {
+   "text": "beyaz",
+   "start_ms": 10700,
+   "end_ms": 11100
+  },
+  {
+   "text": "değil,",
+   "start_ms": 11100,
+   "end_ms": 11500
+  },
+  {
+   "text": "her",
+   "start_ms": 11500,
+   "end_ms": 11800
+  },
+  {
+   "text": "biri",
+   "start_ms": 11800,
+   "end_ms": 12000
+  },
+  {
+   "text": "şeffaf",
+   "start_ms": 12000,
+   "end_ms": 12400
+  },
+  {
+   "text": "ve",
+   "start_ms": 12400,
+   "end_ms": 12600
+  },
+  {
+   "text": "içi",
+   "start_ms": 12600,
+   "end_ms": 12800
+  },
+  {
+   "text": "boş,",
+   "start_ms": 12800,
+   "end_ms": 13200
+  },
+  {
+   "text": "tıpkı",
+   "start_ms": 13500,
+   "end_ms": 13700
+  },
+  {
+   "text": "bir",
+   "start_ms": 13700,
+   "end_ms": 13900
+  },
+  {
+   "text": "pipet",
+   "start_ms": 13900,
+   "end_ms": 14200
+  },
+  {
+   "text": "gibi.",
+   "start_ms": 14200,
+   "end_ms": 14500
+  },
+  {
+   "text": "Güneş",
+   "start_ms": 15100,
+   "end_ms": 15400
+  },
+  {
+   "text": "ışığı",
+   "start_ms": 15400,
+   "end_ms": 15700
+  },
+  {
+   "text": "bu",
+   "start_ms": 15700,
+   "end_ms": 15800
+  },
+  {
+   "text": "içi",
+   "start_ms": 15800,
+   "end_ms": 16000
+  },
+  {
+   "text": "boş",
+   "start_ms": 16000,
+   "end_ms": 16300
+  },
+  {
+   "text": "tüylerde",
+   "start_ms": 16300,
+   "end_ms": 16700
+  },
+  {
+   "text": "saçılıp",
+   "start_ms": 16700,
+   "end_ms": 17100
+  },
+  {
+   "text": "yansıyor.",
+   "start_ms": 17100,
+   "end_ms": 17600
+  },
+  {
+   "text": "Bu",
+   "start_ms": 18000,
+   "end_ms": 18100
+  },
+  {
+   "text": "yüzden",
+   "start_ms": 18100,
+   "end_ms": 18500
+  },
+  {
+   "text": "ayı",
+   "start_ms": 18500,
+   "end_ms": 18900
+  },
+  {
+   "text": "kar",
+   "start_ms": 19000,
+   "end_ms": 19300
+  },
+  {
+   "text": "gibi",
+   "start_ms": 19300,
+   "end_ms": 19500
+  },
+  {
+   "text": "bembeyaz",
+   "start_ms": 19500,
+   "end_ms": 20000
+  },
+  {
+   "text": "görünüyor.",
+   "start_ms": 20000,
+   "end_ms": 20400
+  },
+  {
+   "text": "Hayvanat",
+   "start_ms": 20600,
+   "end_ms": 21000
+  },
+  {
+   "text": "bahçelerinde",
+   "start_ms": 21000,
+   "end_ms": 21600
+  },
+  {
+   "text": "tüylere",
+   "start_ms": 21600,
+   "end_ms": 22000
+  },
+  {
+   "text": "yosun",
+   "start_ms": 22000,
+   "end_ms": 22300
+  },
+  {
+   "text": "girince",
+   "start_ms": 22300,
+   "end_ms": 22800
+  },
+  {
+   "text": "ayılar",
+   "start_ms": 23000,
+   "end_ms": 23300
+  },
+  {
+   "text": "yeşile",
+   "start_ms": 23300,
+   "end_ms": 23600
+  },
+  {
+   "text": "bile",
+   "start_ms": 23600,
+   "end_ms": 23800
+  },
+  {
+   "text": "döndü.",
+   "start_ms": 23800,
+   "end_ms": 24200
+  },
+  {
+   "text": "Her",
+   "start_ms": 24700,
+   "end_ms": 24900
+  },
+  {
+   "text": "gün",
+   "start_ms": 24900,
+   "end_ms": 25100
+  },
+  {
+   "text": "yeni",
+   "start_ms": 25100,
+   "end_ms": 25200
+  },
+  {
+   "text": "bir",
+   "start_ms": 25200,
+   "end_ms": 25300
+  },
+  {
+   "text": "soru",
+   "start_ms": 25300,
+   "end_ms": 25600
+  },
+  {
+   "text": "için",
+   "start_ms": 25600,
+   "end_ms": 26000
+  },
+  {
+   "text": "Mercekle",
+   "start_ms": 26000,
+   "end_ms": 26500
+  },
+  {
+   "text": "Bak'ı",
+   "start_ms": 26500,
+   "end_ms": 26800
+  },
+  {
+   "text": "takip",
+   "start_ms": 26800,
+   "end_ms": 27100
+  },
+  {
+   "text": "et.",
+   "start_ms": 27100,
+   "end_ms": 27300
+  },
+  {
+   "text": "Yani",
+   "start_ms": 27700,
+   "end_ms": 28000
+  },
+  {
+   "text": "unutma:",
+   "start_ms": 28000,
+   "end_ms": 28600
+  }
+ ]
+}
