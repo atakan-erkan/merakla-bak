@@ -30,6 +30,7 @@ TEAMS = {  # forma renkleri: (ana, ikinci)
     "Gaziantep FK": ((200, 0, 30), (20, 20, 20)), "Eyüpspor": ((120, 40, 140), (250, 200, 0)),
     "Erzurumspor": ((0, 90, 160), (245, 245, 245)), "Çorum FK": ((200, 0, 30), (245, 245, 245)),
     "Türkiye": ((227, 10, 23), (245, 245, 245)), "AEK": ((250, 210, 0), (20, 20, 20)),
+    "Leverkusen": ((227, 6, 19), (20, 20, 20)),
 }
 def team(n): return TEAMS.get(n, ((60, 110, 80), (230, 230, 230)))
 
@@ -155,7 +156,7 @@ from PIL import ImageFilter, ImageChops
 JDESEN = {  # forma deseni: stripes (dikey çubuk), halves (parçalı), plain (düz), sleeves (düz gövde + renkli kol)
     "Galatasaray": "halves", "Fenerbahçe": "stripes", "Beşiktaş": "stripes", "Trabzonspor": "sleeves",
     "AEK": "plain", "Türkiye": "plain", "Başakşehir": "plain", "Samsunspor": "plain", "Göztepe": "halves",
-    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves",
+    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves", "Leverkusen": "plain",
 }
 _JC = {}
 def _jersey_shape(S):
