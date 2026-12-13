@@ -156,7 +156,7 @@ from PIL import ImageFilter, ImageChops
 JDESEN = {  # forma deseni: stripes (dikey çubuk), halves (parçalı), plain (düz), sleeves (düz gövde + renkli kol)
     "Galatasaray": "halves", "Fenerbahçe": "stripes", "Beşiktaş": "stripes", "Trabzonspor": "sleeves",
     "AEK": "plain", "Türkiye": "plain", "Başakşehir": "plain", "Samsunspor": "plain", "Göztepe": "halves",
-    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves", "Leverkusen": "plain",
+    "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves", "Leverkusen": "plain", "Eyüpspor": "plain",
 }
 _JC = {}
 def _jersey_shape(S):
