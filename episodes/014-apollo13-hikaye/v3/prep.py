@@ -10,19 +10,19 @@ TAIL = 0.0           # son kelimeden sonra bekleme yok: video hemen başa döner
 
 SCENES = [
     dict(art="explode", tag="", hook="3 astronot\neve dönebilecek mi?",
-         say="Uzay gemisinde patlama: içinde üç astronot vardı ve Ay'a gidiyorlardı.",
-         show="Uzay gemisinde patlama: içinde 3 astronot vardı ve Ay'a gidiyorlardı."),
+         say="Oksijen tankı patladı ve Ay'a giden üç astronot büyük tehlikeye düştü.",
+         show="Oksijen tankı patladı ve Ay'a giden 3 astronot büyük tehlikeye düştü."),
     dict(art="far", tag="APOLLO 13 · 1970",
-         say="Yıl bindokuzyüzyetmiş. Dünya'dan üçyüzbin kilometreden fazla uzaktaydılar ve ana gemi oksijenini kaybediyordu.",
-         show="Yıl 1970. Dünya'dan 300.000 kilometreden fazla uzaktaydılar ve ana gemi oksijenini kaybediyordu."),
+         say="Yıl bindokuzyüzyetmiş, Dünya üçyüzbin kilometreden uzaktaydı ve ana gemi oksijen kaybediyordu.",
+         show="Yıl 1970, Dünya 300.000 kilometreden uzaktaydı ve ana gemi oksijen kaybediyordu."),
     dict(art="lm", tag="TEK UMUT",
-         say="Tek umutları, Ay'a inmek için yapılmış küçük araçtı. İki kişiye kırkbeş saat yetecek şekilde tasarlanmıştı. Üç kişiyi eve götürebilecek mi?",
-         show="Tek umutları, Ay'a inmek için yapılmış küçük araçtı. 2 kişiye 45 saat yetecek şekilde tasarlanmıştı. 3 kişiyi eve götürebilecek mi?"),
+         say="Tek çareleri küçük Ay iniş aracıydı, ama o sadece iki kişiye kırkbeş saat yetecekti. Üç kişiyi eve götürebilecek mi?",
+         show="Tek çareleri küçük Ay iniş aracıydı, ama o sadece 2 kişiye 45 saat yetecekti. 3 kişiyi eve götürebilecek mi?"),
     dict(art="co2", tag="AMA...",
-         say="Oksijen yetti ama nefesleri onları zehirliyordu: karbondioksit birikiyordu ve kare filtreler yuvarlak yuvalara uymuyordu. Çözüm: poşet, karton ve bant."),
+         say="Oksijen yetti, asıl tehlike nefesleriydi: karbondioksit birikiyordu ve kare filtreler, aracın yuvarlak yuvalarına uymuyordu. Mühendisler poşet, karton ve bantla çözüm buldu."),
     dict(art="end", tag="SONUÇ", cta=True,
-         say="Araç doksan saat dayandı ve üçü de sağ salim okyanusa indi. Peki ya rekor? Ay'ın arkasından dolanırken Dünya'dan en uzağa giden insanlar oldular; bu rekor yarım asırdan uzun süre kırılmadı. Takip et, beğen ve yorumlara yaz: sen o küçük araçta dayanır mıydın?",
-         show="Araç 90 saat dayandı ve üçü de sağ salim okyanusa indi. Peki ya rekor? Ay'ın arkasından dolanırken Dünya'dan en uzağa giden insanlar oldular; bu rekor yarım asırdan uzun süre kırılmadı. Takip et, beğen ve yorumlara yaz: sen o küçük araçta dayanır mıydın?"),
+         say="Sonunda üçü de sağ salim döndü. Peki ya bilmediğin detay? Ay'ın arkasından dolanırken Dünya'dan en uzağa gitmiş insanlar oldular ve bu rekor ellialtı yıl kırılmadı. Takip et, beğen ve yorumlara yaz: sen o araçta dayanır mıydın?",
+         show="Sonunda üçü de sağ salim döndü. Peki ya bilmediğin detay? Ay'ın arkasından dolanırken Dünya'dan en uzağa gitmiş insanlar oldular ve bu rekor 56 yıl kırılmadı. Takip et, beğen ve yorumlara yaz: sen o araçta dayanır mıydın?"),
 ]
 
 tr = json.load(open("transcript.json"))["words"]
@@ -140,14 +140,15 @@ for sc in scenes[1:]: whoosh(sc["start"] - 0.2)
 def wt(txt, after_scene=0):
     for w in words:
         if w["s"] >= after_scene and w["w"].startswith(txt): return w
-pop(wt("patlama", 0)["t0"], 520)
+pop(wt("patladı", 0)["t0"], 520)
 pop(wt("300.000", 1)["t1"], 990)
-pop(wt("oksijenini", 1)["t0"], 660)
+pop(wt("oksijen", 1)["t0"], 660)
 pop(wt("45", 2)["t1"], 990)
 pop(wt("götürebilecek", 2)["t0"], 880)
 pop(wt("uymuyordu", 3)["t0"], 520)
-pop(wt("bant", 3)["t0"], 1200)
+pop(wt("bantla", 3)["t0"], 1200)
 pop(wt("üçü", 4)["t0"], 1200)
-pop(wt("rekor?", 4)["t0"], 880)
+pop(wt("detay?", 4)["t0"], 880)
+pop(wt("56", 4)["t1"], 990)
 pop(wt("Takip", 4)["t0"] + 0.1, 1100)
 wavfile.write("bed.wav", SR, (pad * 32767).astype(np.int16))

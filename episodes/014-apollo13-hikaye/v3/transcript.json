@@ -1,519 +1,494 @@
 {
  "words": [
   {
-   "text": "Uzay",
+   "text": "Oksijen",
    "start_ms": 100,
-   "end_ms": 200
+   "end_ms": 600
   },
   {
-   "text": "gemisinde",
-   "start_ms": 200,
+   "text": "tankı",
+   "start_ms": 600,
    "end_ms": 800
   },
   {
-   "text": "patlama",
+   "text": "patladı",
    "start_ms": 800,
-   "end_ms": 1200
-  },
-  {
-   "text": "içinde",
-   "start_ms": 1200,
-   "end_ms": 1700
-  },
-  {
-   "text": "3",
-   "start_ms": 1700,
-   "end_ms": 1800
-  },
-  {
-   "text": "astronot",
-   "start_ms": 1800,
-   "end_ms": 2300
-  },
-  {
-   "text": "vardı",
-   "start_ms": 2300,
-   "end_ms": 2700
+   "end_ms": 1400
   },
   {
    "text": "ve",
-   "start_ms": 2800,
-   "end_ms": 2900
+   "start_ms": 1400,
+   "end_ms": 1500
   },
   {
    "text": "aya",
-   "start_ms": 2900,
-   "end_ms": 3200
+   "start_ms": 1500,
+   "end_ms": 1700
   },
   {
-   "text": "gidiyorlardı.",
-   "start_ms": 3200,
-   "end_ms": 3900
+   "text": "giden",
+   "start_ms": 1700,
+   "end_ms": 2000
+  },
+  {
+   "text": "üç",
+   "start_ms": 2000,
+   "end_ms": 2200
+  },
+  {
+   "text": "astronot",
+   "start_ms": 2200,
+   "end_ms": 2700
+  },
+  {
+   "text": "büyük",
+   "start_ms": 2700,
+   "end_ms": 2900
+  },
+  {
+   "text": "tehlikeye",
+   "start_ms": 2900,
+   "end_ms": 3400
+  },
+  {
+   "text": "düştü.",
+   "start_ms": 3400,
+   "end_ms": 3800
   },
   {
    "text": "Yıl",
-   "start_ms": 4200,
+   "start_ms": 4100,
    "end_ms": 4400
   },
   {
-   "text": "1970.",
+   "text": "1970,",
    "start_ms": 4400,
    "end_ms": 5600
   },
   {
-   "text": "Dünyadan",
-   "start_ms": 6000,
-   "end_ms": 6400
+   "text": "dünya",
+   "start_ms": 5700,
+   "end_ms": 6000
   },
   {
    "text": "300.000",
-   "start_ms": 6400,
-   "end_ms": 6900
+   "start_ms": 6000,
+   "end_ms": 6500
   },
   {
-   "text": "kilometreden",
-   "start_ms": 6900,
-   "end_ms": 7400
+   "text": "km'den",
+   "start_ms": 6500,
+   "end_ms": 7000
   },
   {
-   "text": "fazla",
-   "start_ms": 7400,
-   "end_ms": 7700
-  },
-  {
-   "text": "uzaktaydılar",
-   "start_ms": 7700,
-   "end_ms": 8600
+   "text": "uzaktaydı",
+   "start_ms": 7000,
+   "end_ms": 7600
   },
   {
    "text": "ve",
-   "start_ms": 8600,
-   "end_ms": 8700
+   "start_ms": 7600,
+   "end_ms": 7800
   },
   {
    "text": "ana",
-   "start_ms": 8700,
-   "end_ms": 8800
+   "start_ms": 7800,
+   "end_ms": 8000
   },
   {
    "text": "gemi",
-   "start_ms": 8800,
-   "end_ms": 9100
+   "start_ms": 8000,
+   "end_ms": 8200
   },
   {
-   "text": "oksijenini",
-   "start_ms": 9100,
-   "end_ms": 9600
+   "text": "oksijen",
+   "start_ms": 8200,
+   "end_ms": 8600
   },
   {
    "text": "kaybediyordu.",
-   "start_ms": 9600,
-   "end_ms": 10300
+   "start_ms": 8600,
+   "end_ms": 9200
   },
   {
    "text": "Tek",
+   "start_ms": 9800,
+   "end_ms": 10000
+  },
+  {
+   "text": "çareleri",
+   "start_ms": 10000,
+   "end_ms": 10600
+  },
+  {
+   "text": "küçük",
    "start_ms": 10600,
    "end_ms": 10800
   },
   {
-   "text": "umutları",
+   "text": "ay",
    "start_ms": 10800,
-   "end_ms": 11400
+   "end_ms": 11000
   },
   {
-   "text": "aya",
-   "start_ms": 11500,
+   "text": "iniş",
+   "start_ms": 11000,
+   "end_ms": 11200
+  },
+  {
+   "text": "aracıydı",
+   "start_ms": 11200,
    "end_ms": 11800
   },
   {
-   "text": "inmek",
-   "start_ms": 11800,
-   "end_ms": 12000
+   "text": "ama",
+   "start_ms": 11900,
+   "end_ms": 12100
   },
   {
-   "text": "için",
-   "start_ms": 12000,
-   "end_ms": 12300
+   "text": "o",
+   "start_ms": 12100,
+   "end_ms": 12200
   },
   {
-   "text": "yapılmış",
-   "start_ms": 12300,
-   "end_ms": 12700
+   "text": "sadece",
+   "start_ms": 12200,
+   "end_ms": 12600
   },
   {
-   "text": "küçük",
-   "start_ms": 12700,
-   "end_ms": 13000
-  },
-  {
-   "text": "araçtı.",
-   "start_ms": 13000,
-   "end_ms": 13500
-  },
-  {
-   "text": "İki",
-   "start_ms": 13700,
-   "end_ms": 13900
+   "text": "iki",
+   "start_ms": 12600,
+   "end_ms": 12800
   },
   {
    "text": "kişiye",
-   "start_ms": 13900,
-   "end_ms": 14200
+   "start_ms": 12800,
+   "end_ms": 13100
   },
   {
    "text": "45",
-   "start_ms": 14200,
-   "end_ms": 14600
+   "start_ms": 13100,
+   "end_ms": 13500
   },
   {
    "text": "saat",
-   "start_ms": 14600,
+   "start_ms": 13500,
+   "end_ms": 13800
+  },
+  {
+   "text": "yetecekti.",
+   "start_ms": 13800,
+   "end_ms": 14400
+  },
+  {
+   "text": "Üç",
+   "start_ms": 14800,
    "end_ms": 14900
   },
   {
-   "text": "yetecek",
+   "text": "kişiyi",
    "start_ms": 14900,
    "end_ms": 15200
   },
   {
-   "text": "şekilde",
-   "start_ms": 15200,
-   "end_ms": 15600
-  },
-  {
-   "text": "tasarlanmıştı.",
-   "start_ms": 15600,
-   "end_ms": 16600
-  },
-  {
-   "text": "Üç",
-   "start_ms": 16800,
-   "end_ms": 16900
-  },
-  {
-   "text": "kişiyi",
-   "start_ms": 16900,
-   "end_ms": 17300
-  },
-  {
    "text": "eve",
-   "start_ms": 17300,
-   "end_ms": 17400
+   "start_ms": 15200,
+   "end_ms": 15400
   },
   {
    "text": "götürebilecek",
-   "start_ms": 17400,
-   "end_ms": 18000
+   "start_ms": 15400,
+   "end_ms": 16000
   },
   {
    "text": "mi?",
-   "start_ms": 18000,
-   "end_ms": 18200
+   "start_ms": 16000,
+   "end_ms": 16200
   },
   {
    "text": "Oksijen",
+   "start_ms": 16600,
+   "end_ms": 17100
+  },
+  {
+   "text": "yetti.",
+   "start_ms": 17100,
+   "end_ms": 17600
+  },
+  {
+   "text": "Asıl",
+   "start_ms": 17700,
+   "end_ms": 18000
+  },
+  {
+   "text": "tehlike",
+   "start_ms": 18000,
+   "end_ms": 18400
+  },
+  {
+   "text": "nefesleriydi.",
    "start_ms": 18400,
-   "end_ms": 18900
-  },
-  {
-   "text": "yetti",
-   "start_ms": 18900,
-   "end_ms": 19200
-  },
-  {
-   "text": "ama",
-   "start_ms": 19200,
-   "end_ms": 19400
-  },
-  {
-   "text": "nefesleri",
-   "start_ms": 19400,
-   "end_ms": 19900
-  },
-  {
-   "text": "onları",
-   "start_ms": 19900,
-   "end_ms": 20200
-  },
-  {
-   "text": "zehirliyordu.",
-   "start_ms": 20200,
-   "end_ms": 20900
+   "end_ms": 19100
   },
   {
    "text": "Karbondioksit",
-   "start_ms": 21000,
-   "end_ms": 21800
+   "start_ms": 19400,
+   "end_ms": 20100
   },
   {
    "text": "birikiyordu",
-   "start_ms": 21800,
-   "end_ms": 22400
+   "start_ms": 20100,
+   "end_ms": 20700
   },
   {
    "text": "ve",
-   "start_ms": 22400,
-   "end_ms": 22500
+   "start_ms": 20700,
+   "end_ms": 20800
   },
   {
    "text": "kare",
-   "start_ms": 22500,
-   "end_ms": 22800
+   "start_ms": 20800,
+   "end_ms": 21100
   },
   {
    "text": "filtreler",
-   "start_ms": 22800,
-   "end_ms": 23300
+   "start_ms": 21100,
+   "end_ms": 21800
+  },
+  {
+   "text": "aracın",
+   "start_ms": 21900,
+   "end_ms": 22300
   },
   {
    "text": "yuvarlak",
-   "start_ms": 23300,
-   "end_ms": 23800
+   "start_ms": 22300,
+   "end_ms": 22700
   },
   {
-   "text": "yuvalara",
-   "start_ms": 23800,
-   "end_ms": 24200
+   "text": "yuvalarına",
+   "start_ms": 22700,
+   "end_ms": 23100
   },
   {
    "text": "uymuyordu.",
-   "start_ms": 24200,
-   "end_ms": 24600
+   "start_ms": 23100,
+   "end_ms": 23600
   },
   {
-   "text": "Çözüm",
+   "text": "Mühendisler",
+   "start_ms": 23900,
+   "end_ms": 24500
+  },
+  {
+   "text": "poşet,",
+   "start_ms": 24500,
+   "end_ms": 25100
+  },
+  {
+   "text": "karton",
    "start_ms": 25200,
    "end_ms": 25600
   },
   {
-   "text": "poşet,",
+   "text": "ve",
+   "start_ms": 25600,
+   "end_ms": 25700
+  },
+  {
+   "text": "bantla",
    "start_ms": 25700,
-   "end_ms": 26300
+   "end_ms": 26100
   },
   {
-   "text": "karton",
+   "text": "çözüm",
+   "start_ms": 26100,
+   "end_ms": 26400
+  },
+  {
+   "text": "buldu.",
    "start_ms": 26400,
-   "end_ms": 26800
+   "end_ms": 26700
   },
   {
-   "text": "ve",
-   "start_ms": 26800,
-   "end_ms": 26900
-  },
-  {
-   "text": "bant.",
-   "start_ms": 26900,
-   "end_ms": 27200
-  },
-  {
-   "text": "Araç",
-   "start_ms": 27900,
-   "end_ms": 28200
-  },
-  {
-   "text": "90",
-   "start_ms": 28200,
-   "end_ms": 28600
-  },
-  {
-   "text": "saat",
-   "start_ms": 28600,
-   "end_ms": 28900
-  },
-  {
-   "text": "dayandı",
-   "start_ms": 28900,
-   "end_ms": 29400
-  },
-  {
-   "text": "ve",
-   "start_ms": 29400,
-   "end_ms": 29600
+   "text": "Sonunda",
+   "start_ms": 27200,
+   "end_ms": 27500
   },
   {
    "text": "üçü",
-   "start_ms": 29600,
-   "end_ms": 29800
+   "start_ms": 27500,
+   "end_ms": 27700
   },
   {
    "text": "de",
-   "start_ms": 29800,
-   "end_ms": 30000
+   "start_ms": 27700,
+   "end_ms": 27800
   },
   {
    "text": "sağ",
-   "start_ms": 30000,
-   "end_ms": 30300
+   "start_ms": 27800,
+   "end_ms": 28000
   },
   {
    "text": "salim",
+   "start_ms": 28000,
+   "end_ms": 28400
+  },
+  {
+   "text": "döndü.",
+   "start_ms": 28400,
+   "end_ms": 28700
+  },
+  {
+   "text": "Peki",
+   "start_ms": 29500,
+   "end_ms": 29700
+  },
+  {
+   "text": "ya",
+   "start_ms": 29700,
+   "end_ms": 29800
+  },
+  {
+   "text": "bilmediğin",
+   "start_ms": 29800,
+   "end_ms": 30300
+  },
+  {
+   "text": "detay?",
    "start_ms": 30300,
    "end_ms": 30600
   },
   {
-   "text": "okyanusa",
-   "start_ms": 30600,
-   "end_ms": 31000
-  },
-  {
-   "text": "indi.",
-   "start_ms": 31000,
-   "end_ms": 31300
-  },
-  {
-   "text": "Peki",
-   "start_ms": 31900,
-   "end_ms": 32100
-  },
-  {
-   "text": "ya",
-   "start_ms": 32100,
-   "end_ms": 32200
-  },
-  {
-   "text": "rekor?",
-   "start_ms": 32200,
-   "end_ms": 32600
-  },
-  {
    "text": "Ayın",
-   "start_ms": 33200,
-   "end_ms": 33400
+   "start_ms": 31200,
+   "end_ms": 31400
   },
   {
    "text": "arkasından",
-   "start_ms": 33400,
-   "end_ms": 34000
+   "start_ms": 31400,
+   "end_ms": 31900
   },
   {
    "text": "dolanırken",
-   "start_ms": 34000,
-   "end_ms": 34500
+   "start_ms": 31900,
+   "end_ms": 32500
   },
   {
    "text": "dünyadan",
-   "start_ms": 34500,
-   "end_ms": 35100
+   "start_ms": 32500,
+   "end_ms": 32900
   },
   {
    "text": "en",
-   "start_ms": 35100,
-   "end_ms": 35200
+   "start_ms": 32900,
+   "end_ms": 33000
   },
   {
    "text": "uzağa",
-   "start_ms": 35200,
-   "end_ms": 35500
+   "start_ms": 33000,
+   "end_ms": 33300
   },
   {
-   "text": "giden",
-   "start_ms": 35500,
-   "end_ms": 35700
+   "text": "gitmiş",
+   "start_ms": 33300,
+   "end_ms": 33600
   },
   {
    "text": "insanlar",
+   "start_ms": 33600,
+   "end_ms": 34000
+  },
+  {
+   "text": "oldular",
+   "start_ms": 34000,
+   "end_ms": 34400
+  },
+  {
+   "text": "ve",
+   "start_ms": 34500,
+   "end_ms": 34600
+  },
+  {
+   "text": "bu",
+   "start_ms": 34600,
+   "end_ms": 34700
+  },
+  {
+   "text": "rekor",
+   "start_ms": 34700,
+   "end_ms": 35100
+  },
+  {
+   "text": "56",
+   "start_ms": 35200,
+   "end_ms": 35600
+  },
+  {
+   "text": "yıl",
+   "start_ms": 35600,
+   "end_ms": 35700
+  },
+  {
+   "text": "kırılmadı.",
    "start_ms": 35700,
    "end_ms": 36200
   },
   {
-   "text": "oldular.",
-   "start_ms": 36200,
-   "end_ms": 36600
-  },
-  {
-   "text": "Bu",
-   "start_ms": 37000,
-   "end_ms": 37100
-  },
-  {
-   "text": "rekor",
-   "start_ms": 37100,
-   "end_ms": 37500
-  },
-  {
-   "text": "yarım",
-   "start_ms": 37500,
-   "end_ms": 37800
-  },
-  {
-   "text": "asırdan",
-   "start_ms": 37800,
-   "end_ms": 38200
-  },
-  {
-   "text": "uzun",
-   "start_ms": 38200,
-   "end_ms": 38400
-  },
-  {
-   "text": "süre",
-   "start_ms": 38400,
-   "end_ms": 38600
-  },
-  {
-   "text": "kırılmadı.",
-   "start_ms": 38600,
-   "end_ms": 39100
-  },
-  {
    "text": "Takip",
-   "start_ms": 39700,
-   "end_ms": 40000
+   "start_ms": 36700,
+   "end_ms": 37000
   },
   {
    "text": "et,",
-   "start_ms": 40000,
-   "end_ms": 40400
+   "start_ms": 37000,
+   "end_ms": 37400
   },
   {
    "text": "beğen",
-   "start_ms": 40500,
-   "end_ms": 40800
+   "start_ms": 37400,
+   "end_ms": 37800
   },
   {
    "text": "ve",
-   "start_ms": 40800,
-   "end_ms": 40900
+   "start_ms": 37800,
+   "end_ms": 37900
   },
   {
    "text": "yorumlara",
-   "start_ms": 40900,
-   "end_ms": 41400
+   "start_ms": 37900,
+   "end_ms": 38300
   },
   {
    "text": "yaz.",
-   "start_ms": 41400,
-   "end_ms": 41700
+   "start_ms": 38300,
+   "end_ms": 38700
   },
   {
    "text": "Sen",
-   "start_ms": 41800,
-   "end_ms": 42000
+   "start_ms": 38700,
+   "end_ms": 38900
   },
   {
    "text": "o",
-   "start_ms": 42000,
-   "end_ms": 42100
-  },
-  {
-   "text": "küçük",
-   "start_ms": 42100,
-   "end_ms": 42400
+   "start_ms": 38900,
+   "end_ms": 39000
   },
   {
    "text": "araçta",
-   "start_ms": 42400,
-   "end_ms": 42700
+   "start_ms": 39000,
+   "end_ms": 39300
   },
   {
    "text": "dayanır",
-   "start_ms": 42700,
-   "end_ms": 43000
+   "start_ms": 39300,
+   "end_ms": 39600
   },
   {
    "text": "mıydın?",
-   "start_ms": 43000,
-   "end_ms": 43300
+   "start_ms": 39600,
+   "end_ms": 39800
   }
  ]
 }

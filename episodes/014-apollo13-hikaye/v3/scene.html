@@ -339,7 +339,7 @@ function openFrame(t, a = 1, x = 540) {
 
 const ART = {
   explode(lt, t, S) {
-    const tP = wordT('patlama', 0) - S.start, t3 = wordT('3', 0) - S.start;
+    const tP = wordT('patladı', 0) - S.start, t3 = wordT('3', 0) - S.start;
     const k = lt - tP - .05, shake = k > 0 ? 14 * Math.exp(-k * 4) : 0;
     g.save(); g.translate(shake * Math.sin(t * 70), shake * Math.cos(t * 60));
     globe(170, 1690, 120, t * .1); moon(930, 1060, 85);
@@ -355,7 +355,7 @@ const ART = {
     if (ca > .01) { [-1, 0, 1].forEach(d => helmet(540 + d * 120, 1030, .8 * back((lt - t3 + .1 - (d + 1) * .08) / .4), ca)); }
   },
   far(lt, t, S) {
-    const tD = wordT('300.000', 1) - S.start, tDe = wordT('uzaktaydılar', 1, 't1') - S.start, tO = wordT('oksijenini', 1) - S.start;
+    const tD = wordT('300.000', 1) - S.start, tDe = wordT('uzaktaydılar', 1, 't1') - S.start, tO = wordT('oksijen', 1) - S.start;
     const k = clamp((lt - tD + .4) / (tDe - tD + .4));
     // Dünya küçülür, rota uzar
     const er = lerp(150, 95, ease(lt / 2)); globe(170, 1680, er, t * .1);
@@ -382,7 +382,7 @@ const ART = {
   },
   co2(lt, t, S) {
     const tK = wordT('karbondioksit', 3) - S.start, tKa = wordT('kare', 3) - S.start, tU = wordT('uymuyordu', 3) - S.start,
-      tC = wordT('Çözüm:', 3) - S.start, tB = wordT('bant.', 3, 't1') - S.start;
+      tC = wordT('Mühendisler', 3) - S.start, tB = wordT('buldu.', 3, 't1') - S.start;
     // CO2 seviyesi yükselir
     const rise = easeIO((lt - tK + .3) / (tC - tK + .3)), fix = clamp((lt - tC) / (tB - tC + .2));
     const lev = .15 + .75 * rise - .55 * ease(fix);
@@ -428,13 +428,13 @@ const ART = {
     if (hk > .01) { heart(640, 1250, 1.4 * back((lt - tB + .9) / .4), '#ff4d6d', hk); glowText('Beğen', 640, 1320, 36, '#ff9fb2', hk, 800, 8); }
   },
   end(lt, t, S) {
-    const tU = wordT('üçü', 4) - S.start, tO = wordT('okyanusa', 4) - S.start, tP = wordT('Peki', 4) - S.start, tA = wordT("Ay'ın", 4) - S.start,
+    const tU = wordT('üçü', 4) - S.start, tO = wordT('döndü.', 4) - S.start, tP = wordT('Peki', 4) - S.start, tA = wordT("Ay'ın", 4) - S.start, t56 = wordT('56', 4) - S.start,
       tR2 = wordT('kırılmadı.', 4, 't1') - S.start, tT = wordT('Takip', 4) - S.start, tBe = wordT('beğen', 4) - S.start, tYo = wordT('yorumlara', 4) - S.start, tSen = wordT('sen', 4) - S.start;
     const sw = easeIO((lt - tP + .1) / .5);
     const back2 = easeIO((lt - tSen) / (S.end - S.start - tSen)); const cf = 1 - clamp((lt - tSen + .1) / .3);
     if (sw < .99) {   // paraşütle okyanusa iniş
       g.save(); g.globalAlpha = 1 - sw;
-      const dy = lerp(1280, 1580, easeIO((lt + .2) / (tO - 0 + .6)));
+      const dy = lerp(1280, 1580, easeIO((lt + .2) / (tO + .6)));
       const sea = g.createLinearGradient(0, 1600, 0, 1850); sea.addColorStop(0, '#1d6fb0'); sea.addColorStop(1, '#06243f');
       g.fillStyle = sea; g.beginPath(); g.moveTo(0, 1620); for (let x = 0; x <= W; x += 30) g.lineTo(x, 1615 + 10 * Math.sin(x * .02 + t * 2)); g.lineTo(W, 1900); g.lineTo(0, 1900); g.fill();
       [-1, 0, 1].forEach(d => { const px = 540 + d * 120, py = dy - 330;
@@ -442,9 +442,7 @@ const ART = {
         g.fillStyle = d === 0 ? '#ffffff' : '#ff6a4d'; g.beginPath(); g.arc(px, py, 80, Math.PI, 0); g.fill(); g.fillStyle = d === 0 ? '#ff6a4d' : '#fff'; g.beginPath(); g.arc(px, py, 80, Math.PI * 1.35, Math.PI * 1.65); g.lineTo(px, py); g.fill(); });
       const cg = g.createLinearGradient(480, dy - 50, 600, dy + 40); cg.addColorStop(0, '#f1f3f8'); cg.addColorStop(1, '#7b8191');
       g.fillStyle = cg; g.beginPath(); g.moveTo(510, dy - 50); g.lineTo(570, dy - 50); g.lineTo(620, dy + 40); g.lineTo(460, dy + 40); g.closePath(); g.fill();
-      const t90 = wordT('90', 4) - S.start;
-      pill('90 SAAT', 540, 1000, 56, AMBER, '#14111f', clamp((lt - t90 + .1) / .3) * (1 - clamp((lt - tU + .1) / .2)), .8 + .2 * back((lt - t90 + .1) / .35));
-      pill('3 / 3 SAĞ SALİM', 540, 1000, 56, '#4be38b', '#14111f', clamp((lt - tU + .1) / .3), .8 + .2 * back((lt - tU + .1) / .35));
+      pill('3 / 3 SAĞ SALİM', 540, 1745, 56, '#4be38b', '#14111f', clamp((lt - tU + .1) / .3), .8 + .2 * back((lt - tU + .1) / .35));
       g.restore();
     }
     // rekor: Ay'ın arkasından dolanış
@@ -462,7 +460,7 @@ const ART = {
       g.restore();
       const rk = clamp((lt - tA - .4) / .3) * (1 - clamp((lt - tT + .1) / .25));
       pill('400.171 km · 1970', 540, 1000, 52, AMBER, '#14111f', rk * ra, .8 + .2 * back((lt - tA - .4) / .35));
-      const ya = clamp((lt - tR2 + 1.4) / .3);
+      const ya = clamp((lt - t56 + .1) / .3);
       glowText('56 yıl kırılmadı', 540, 1100, 46, CREAM, ya * ra * (1 - clamp((lt - tT + .1) / .25)), 900, 12);
     }
     if (back2 > .01) openFrame(t, back2, lerp(560, 540, back2));
