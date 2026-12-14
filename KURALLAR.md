@@ -27,6 +27,15 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
    - **s3 (ters köşe):** İzleyiciyi A'ya hazırla, B'yi göster ("adaya vardılar ama yanlış taraftaydılar"). Sahnenin sonunda ekranda sessiz bir beğeni hatırlatması (kalp + "Beğen") çıksın; sesli söylenmez.
    - **s4 (kapanış + yeniden kanca + çağrı):** (1) merakı kapatan sonuç, (2) hemen yeni bir merak açan kısa "Peki ya ...?" sorusu ve cevabı (şaşırtıcı bir son bilgi), (3) çağrı: "Takip et, beğen ve yorumlara yaz: <hikâyeye özel kısa soru>?" (ör. "sen o filikaya biner miydin?"). Son kare açılış karesine döner; video başa döndüğünde hikâye yeniden başlıyormuş gibi akmalı.
    - Yorum çağrısında "şu kelimeyi yaz, sana mesaj gelsin" gibi otomatik mesaj vaadi YOK (böyle bir otomasyonumuz yok).
+   - **Akıcı anlatım (14 Aralık 2026'dan itibaren zorunlu):** Metin, birine hikâye anlatır gibi akmalı; başlık/telgraf dili yok.
+     - Yarım cümle ve tek başına duran parça YOK: "Yıl 1970." ya da "Çözüm: poşet, karton ve bant." gibi kopuk parçalar yerine bağlaçla bağla ("Yıl 1970'ti ve...", "Mühendisler poşet, karton ve bantla çözüm buldu.").
+     - Her cümlenin öznesi ve neden-sonuç bağı açık olsun: kim, neyi, neden yaptı. "Küçük araç", "o filtreler" gibi belirsiz göndermeler yerine adını koy ("Ay iniş aracı", "ana gemiden aldıkları filtreler").
+     - Sahneler arası çelişki yok (bir sahnede "oksijen azalıyordu", sonrakinde açıklamasız "oksijen yetti" deme; geçişi açıkla).
+     - "Peki ya ...?" yeniden kancası, hikâyede daha önce kurulmuş ya da kendi içinde anlaşılır bir şeyi sormalı ("Peki ya bilmediğin detay?"); havada kalan "Peki ya rekor?" gibi sorular yok.
+     - Nokta sayısını azalt: her nokta, motorun kırptığı bir duraksama demek. Kısa cümleleri virgül/"ve"/"ama" ile birleştir; bir sahnede en fazla 2 cümle.
+     - Hız dengeli olsun: her sahne yaklaşık 2,5-2,9 kelime/sn; kapanış sahnesini sıkıştırma. Toplam say metni yaklaşık 90-100 kelime (~36-38 sn).
+     - Seslendirmeden önce metni sesli okur gibi kontrol et; birleşik sayıların yazımını doğrula ("ellialtı", "elliatlı" değil).
+     - Transkripsiyonda kelimeler doğru ama cümle kulağa anlamsız geliyorsa yine yeniden yaz ve yeniden seslendir.
 5. Seslendirme (v3, **tek parça**): 5 sahnenin `say` metinlerini boşlukla birleştirip Speko `audio.synthesize` ile **tek seferde** seslendir (sahne başına ayrı dosya YOK; ayrı dosyalar sesi kesik kesik yapar). Sonuç dosyasındaki base64 sesi `episodes/<NNN-konu>/v3/vo_raw.wav` olarak kaydet.
    - body: `{"text": ..., "intent": {"language": "tr", "optimizeFor": "balanced"}, "voice": "39f753ef-b0eb-41cd-aa53-2f3c284f948f", "constraints": {"allowedProviders": {"tts": ["cartesia"]}}}` (ses: Emre)
    - Sayıları ve kısaltmaları okunduğu gibi yaz ("pH" → "pe ha", "%17" → "yüzde on yedi"). Bitişik yazılan sayılar ("dörtyüz") tek kelime sayılır, `show`'daki "400" ile eşleşir.
