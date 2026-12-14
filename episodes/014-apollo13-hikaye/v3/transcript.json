@@ -1,0 +1,519 @@
+{
+ "words": [
+  {
+   "text": "Uzay",
+   "start_ms": 100,
+   "end_ms": 200
+  },
+  {
+   "text": "gemisinde",
+   "start_ms": 200,
+   "end_ms": 800
+  },
+  {
+   "text": "patlama",
+   "start_ms": 800,
+   "end_ms": 1200
+  },
+  {
+   "text": "içinde",
+   "start_ms": 1200,
+   "end_ms": 1700
+  },
+  {
+   "text": "3",
+   "start_ms": 1700,
+   "end_ms": 1800
+  },
+  {
+   "text": "astronot",
+   "start_ms": 1800,
+   "end_ms": 2300
+  },
+  {
+   "text": "vardı",
+   "start_ms": 2300,
+   "end_ms": 2700
+  },
+  {
+   "text": "ve",
+   "start_ms": 2800,
+   "end_ms": 2900
+  },
+  {
+   "text": "aya",
+   "start_ms": 2900,
+   "end_ms": 3200
+  },
+  {
+   "text": "gidiyorlardı.",
+   "start_ms": 3200,
+   "end_ms": 3900
+  },
+  {
+   "text": "Yıl",
+   "start_ms": 4200,
+   "end_ms": 4400
+  },
+  {
+   "text": "1970.",
+   "start_ms": 4400,
+   "end_ms": 5600
+  },
+  {
+   "text": "Dünyadan",
+   "start_ms": 6000,
+   "end_ms": 6400
+  },
+  {
+   "text": "300.000",
+   "start_ms": 6400,
+   "end_ms": 6900
+  },
+  {
+   "text": "kilometreden",
+   "start_ms": 6900,
+   "end_ms": 7400
+  },
+  {
+   "text": "fazla",
+   "start_ms": 7400,
+   "end_ms": 7700
+  },
+  {
+   "text": "uzaktaydılar",
+   "start_ms": 7700,
+   "end_ms": 8600
+  },
+  {
+   "text": "ve",
+   "start_ms": 8600,
+   "end_ms": 8700
+  },
+  {
+   "text": "ana",
+   "start_ms": 8700,
+   "end_ms": 8800
+  },
+  {
+   "text": "gemi",
+   "start_ms": 8800,
+   "end_ms": 9100
+  },
+  {
+   "text": "oksijenini",
+   "start_ms": 9100,
+   "end_ms": 9600
+  },
+  {
+   "text": "kaybediyordu.",
+   "start_ms": 9600,
+   "end_ms": 10300
+  },
+  {
+   "text": "Tek",
+   "start_ms": 10600,
+   "end_ms": 10800
+  },
+  {
+   "text": "umutları",
+   "start_ms": 10800,
+   "end_ms": 11400
+  },
+  {
+   "text": "aya",
+   "start_ms": 11500,
+   "end_ms": 11800
+  },
+  {
+   "text": "inmek",
+   "start_ms": 11800,
+   "end_ms": 12000
+  },
+  {
+   "text": "için",
+   "start_ms": 12000,
+   "end_ms": 12300
+  },
+  {
+   "text": "yapılmış",
+   "start_ms": 12300,
+   "end_ms": 12700
+  },
+  {
+   "text": "küçük",
+   "start_ms": 12700,
+   "end_ms": 13000
+  },
+  {
+   "text": "araçtı.",
+   "start_ms": 13000,
+   "end_ms": 13500
+  },
+  {
+   "text": "İki",
+   "start_ms": 13700,
+   "end_ms": 13900
+  },
+  {
+   "text": "kişiye",
+   "start_ms": 13900,
+   "end_ms": 14200
+  },
+  {
+   "text": "45",
+   "start_ms": 14200,
+   "end_ms": 14600
+  },
+  {
+   "text": "saat",
+   "start_ms": 14600,
+   "end_ms": 14900
+  },
+  {
+   "text": "yetecek",
+   "start_ms": 14900,
+   "end_ms": 15200
+  },
+  {
+   "text": "şekilde",
+   "start_ms": 15200,
+   "end_ms": 15600
+  },
+  {
+   "text": "tasarlanmıştı.",
+   "start_ms": 15600,
+   "end_ms": 16600
+  },
+  {
+   "text": "Üç",
+   "start_ms": 16800,
+   "end_ms": 16900
+  },
+  {
+   "text": "kişiyi",
+   "start_ms": 16900,
+   "end_ms": 17300
+  },
+  {
+   "text": "eve",
+   "start_ms": 17300,
+   "end_ms": 17400
+  },
+  {
+   "text": "götürebilecek",
+   "start_ms": 17400,
+   "end_ms": 18000
+  },
+  {
+   "text": "mi?",
+   "start_ms": 18000,
+   "end_ms": 18200
+  },
+  {
+   "text": "Oksijen",
+   "start_ms": 18400,
+   "end_ms": 18900
+  },
+  {
+   "text": "yetti",
+   "start_ms": 18900,
+   "end_ms": 19200
+  },
+  {
+   "text": "ama",
+   "start_ms": 19200,
+   "end_ms": 19400
+  },
+  {
+   "text": "nefesleri",
+   "start_ms": 19400,
+   "end_ms": 19900
+  },
+  {
+   "text": "onları",
+   "start_ms": 19900,
+   "end_ms": 20200
+  },
+  {
+   "text": "zehirliyordu.",
+   "start_ms": 20200,
+   "end_ms": 20900
+  },
+  {
+   "text": "Karbondioksit",
+   "start_ms": 21000,
+   "end_ms": 21800
+  },
+  {
+   "text": "birikiyordu",
+   "start_ms": 21800,
+   "end_ms": 22400
+  },
+  {
+   "text": "ve",
+   "start_ms": 22400,
+   "end_ms": 22500
+  },
+  {
+   "text": "kare",
+   "start_ms": 22500,
+   "end_ms": 22800
+  },
+  {
+   "text": "filtreler",
+   "start_ms": 22800,
+   "end_ms": 23300
+  },
+  {
+   "text": "yuvarlak",
+   "start_ms": 23300,
+   "end_ms": 23800
+  },
+  {
+   "text": "yuvalara",
+   "start_ms": 23800,
+   "end_ms": 24200
+  },
+  {
+   "text": "uymuyordu.",
+   "start_ms": 24200,
+   "end_ms": 24600
+  },
+  {
+   "text": "Çözüm",
+   "start_ms": 25200,
+   "end_ms": 25600
+  },
+  {
+   "text": "poşet,",
+   "start_ms": 25700,
+   "end_ms": 26300
+  },
+  {
+   "text": "karton",
+   "start_ms": 26400,
+   "end_ms": 26800
+  },
+  {
+   "text": "ve",
+   "start_ms": 26800,
+   "end_ms": 26900
+  },
+  {
+   "text": "bant.",
+   "start_ms": 26900,
+   "end_ms": 27200
+  },
+  {
+   "text": "Araç",
+   "start_ms": 27900,
+   "end_ms": 28200
+  },
+  {
+   "text": "90",
+   "start_ms": 28200,
+   "end_ms": 28600
+  },
+  {
+   "text": "saat",
+   "start_ms": 28600,
+   "end_ms": 28900
+  },
+  {
+   "text": "dayandı",
+   "start_ms": 28900,
+   "end_ms": 29400
+  },
+  {
+   "text": "ve",
+   "start_ms": 29400,
+   "end_ms": 29600
+  },
+  {
+   "text": "üçü",
+   "start_ms": 29600,
+   "end_ms": 29800
+  },
+  {
+   "text": "de",
+   "start_ms": 29800,
+   "end_ms": 30000
+  },
+  {
+   "text": "sağ",
+   "start_ms": 30000,
+   "end_ms": 30300
+  },
+  {
+   "text": "salim",
+   "start_ms": 30300,
+   "end_ms": 30600
+  },
+  {
+   "text": "okyanusa",
+   "start_ms": 30600,
+   "end_ms": 31000
+  },
+  {
+   "text": "indi.",
+   "start_ms": 31000,
+   "end_ms": 31300
+  },
+  {
+   "text": "Peki",
+   "start_ms": 31900,
+   "end_ms": 32100
+  },
+  {
+   "text": "ya",
+   "start_ms": 32100,
+   "end_ms": 32200
+  },
+  {
+   "text": "rekor?",
+   "start_ms": 32200,
+   "end_ms": 32600
+  },
+  {
+   "text": "Ayın",
+   "start_ms": 33200,
+   "end_ms": 33400
+  },
+  {
+   "text": "arkasından",
+   "start_ms": 33400,
+   "end_ms": 34000
+  },
+  {
+   "text": "dolanırken",
+   "start_ms": 34000,
+   "end_ms": 34500
+  },
+  {
+   "text": "dünyadan",
+   "start_ms": 34500,
+   "end_ms": 35100
+  },
+  {
+   "text": "en",
+   "start_ms": 35100,
+   "end_ms": 35200
+  },
+  {
+   "text": "uzağa",
+   "start_ms": 35200,
+   "end_ms": 35500
+  },
+  {
+   "text": "giden",
+   "start_ms": 35500,
+   "end_ms": 35700
+  },
+  {
+   "text": "insanlar",
+   "start_ms": 35700,
+   "end_ms": 36200
+  },
+  {
+   "text": "oldular.",
+   "start_ms": 36200,
+   "end_ms": 36600
+  },
+  {
+   "text": "Bu",
+   "start_ms": 37000,
+   "end_ms": 37100
+  },
+  {
+   "text": "rekor",
+   "start_ms": 37100,
+   "end_ms": 37500
+  },
+  {
+   "text": "yarım",
+   "start_ms": 37500,
+   "end_ms": 37800
+  },
+  {
+   "text": "asırdan",
+   "start_ms": 37800,
+   "end_ms": 38200
+  },
+  {
+   "text": "uzun",
+   "start_ms": 38200,
+   "end_ms": 38400
+  },
+  {
+   "text": "süre",
+   "start_ms": 38400,
+   "end_ms": 38600
+  },
+  {
+   "text": "kırılmadı.",
+   "start_ms": 38600,
+   "end_ms": 39100
+  },
+  {
+   "text": "Takip",
+   "start_ms": 39700,
+   "end_ms": 40000
+  },
+  {
+   "text": "et,",
+   "start_ms": 40000,
+   "end_ms": 40400
+  },
+  {
+   "text": "beğen",
+   "start_ms": 40500,
+   "end_ms": 40800
+  },
+  {
+   "text": "ve",
+   "start_ms": 40800,
+   "end_ms": 40900
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 40900,
+   "end_ms": 41400
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 41400,
+   "end_ms": 41700
+  },
+  {
+   "text": "Sen",
+   "start_ms": 41800,
+   "end_ms": 42000
+  },
+  {
+   "text": "o",
+   "start_ms": 42000,
+   "end_ms": 42100
+  },
+  {
+   "text": "küçük",
+   "start_ms": 42100,
+   "end_ms": 42400
+  },
+  {
+   "text": "araçta",
+   "start_ms": 42400,
+   "end_ms": 42700
+  },
+  {
+   "text": "dayanır",
+   "start_ms": 42700,
+   "end_ms": 43000
+  },
+  {
+   "text": "mıydın?",
+   "start_ms": 43000,
+   "end_ms": 43300
+  }
+ ]
+}
