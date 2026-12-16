@@ -1,0 +1,484 @@
+{
+ "words": [
+  {
+   "text": "Bakteri",
+   "start_ms": 100,
+   "end_ms": 500
+  },
+  {
+   "text": "dolu",
+   "start_ms": 500,
+   "end_ms": 700
+  },
+  {
+   "text": "sıvıyı",
+   "start_ms": 700,
+   "end_ms": 1000
+  },
+  {
+   "text": "bilerek",
+   "start_ms": 1000,
+   "end_ms": 1300
+  },
+  {
+   "text": "içti,",
+   "start_ms": 1300,
+   "end_ms": 1800
+  },
+  {
+   "text": "çünkü",
+   "start_ms": 2000,
+   "end_ms": 2300
+  },
+  {
+   "text": "otuziki",
+   "start_ms": 2300,
+   "end_ms": 2600
+  },
+  {
+   "text": "yaşındaki",
+   "start_ms": 2600,
+   "end_ms": 3200
+  },
+  {
+   "text": "bu",
+   "start_ms": 3200,
+   "end_ms": 3250
+  },
+  {
+   "text": "doktor",
+   "start_ms": 3250,
+   "end_ms": 3800
+  },
+  {
+   "text": "kimsenin",
+   "start_ms": 3800,
+   "end_ms": 4200
+  },
+  {
+   "text": "inanmadığı",
+   "start_ms": 4200,
+   "end_ms": 4700
+  },
+  {
+   "text": "bir",
+   "start_ms": 4700,
+   "end_ms": 4800
+  },
+  {
+   "text": "fikri",
+   "start_ms": 4800,
+   "end_ms": 5100
+  },
+  {
+   "text": "kanıtlamak",
+   "start_ms": 5100,
+   "end_ms": 5600
+  },
+  {
+   "text": "istiyordu.",
+   "start_ms": 5600,
+   "end_ms": 6000
+  },
+  {
+   "text": "Yıl",
+   "start_ms": 6600,
+   "end_ms": 6800
+  },
+  {
+   "text": "bindokuzyüzseksendörttü",
+   "start_ms": 6800,
+   "end_ms": 8400
+  },
+  {
+   "text": "ve",
+   "start_ms": 8400,
+   "end_ms": 8500
+  },
+  {
+   "text": "doktorlar",
+   "start_ms": 8500,
+   "end_ms": 9100
+  },
+  {
+   "text": "ülserin",
+   "start_ms": 9100,
+   "end_ms": 9500
+  },
+  {
+   "text": "stresten",
+   "start_ms": 9500,
+   "end_ms": 10000
+  },
+  {
+   "text": "ve",
+   "start_ms": 10000,
+   "end_ms": 10100
+  },
+  {
+   "text": "asitten",
+   "start_ms": 10100,
+   "end_ms": 10600
+  },
+  {
+   "text": "çıktığına,",
+   "start_ms": 10600,
+   "end_ms": 11200
+  },
+  {
+   "text": "midede",
+   "start_ms": 11400,
+   "end_ms": 11800
+  },
+  {
+   "text": "hiçbir",
+   "start_ms": 11800,
+   "end_ms": 12100
+  },
+  {
+   "text": "bakterinin",
+   "start_ms": 12100,
+   "end_ms": 12600
+  },
+  {
+   "text": "yaşayamayacağına",
+   "start_ms": 12600,
+   "end_ms": 13300
+  },
+  {
+   "text": "inanıyordu.",
+   "start_ms": 13300,
+   "end_ms": 13800
+  },
+  {
+   "text": "Barry",
+   "start_ms": 14600,
+   "end_ms": 14800
+  },
+  {
+   "text": "Marshall",
+   "start_ms": 14800,
+   "end_ms": 15200
+  },
+  {
+   "text": "bakteriyi",
+   "start_ms": 15200,
+   "end_ms": 15700
+  },
+  {
+   "text": "domuzlarda",
+   "start_ms": 15700,
+   "end_ms": 16200
+  },
+  {
+   "text": "deneyip",
+   "start_ms": 16200,
+   "end_ms": 16500
+  },
+  {
+   "text": "başaramamıştı,",
+   "start_ms": 16500,
+   "end_ms": 17400
+  },
+  {
+   "text": "bu",
+   "start_ms": 17500,
+   "end_ms": 17600
+  },
+  {
+   "text": "yüzden",
+   "start_ms": 17600,
+   "end_ms": 17900
+  },
+  {
+   "text": "deneği",
+   "start_ms": 17900,
+   "end_ms": 18200
+  },
+  {
+   "text": "kendisi",
+   "start_ms": 18200,
+   "end_ms": 18600
+  },
+  {
+   "text": "oldu.",
+   "start_ms": 18600,
+   "end_ms": 18900
+  },
+  {
+   "text": "Bakteri",
+   "start_ms": 19600,
+   "end_ms": 20000
+  },
+  {
+   "text": "onun",
+   "start_ms": 20000,
+   "end_ms": 20200
+  },
+  {
+   "text": "midesinde",
+   "start_ms": 20200,
+   "end_ms": 20700
+  },
+  {
+   "text": "yaşayabilecek",
+   "start_ms": 20700,
+   "end_ms": 21300
+  },
+  {
+   "text": "mi?",
+   "start_ms": 21300,
+   "end_ms": 21500
+  },
+  {
+   "text": "Herkes",
+   "start_ms": 21700,
+   "end_ms": 22000
+  },
+  {
+   "text": "asidin",
+   "start_ms": 22000,
+   "end_ms": 22400
+  },
+  {
+   "text": "bakteriyi",
+   "start_ms": 22400,
+   "end_ms": 22800
+  },
+  {
+   "text": "öldüreceğini",
+   "start_ms": 22800,
+   "end_ms": 23300
+  },
+  {
+   "text": "bekliyordu,",
+   "start_ms": 23300,
+   "end_ms": 24000
+  },
+  {
+   "text": "ama",
+   "start_ms": 24200,
+   "end_ms": 24300
+  },
+  {
+   "text": "birkaç",
+   "start_ms": 24300,
+   "end_ms": 24600
+  },
+  {
+   "text": "gün",
+   "start_ms": 24600,
+   "end_ms": 24800
+  },
+  {
+   "text": "sonra",
+   "start_ms": 24800,
+   "end_ms": 25000
+  },
+  {
+   "text": "kusmaya",
+   "start_ms": 25000,
+   "end_ms": 25400
+  },
+  {
+   "text": "başladı",
+   "start_ms": 25400,
+   "end_ms": 25900
+  },
+  {
+   "text": "ve",
+   "start_ms": 25900,
+   "end_ms": 26000
+  },
+  {
+   "text": "endoskopi",
+   "start_ms": 26000,
+   "end_ms": 26500
+  },
+  {
+   "text": "midesinin",
+   "start_ms": 26500,
+   "end_ms": 27000
+  },
+  {
+   "text": "bakteriyle",
+   "start_ms": 27000,
+   "end_ms": 27500
+  },
+  {
+   "text": "dolu",
+   "start_ms": 27500,
+   "end_ms": 27700
+  },
+  {
+   "text": "olduğunu",
+   "start_ms": 27700,
+   "end_ms": 28000
+  },
+  {
+   "text": "gösterdi.",
+   "start_ms": 28000,
+   "end_ms": 28600
+  },
+  {
+   "text": "Antibiyotikle",
+   "start_ms": 29600,
+   "end_ms": 30200
+  },
+  {
+   "text": "iyileşti",
+   "start_ms": 30200,
+   "end_ms": 30800
+  },
+  {
+   "text": "ve",
+   "start_ms": 30800,
+   "end_ms": 30900
+  },
+  {
+   "text": "yirmibir",
+   "start_ms": 30900,
+   "end_ms": 31300
+  },
+  {
+   "text": "yıl",
+   "start_ms": 31300,
+   "end_ms": 31500
+  },
+  {
+   "text": "sonra",
+   "start_ms": 31500,
+   "end_ms": 31700
+  },
+  {
+   "text": "bu",
+   "start_ms": 31700,
+   "end_ms": 31800
+  },
+  {
+   "text": "buluşla",
+   "start_ms": 31800,
+   "end_ms": 32200
+  },
+  {
+   "text": "Nobel",
+   "start_ms": 32200,
+   "end_ms": 32500
+  },
+  {
+   "text": "kazandı.",
+   "start_ms": 32500,
+   "end_ms": 33100
+  },
+  {
+   "text": "Peki",
+   "start_ms": 33800,
+   "end_ms": 34000
+  },
+  {
+   "text": "ya",
+   "start_ms": 34000,
+   "end_ms": 34100
+  },
+  {
+   "text": "o",
+   "start_ms": 34100,
+   "end_ms": 34200
+  },
+  {
+   "text": "bakteri",
+   "start_ms": 34200,
+   "end_ms": 34600
+  },
+  {
+   "text": "bugün",
+   "start_ms": 34600,
+   "end_ms": 34800
+  },
+  {
+   "text": "nerede?",
+   "start_ms": 34800,
+   "end_ms": 35200
+  },
+  {
+   "text": "İnsanların",
+   "start_ms": 35900,
+   "end_ms": 36500
+  },
+  {
+   "text": "yaklaşık",
+   "start_ms": 36500,
+   "end_ms": 36900
+  },
+  {
+   "text": "yarısının",
+   "start_ms": 36900,
+   "end_ms": 37300
+  },
+  {
+   "text": "midesinde",
+   "start_ms": 37300,
+   "end_ms": 37800
+  },
+  {
+   "text": "yaşıyor.",
+   "start_ms": 37800,
+   "end_ms": 38200
+  },
+  {
+   "text": "Takip",
+   "start_ms": 38600,
+   "end_ms": 39000
+  },
+  {
+   "text": "et,",
+   "start_ms": 39000,
+   "end_ms": 39300
+  },
+  {
+   "text": "beğen",
+   "start_ms": 39300,
+   "end_ms": 39700
+  },
+  {
+   "text": "ve",
+   "start_ms": 39700,
+   "end_ms": 39800
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 39800,
+   "end_ms": 40200
+  },
+  {
+   "text": "yaz:",
+   "start_ms": 40200,
+   "end_ms": 40500
+  },
+  {
+   "text": "sen",
+   "start_ms": 40500,
+   "end_ms": 40650
+  },
+  {
+   "text": "o",
+   "start_ms": 40650,
+   "end_ms": 40700
+  },
+  {
+   "text": "sıvıyı",
+   "start_ms": 40700,
+   "end_ms": 41000
+  },
+  {
+   "text": "içer",
+   "start_ms": 41000,
+   "end_ms": 41300
+  },
+  {
+   "text": "miydin?",
+   "start_ms": 41300,
+   "end_ms": 41600
+  }
+ ]
+}
