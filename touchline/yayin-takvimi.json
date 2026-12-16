@@ -245,5 +245,29 @@
       "05:16 Rizespor, Kocaelispor ve haftanın diğer maçları",
       "06:12 16. hafta: yılın son lig haftası"
     ]
+  },
+  {
+    "no": 12,
+    "tarih": "2026-12-16",
+    "slot": "20:00",
+    "konu": "Euro Club Index 15. hafta sonrası şampiyonluk ihtimalleri: GS %85 (13. hafta sonrası %80), TS %8 (%12'den), BJK %4, FB %2; tahmini sezon sonu puanı GS 85, TS 74, BJK 73, FB 72; 19 hafta kaldı. Windsor günlük hakkı uzun videoya gittiği için Buffer ile 16 Aralık 20:00'ye zamanlandı (Buffer post 6b2287aa46ff0d12fad5f875); YouTube video kimliği yayından sonra yazılacak.",
+    "baslik": "Galatasaray'a yüzde 85 şampiyonluk: Model yanılır mı?",
+    "aciklama": "Euro Club Index'in 15. hafta sonrası güncellediği tahmine göre Galatasaray'ın Süper Lig şampiyonluk ihtimali yüzde 85; iki hafta önce yüzde 80'di. Kadıköy'de kaybeden Trabzonspor yüzde 8'e indi, Beşiktaş yüzde 4, Fenerbahçe yüzde 2. Modelin sezon sonu tahmini: Galatasaray 85, Trabzonspor 74, Beşiktaş 73, Fenerbahçe 72 puan.\n\nLigde 19 hafta daha var: Sence bu tahmin tutar mı?\n\nHer akşam 20.00'de Türk futbolunun gündemi Touchline Vault'ta.\n\n#shorts #süperlig #touchlinevault #galatasaray #şampiyonluk",
+    "etiketler": [
+      "galatasaray",
+      "süper lig şampiyonluk ihtimali",
+      "euro club index",
+      "şampiyonluk tahmini",
+      "trabzonspor",
+      "beşiktaş",
+      "fenerbahçe",
+      "süper lig",
+      "puan durumu",
+      "süper lig 15. hafta",
+      "touchline vault"
+    ],
+    "video": "videos/012-gs-yuzde-85.mp4",
+    "video_id": "buffer:6b2287aa46ff0d12fad5f875",
+    "ig_media_id": ""
   }
 ]
