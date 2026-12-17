@@ -1,0 +1,524 @@
+{
+ "words": [
+  {
+   "text": "Sadece",
+   "start_ms": 100,
+   "end_ms": 600
+  },
+  {
+   "text": "15",
+   "start_ms": 600,
+   "end_ms": 900
+  },
+  {
+   "text": "kaplumbağa",
+   "start_ms": 900,
+   "end_ms": 1400
+  },
+  {
+   "text": "kalmıştı.",
+   "start_ms": 1400,
+   "end_ms": 2300
+  },
+  {
+   "text": "Çünkü",
+   "start_ms": 2300,
+   "end_ms": 2500
+  },
+  {
+   "text": "Galapagos'taki",
+   "start_ms": 2500,
+   "end_ms": 3300
+  },
+  {
+   "text": "Española",
+   "start_ms": 3300,
+   "end_ms": 3900
+  },
+  {
+   "text": "adasının",
+   "start_ms": 3900,
+   "end_ms": 4200
+  },
+  {
+   "text": "dev",
+   "start_ms": 4200,
+   "end_ms": 4400
+  },
+  {
+   "text": "kaplumbağaları",
+   "start_ms": 4400,
+   "end_ms": 5200
+  },
+  {
+   "text": "avlanmış",
+   "start_ms": 5200,
+   "end_ms": 5800
+  },
+  {
+   "text": "ve",
+   "start_ms": 5800,
+   "end_ms": 5900
+  },
+  {
+   "text": "otlarını",
+   "start_ms": 5900,
+   "end_ms": 6400
+  },
+  {
+   "text": "keçilere",
+   "start_ms": 6400,
+   "end_ms": 6800
+  },
+  {
+   "text": "kaptırmıştı.",
+   "start_ms": 6800,
+   "end_ms": 7400
+  },
+  {
+   "text": "Bu",
+   "start_ms": 8000,
+   "end_ms": 8000
+  },
+  {
+   "text": "kaplumbağaların",
+   "start_ms": 8000,
+   "end_ms": 8800
+  },
+  {
+   "text": "12'si",
+   "start_ms": 8800,
+   "end_ms": 9200
+  },
+  {
+   "text": "dişi,",
+   "start_ms": 9200,
+   "end_ms": 9700
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 9900,
+   "end_ms": 10400
+  },
+  {
+   "text": "3'ü",
+   "start_ms": 10400,
+   "end_ms": 10600
+  },
+  {
+   "text": "erkekti",
+   "start_ms": 10600,
+   "end_ms": 11300
+  },
+  {
+   "text": "ve",
+   "start_ms": 11500,
+   "end_ms": 11600
+  },
+  {
+   "text": "tür",
+   "start_ms": 11600,
+   "end_ms": 11800
+  },
+  {
+   "text": "yok",
+   "start_ms": 11800,
+   "end_ms": 12000
+  },
+  {
+   "text": "olmanın",
+   "start_ms": 12000,
+   "end_ms": 12400
+  },
+  {
+   "text": "tam",
+   "start_ms": 12400,
+   "end_ms": 12600
+  },
+  {
+   "text": "kıyısındaydı.",
+   "start_ms": 12600,
+   "end_ms": 13400
+  },
+  {
+   "text": "Bilim",
+   "start_ms": 13800,
+   "end_ms": 14000
+  },
+  {
+   "text": "insanları",
+   "start_ms": 14000,
+   "end_ms": 14500
+  },
+  {
+   "text": "15'ini",
+   "start_ms": 14500,
+   "end_ms": 15000
+  },
+  {
+   "text": "de",
+   "start_ms": 15000,
+   "end_ms": 15100
+  },
+  {
+   "text": "bir",
+   "start_ms": 15100,
+   "end_ms": 15300
+  },
+  {
+   "text": "merkezde",
+   "start_ms": 15300,
+   "end_ms": 15800
+  },
+  {
+   "text": "topladı",
+   "start_ms": 15800,
+   "end_ms": 16400
+  },
+  {
+   "text": "ve",
+   "start_ms": 16600,
+   "end_ms": 16700
+  },
+  {
+   "text": "yavrularını",
+   "start_ms": 16700,
+   "end_ms": 17200
+  },
+  {
+   "text": "adaya",
+   "start_ms": 17200,
+   "end_ms": 17500
+  },
+  {
+   "text": "salmaya",
+   "start_ms": 17500,
+   "end_ms": 17800
+  },
+  {
+   "text": "başladı.",
+   "start_ms": 17800,
+   "end_ms": 18300
+  },
+  {
+   "text": "Bu",
+   "start_ms": 18500,
+   "end_ms": 18600
+  },
+  {
+   "text": "kadar",
+   "start_ms": 18600,
+   "end_ms": 18900
+  },
+  {
+   "text": "az",
+   "start_ms": 18900,
+   "end_ms": 19000
+  },
+  {
+   "text": "kaplumbağa",
+   "start_ms": 19000,
+   "end_ms": 19600
+  },
+  {
+   "text": "koca",
+   "start_ms": 19600,
+   "end_ms": 19900
+  },
+  {
+   "text": "bir",
+   "start_ms": 19900,
+   "end_ms": 20100
+  },
+  {
+   "text": "türü",
+   "start_ms": 20100,
+   "end_ms": 20300
+  },
+  {
+   "text": "kurtarabilecek",
+   "start_ms": 20300,
+   "end_ms": 21000
+  },
+  {
+   "text": "mi?",
+   "start_ms": 21000,
+   "end_ms": 21200
+  },
+  {
+   "text": "Kurtarıcının",
+   "start_ms": 21300,
+   "end_ms": 21800
+  },
+  {
+   "text": "adadan",
+   "start_ms": 21800,
+   "end_ms": 22100
+  },
+  {
+   "text": "çıkması",
+   "start_ms": 22100,
+   "end_ms": 22500
+  },
+  {
+   "text": "beklenirdi",
+   "start_ms": 22500,
+   "end_ms": 23200
+  },
+  {
+   "text": "ama",
+   "start_ms": 23400,
+   "end_ms": 23600
+  },
+  {
+   "text": "en",
+   "start_ms": 23600,
+   "end_ms": 23800
+  },
+  {
+   "text": "ünlü",
+   "start_ms": 23800,
+   "end_ms": 24000
+  },
+  {
+   "text": "baba",
+   "start_ms": 24000,
+   "end_ms": 24500
+  },
+  {
+   "text": "30",
+   "start_ms": 24600,
+   "end_ms": 24900
+  },
+  {
+   "text": "yıl",
+   "start_ms": 24900,
+   "end_ms": 25000
+  },
+  {
+   "text": "kadar",
+   "start_ms": 25000,
+   "end_ms": 25400
+  },
+  {
+   "text": "Kaliforniya'daki",
+   "start_ms": 25400,
+   "end_ms": 26100
+  },
+  {
+   "text": "bir",
+   "start_ms": 26100,
+   "end_ms": 26200
+  },
+  {
+   "text": "hayvanat",
+   "start_ms": 26200,
+   "end_ms": 26700
+  },
+  {
+   "text": "bahçesinde",
+   "start_ms": 26700,
+   "end_ms": 27200
+  },
+  {
+   "text": "yaşamış",
+   "start_ms": 27200,
+   "end_ms": 27600
+  },
+  {
+   "text": "Diego",
+   "start_ms": 27600,
+   "end_ms": 28000
+  },
+  {
+   "text": "oldu.",
+   "start_ms": 28000,
+   "end_ms": 28300
+  },
+  {
+   "text": "Diego",
+   "start_ms": 28900,
+   "end_ms": 29100
+  },
+  {
+   "text": "yavruların",
+   "start_ms": 29100,
+   "end_ms": 29600
+  },
+  {
+   "text": "yaklaşık",
+   "start_ms": 29600,
+   "end_ms": 30000
+  },
+  {
+   "text": "yüzde",
+   "start_ms": 30000,
+   "end_ms": 30280
+  },
+  {
+   "text": "kırkının",
+   "start_ms": 30280,
+   "end_ms": 30700
+  },
+  {
+   "text": "babası",
+   "start_ms": 30700,
+   "end_ms": 31000
+  },
+  {
+   "text": "oldu",
+   "start_ms": 31000,
+   "end_ms": 31400
+  },
+  {
+   "text": "ve",
+   "start_ms": 31500,
+   "end_ms": 31700
+  },
+  {
+   "text": "bugün",
+   "start_ms": 31700,
+   "end_ms": 31900
+  },
+  {
+   "text": "adada",
+   "start_ms": 31900,
+   "end_ms": 32200
+  },
+  {
+   "text": "2000'den",
+   "start_ms": 32200,
+   "end_ms": 32700
+  },
+  {
+   "text": "fazla",
+   "start_ms": 32700,
+   "end_ms": 32900
+  },
+  {
+   "text": "kaplumbağa",
+   "start_ms": 32900,
+   "end_ms": 33500
+  },
+  {
+   "text": "yaşıyor.",
+   "start_ms": 33500,
+   "end_ms": 33900
+  },
+  {
+   "text": "Peki",
+   "start_ms": 34200,
+   "end_ms": 34500
+  },
+  {
+   "text": "ya",
+   "start_ms": 34500,
+   "end_ms": 34640
+  },
+  {
+   "text": "kalan",
+   "start_ms": 34640,
+   "end_ms": 34900
+  },
+  {
+   "text": "yavrular?",
+   "start_ms": 34900,
+   "end_ms": 35400
+  },
+  {
+   "text": "Çoğunun",
+   "start_ms": 35900,
+   "end_ms": 36300
+  },
+  {
+   "text": "babası",
+   "start_ms": 36300,
+   "end_ms": 36700
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 36900,
+   "end_ms": 37400
+  },
+  {
+   "text": "E",
+   "start_ms": 37400,
+   "end_ms": 37520
+  },
+  {
+   "text": "beş",
+   "start_ms": 37520,
+   "end_ms": 37700
+  },
+  {
+   "text": "diye",
+   "start_ms": 37700,
+   "end_ms": 37900
+  },
+  {
+   "text": "bilinen",
+   "start_ms": 37900,
+   "end_ms": 38300
+  },
+  {
+   "text": "sessiz",
+   "start_ms": 38300,
+   "end_ms": 38600
+  },
+  {
+   "text": "bir",
+   "start_ms": 38600,
+   "end_ms": 38800
+  },
+  {
+   "text": "erkek.",
+   "start_ms": 38800,
+   "end_ms": 39200
+  },
+  {
+   "text": "Takip",
+   "start_ms": 39700,
+   "end_ms": 40000
+  },
+  {
+   "text": "et,",
+   "start_ms": 40000,
+   "end_ms": 40400
+  },
+  {
+   "text": "beğen",
+   "start_ms": 40400,
+   "end_ms": 40800
+  },
+  {
+   "text": "ve",
+   "start_ms": 40800,
+   "end_ms": 40900
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 40900,
+   "end_ms": 41300
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 41300,
+   "end_ms": 41600
+  },
+  {
+   "text": "Sen",
+   "start_ms": 41600,
+   "end_ms": 41700
+  },
+  {
+   "text": "hangisini",
+   "start_ms": 41700,
+   "end_ms": 42200
+  },
+  {
+   "text": "tutardın?",
+   "start_ms": 42200,
+   "end_ms": 42700
+  }
+ ]
+}
