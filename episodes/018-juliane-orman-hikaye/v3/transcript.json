@@ -1,0 +1,504 @@
+{
+ "words": [
+  {
+   "text": "Yıldırım",
+   "start_ms": 100,
+   "end_ms": 500
+  },
+  {
+   "text": "çarpan",
+   "start_ms": 500,
+   "end_ms": 800
+  },
+  {
+   "text": "uçaktan",
+   "start_ms": 800,
+   "end_ms": 1600
+  },
+  {
+   "text": "17",
+   "start_ms": 1700,
+   "end_ms": 2100
+  },
+  {
+   "text": "yaşındaki",
+   "start_ms": 2100,
+   "end_ms": 2500
+  },
+  {
+   "text": "Yuliane",
+   "start_ms": 2500,
+   "end_ms": 2900
+  },
+  {
+   "text": "koltuğuyla",
+   "start_ms": 2900,
+   "end_ms": 3400
+  },
+  {
+   "text": "birlikte",
+   "start_ms": 3400,
+   "end_ms": 4100
+  },
+  {
+   "text": "Amazon",
+   "start_ms": 4200,
+   "end_ms": 4500
+  },
+  {
+   "text": "ormanına",
+   "start_ms": 4500,
+   "end_ms": 5000
+  },
+  {
+   "text": "düştü.",
+   "start_ms": 5000,
+   "end_ms": 5400
+  },
+  {
+   "text": "Uçaktaki",
+   "start_ms": 5700,
+   "end_ms": 6200
+  },
+  {
+   "text": "92",
+   "start_ms": 6200,
+   "end_ms": 6700
+  },
+  {
+   "text": "kişiden",
+   "start_ms": 6700,
+   "end_ms": 7200
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 7300,
+   "end_ms": 7800
+  },
+  {
+   "text": "Yuliane",
+   "start_ms": 7800,
+   "end_ms": 8400
+  },
+  {
+   "text": "yaklaşık",
+   "start_ms": 8700,
+   "end_ms": 9200
+  },
+  {
+   "text": "3",
+   "start_ms": 9200,
+   "end_ms": 9300
+  },
+  {
+   "text": "km",
+   "start_ms": 9300,
+   "end_ms": 9700
+  },
+  {
+   "text": "düşmesine",
+   "start_ms": 9700,
+   "end_ms": 10200
+  },
+  {
+   "text": "rağmen",
+   "start_ms": 10200,
+   "end_ms": 10500
+  },
+  {
+   "text": "hayatta",
+   "start_ms": 10500,
+   "end_ms": 10800
+  },
+  {
+   "text": "kaldı.",
+   "start_ms": 10800,
+   "end_ms": 11300
+  },
+  {
+   "text": "Köprücük",
+   "start_ms": 11500,
+   "end_ms": 11900
+  },
+  {
+   "text": "kemiği",
+   "start_ms": 11900,
+   "end_ms": 12200
+  },
+  {
+   "text": "kırıktı",
+   "start_ms": 12200,
+   "end_ms": 12800
+  },
+  {
+   "text": "ama",
+   "start_ms": 12900,
+   "end_ms": 13100
+  },
+  {
+   "text": "ailesinin",
+   "start_ms": 13100,
+   "end_ms": 13700
+  },
+  {
+   "text": "öğüdünü",
+   "start_ms": 13700,
+   "end_ms": 14000
+  },
+  {
+   "text": "hatırladı.",
+   "start_ms": 14000,
+   "end_ms": 14500
+  },
+  {
+   "text": "Bir",
+   "start_ms": 14500,
+   "end_ms": 14700
+  },
+  {
+   "text": "dere",
+   "start_ms": 14700,
+   "end_ms": 14900
+  },
+  {
+   "text": "bul",
+   "start_ms": 14900,
+   "end_ms": 15200
+  },
+  {
+   "text": "ve",
+   "start_ms": 15200,
+   "end_ms": 15300
+  },
+  {
+   "text": "nehre",
+   "start_ms": 15300,
+   "end_ms": 15600
+  },
+  {
+   "text": "kadar",
+   "start_ms": 15600,
+   "end_ms": 15900
+  },
+  {
+   "text": "takip",
+   "start_ms": 15900,
+   "end_ms": 16300
+  },
+  {
+   "text": "et.",
+   "start_ms": 16300,
+   "end_ms": 16600
+  },
+  {
+   "text": "Bu",
+   "start_ms": 16700,
+   "end_ms": 16800
+  },
+  {
+   "text": "dere",
+   "start_ms": 16800,
+   "end_ms": 17200
+  },
+  {
+   "text": "onu",
+   "start_ms": 17200,
+   "end_ms": 17400
+  },
+  {
+   "text": "insanlara",
+   "start_ms": 17400,
+   "end_ms": 17900
+  },
+  {
+   "text": "götürecek",
+   "start_ms": 17900,
+   "end_ms": 18400
+  },
+  {
+   "text": "mi?",
+   "start_ms": 18400,
+   "end_ms": 18600
+  },
+  {
+   "text": "Günlerce",
+   "start_ms": 18700,
+   "end_ms": 19200
+  },
+  {
+   "text": "suda",
+   "start_ms": 19200,
+   "end_ms": 19400
+  },
+  {
+   "text": "yürüdü.",
+   "start_ms": 19400,
+   "end_ms": 19900
+  },
+  {
+   "text": "Kolundaki",
+   "start_ms": 20100,
+   "end_ms": 20500
+  },
+  {
+   "text": "yaraya",
+   "start_ms": 20500,
+   "end_ms": 20800
+  },
+  {
+   "text": "kurtçuklar",
+   "start_ms": 20800,
+   "end_ms": 21300
+  },
+  {
+   "text": "doldu",
+   "start_ms": 21300,
+   "end_ms": 21700
+  },
+  {
+   "text": "ve",
+   "start_ms": 21800,
+   "end_ms": 21900
+  },
+  {
+   "text": "sonunda",
+   "start_ms": 21900,
+   "end_ms": 22200
+  },
+  {
+   "text": "nehir",
+   "start_ms": 22200,
+   "end_ms": 22500
+  },
+  {
+   "text": "kıyısında",
+   "start_ms": 22500,
+   "end_ms": 22900
+  },
+  {
+   "text": "bir",
+   "start_ms": 22900,
+   "end_ms": 23100
+  },
+  {
+   "text": "kulübe",
+   "start_ms": 23100,
+   "end_ms": 23400
+  },
+  {
+   "text": "buldu",
+   "start_ms": 23400,
+   "end_ms": 23900
+  },
+  {
+   "text": "ama",
+   "start_ms": 24000,
+   "end_ms": 24200
+  },
+  {
+   "text": "içi",
+   "start_ms": 24200,
+   "end_ms": 24400
+  },
+  {
+   "text": "bomboştu.",
+   "start_ms": 24400,
+   "end_ms": 25000
+  },
+  {
+   "text": "Geri",
+   "start_ms": 25600,
+   "end_ms": 25800
+  },
+  {
+   "text": "dönen",
+   "start_ms": 25800,
+   "end_ms": 26000
+  },
+  {
+   "text": "orman",
+   "start_ms": 26000,
+   "end_ms": 26300
+  },
+  {
+   "text": "işçileri",
+   "start_ms": 26300,
+   "end_ms": 26800
+  },
+  {
+   "text": "kulübede",
+   "start_ms": 26800,
+   "end_ms": 27200
+  },
+  {
+   "text": "bekleyen",
+   "start_ms": 27200,
+   "end_ms": 27600
+  },
+  {
+   "text": "Yuliane'yi",
+   "start_ms": 27600,
+   "end_ms": 28100
+  },
+  {
+   "text": "buldu",
+   "start_ms": 28100,
+   "end_ms": 28600
+  },
+  {
+   "text": "ve",
+   "start_ms": 28600,
+   "end_ms": 28800
+  },
+  {
+   "text": "11",
+   "start_ms": 28800,
+   "end_ms": 29100
+  },
+  {
+   "text": "gün",
+   "start_ms": 29100,
+   "end_ms": 29300
+  },
+  {
+   "text": "süren",
+   "start_ms": 29300,
+   "end_ms": 29600
+  },
+  {
+   "text": "kabus",
+   "start_ms": 29600,
+   "end_ms": 29900
+  },
+  {
+   "text": "sona",
+   "start_ms": 29900,
+   "end_ms": 30200
+  },
+  {
+   "text": "erdi.",
+   "start_ms": 30200,
+   "end_ms": 30500
+  },
+  {
+   "text": "Peki",
+   "start_ms": 31100,
+   "end_ms": 31300
+  },
+  {
+   "text": "ya",
+   "start_ms": 31300,
+   "end_ms": 31500
+  },
+  {
+   "text": "o",
+   "start_ms": 31500,
+   "end_ms": 31600
+  },
+  {
+   "text": "orman?",
+   "start_ms": 31600,
+   "end_ms": 32000
+  },
+  {
+   "text": "Yuliane",
+   "start_ms": 32400,
+   "end_ms": 32800
+  },
+  {
+   "text": "biyolog",
+   "start_ms": 32800,
+   "end_ms": 33100
+  },
+  {
+   "text": "olup",
+   "start_ms": 33100,
+   "end_ms": 33400
+  },
+  {
+   "text": "ailesinin",
+   "start_ms": 33400,
+   "end_ms": 33900
+  },
+  {
+   "text": "orada",
+   "start_ms": 33900,
+   "end_ms": 34200
+  },
+  {
+   "text": "kurduğu",
+   "start_ms": 34200,
+   "end_ms": 34500
+  },
+  {
+   "text": "istasyonun",
+   "start_ms": 34500,
+   "end_ms": 35000
+  },
+  {
+   "text": "başına",
+   "start_ms": 35000,
+   "end_ms": 35300
+  },
+  {
+   "text": "geçti.",
+   "start_ms": 35300,
+   "end_ms": 35800
+  },
+  {
+   "text": "Takip",
+   "start_ms": 36200,
+   "end_ms": 36600
+  },
+  {
+   "text": "et,",
+   "start_ms": 36600,
+   "end_ms": 36900
+  },
+  {
+   "text": "beğen",
+   "start_ms": 36900,
+   "end_ms": 37200
+  },
+  {
+   "text": "ve",
+   "start_ms": 37200,
+   "end_ms": 37300
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 37300,
+   "end_ms": 37800
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 37800,
+   "end_ms": 38100
+  },
+  {
+   "text": "Sen",
+   "start_ms": 38100,
+   "end_ms": 38300
+  },
+  {
+   "text": "dereyi",
+   "start_ms": 38300,
+   "end_ms": 38600
+  },
+  {
+   "text": "takip",
+   "start_ms": 38600,
+   "end_ms": 38900
+  },
+  {
+   "text": "eder",
+   "start_ms": 38900,
+   "end_ms": 39200
+  },
+  {
+   "text": "miydin?",
+   "start_ms": 39200,
+   "end_ms": 39500
+  }
+ ]
+}
