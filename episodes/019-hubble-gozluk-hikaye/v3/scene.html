@@ -1,0 +1,404 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:Inter;font-weight:900;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let D = null;
+const AMBER = '#ffb300', CREAM = '#fff4dc';
+
+// ---------- yardımcılar ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function wordT(prefix, fromScene = 0, which = 't0') { const w = D.words.find(w => w.s >= fromScene && w.w.startsWith(prefix)); return w ? w[which] : 0; }
+function glowText(txt, x, y, size, color, a = 1, weight = 900, glow = 28, align = 'center') {
+  if (a <= 0.01) return;
+  g.save(); g.globalAlpha = clamp(a); g.font = `${weight} ${size}px Inter`; g.textAlign = align; g.textBaseline = 'middle';
+  g.shadowColor = color; g.shadowBlur = glow; g.fillStyle = color; g.fillText(txt, x, y);
+  g.shadowBlur = 0; g.fillText(txt, x, y); g.restore();
+}
+
+function pill(txt, x, y, size, bg, fg, a = 1, scale = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(scale, scale);
+  g.font = `800 ${size}px Inter`; const w = g.measureText(txt).width + size * 1.2, h = size * 1.7;
+  g.shadowColor = bg; g.shadowBlur = 30; g.fillStyle = bg;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, size * .04);
+  g.restore();
+}// ---------- altyazı ----------
+let CHUNKS = [];
+function buildChunks() {
+  g.font = '900 92px Inter';
+  let cur = [];
+  const push = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+  D.words.forEach((w, i) => {
+    const trial = cur.concat([w]).map(x => x.w).join(' ');
+    if (cur.length && (cur.length >= 3 || g.measureText(trial).width > 920 || cur[0].s !== w.s)) push();
+    cur.push(w);
+    if (/[,.:;?!]$/.test(w.w)) push();
+  });
+  push();
+}
+function captions(t) {
+  let k = -1;
+  CHUNKS.forEach((c, j) => { if (t >= c[0].t0 - .1) k = j; });
+  if (k < 0) k = 0;
+  const c = CHUNKS[k];
+  const lastEnd = c[c.length - 1].t1;
+  const next = CHUNKS[k + 1];
+  // sahnedeki son chunk okunduktan sonra kısa süre kalır
+  const p = k === 0 && t < c[0].t0 ? 1 : back((t - (c[0].t0 - .1)) / .22);
+  g.save(); g.font = '900 92px Inter'; g.textBaseline = 'middle';
+  const sp = 24, ws = c.map(w => g.measureText(w.w).width);
+  const tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
+  const y = 720;
+  g.translate(W / 2, y); g.scale(.75 + .25 * p, .75 + .25 * p); g.globalAlpha = clamp(p * 1.5);
+  let x = -tw / 2;
+  c.forEach((w, j) => {
+    const active = t >= w.t0 - .05 && (j === c.length - 1 || t < c[j + 1].t0 - .05);
+    const said = t >= w.t0 - .05;
+    if (active) {
+      g.fillStyle = AMBER; g.shadowColor = 'rgba(255,179,0,.6)'; g.shadowBlur = 30;
+      g.beginPath(); g.roundRect(x - 14, -62, ws[j] + 28, 120, 22); g.fill(); g.shadowBlur = 0;
+    }
+    g.lineWidth = 14; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)';
+    if (!active) g.strokeText(w.w, x, 4);
+    g.fillStyle = active ? '#14111f' : (said ? '#ffffff' : 'rgba(255,255,255,.92)');
+    g.fillText(w.w, x, 4);
+    x += ws[j] + sp;
+  });
+  g.restore();
+}
+
+// ---------- sahneler ----------
+function sceneAt(t) { let i = 0; D.scenes.forEach((s, j) => { if (t >= s.start) i = j; }); return i; }function countUp(v0, v1, k) { return Math.round(lerp(v0, v1, easeIO(k))); }
+function lerpArr(c0, c1, k) { k = clamp(k); return c0.map((v, i) => Math.round(lerp(v, c1[i], k))); }
+function lerpCol(c0, c1, k) { k = clamp(k); return `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], k))).join(',')})`; }
+function heart(x, y, s, col, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 25;
+  g.beginPath(); g.moveTo(0, 18); g.bezierCurveTo(-40, -8, -22, -40, 0, -20); g.bezierCurveTo(22, -40, 40, -8, 0, 18); g.fill(); g.restore();
+}
+function gauge(cx, cy, r, v, label, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.lineCap = 'round';
+  g.lineWidth = 22; g.strokeStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.arc(cx, cy, r, Math.PI, 0); g.stroke();
+  const gr = g.createLinearGradient(cx - r, 0, cx + r, 0); gr.addColorStop(0, '#ff4d4d'); gr.addColorStop(.5, '#ffb300'); gr.addColorStop(1, '#4be38b');
+  g.strokeStyle = gr; g.shadowColor = '#ffb300'; g.shadowBlur = 20; g.beginPath(); g.arc(cx, cy, r, Math.PI, Math.PI + Math.PI * clamp(v)); g.stroke();
+  const an = Math.PI + Math.PI * clamp(v); g.strokeStyle = '#fff'; g.lineWidth = 9; g.shadowBlur = 0;
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + (r - 30) * Math.cos(an), cy + (r - 30) * Math.sin(an)); g.stroke();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 14, 0, 6.283); g.fill(); g.restore();
+  glowText(label, cx, cy + 55, 40, CREAM, a, 800, 10);
+}
+// ---------- arka plan: derin uzay, bulutsu, yıldızlar ----------
+const R = rnd(7);
+const STARS = Array.from({length: 220}, () => ({x: R() * W * 1.4 - W * .2, y: R() * H * 1.4 - H * .2, r: Math.pow(R(), 3) * 3.2 + .5, ph: R() * 6.28, z: .2 + R() * .8}));
+const NEB = [{x: 200, y: 500, r: 700, c: [120, 60, 200]}, {x: 900, y: 1300, r: 800, c: [40, 90, 200]}, {x: 400, y: 1700, r: 600, c: [220, 110, 60]}];
+function background(t, cam) {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#07061a'); gr.addColorStop(.55, '#0d0c2b'); gr.addColorStop(1, '#1a1033');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  NEB.forEach((n, i) => {
+    const x = n.x + 60 * Math.sin(t * .15 + i) - cam.x * .15, y = n.y + 50 * Math.cos(t * .12 + i * 2) - cam.y * .15;
+    const rg = g.createRadialGradient(x, y, 0, x, y, n.r);
+    rg.addColorStop(0, `rgba(${n.c},0.22)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  });
+  STARS.forEach(s => {
+    const x = ((s.x - cam.x * s.z * .4 + t * 6 * s.z) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * .2;
+    const y = s.y - cam.y * s.z * .4;
+    const a = .35 + .65 * (.5 + .5 * Math.sin(t * 2.2 + s.ph));
+    g.fillStyle = `rgba(220,230,255,${a * (.4 + .6 * s.z)})`;
+    g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
+    if (s.r > 2.6) { g.fillStyle = `rgba(200,220,255,${a * .25})`; g.fillRect(x - s.r * 4, y - .7, s.r * 8, 1.4); g.fillRect(x - .7, y - s.r * 4, 1.4, s.r * 8); }
+  });
+  g.globalCompositeOperation = 'source-over';
+}
+
+// ---------- bu bölüme özel: Hubble Uzay Teleskobu ve "gözlüğü" ----------
+const GREEN = '#5fd38a', RED = '#ff5a5a', SEA = '#7fd8ff', SILVER = '#d9dee6';
+
+// Dünya'nın kenarı (alttan yükselen mavi yay)
+function earth(t, a = 1, y0 = 2500, r = 1050) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a);
+  const eg = g.createRadialGradient(540, y0, r * .6, 540, y0, r);
+  eg.addColorStop(0, '#0b3d7a'); eg.addColorStop(.85, '#1f78c8'); eg.addColorStop(1, '#8fd3ff');
+  g.shadowColor = '#7fc8ff'; g.shadowBlur = 80; g.fillStyle = eg;
+  g.beginPath(); g.arc(540, y0, r, 0, 6.283); g.fill(); g.shadowBlur = 0;
+  // bulut şeritleri
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 14; g.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { const an = -Math.PI / 2 - .9 + i * .33 + t * .02;
+    g.beginPath(); g.arc(540, y0, r - 40 - (i % 3) * 50, an, an + .18); g.stroke(); }
+  g.restore();
+}
+// Hubble: gümüş tüp + açık kapak + iki güneş paneli; specs = gözlük (0-1)
+function hubble(x, y, s, rot, a = 1, specs = 0, glow = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  // güneş panelleri
+  for (const sy of [-1, 1]) {
+    g.fillStyle = '#9aa4b2'; g.fillRect(-20, sy * 70 - 4, 40, 8);
+    const pg = g.createLinearGradient(0, sy * 90, 0, sy * 150); pg.addColorStop(0, '#2c5fb8'); pg.addColorStop(1, '#173a7a');
+    g.fillStyle = pg; g.shadowColor = '#4e8cff'; g.shadowBlur = 20;
+    g.fillRect(-150, sy > 0 ? 80 : -150, 300, 70); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(160,200,255,.45)'; g.lineWidth = 2;
+    for (let k = -140; k <= 140; k += 28) { g.beginPath(); g.moveTo(k, sy > 0 ? 80 : -150); g.lineTo(k, sy > 0 ? 150 : -80); g.stroke(); }
+  }
+  // gövde
+  const bg = g.createLinearGradient(0, -60, 0, 60); bg.addColorStop(0, '#f4f6fa'); bg.addColorStop(.5, SILVER); bg.addColorStop(1, '#8e97a5');
+  g.fillStyle = bg; g.shadowColor = glow ? AMBER : '#cfe3ff'; g.shadowBlur = 25 + 40 * glow;
+  g.beginPath(); g.roundRect(-230, -58, 400, 116, 16); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = '#b8c0cc'; g.fillRect(-120, -58, 6, 116); g.fillRect(40, -58, 6, 116);
+  // ağız ve kapak
+  g.fillStyle = '#10131c'; g.beginPath(); g.ellipse(170, 0, 14, 56, 0, 0, 6.283); g.fill();
+  g.fillStyle = '#c9cfd8'; g.save(); g.translate(176, -56); g.rotate(-1.1); g.fillRect(0, -6, 110, 12); g.restore();
+  // gözlük (COSTAR)
+  if (specs > .01) {
+    g.save(); g.globalAlpha *= clamp(specs); g.translate(205 + 120 * (1 - ease(specs)), 0);
+    g.strokeStyle = AMBER; g.lineWidth = 12; g.shadowColor = AMBER; g.shadowBlur = 30;
+    g.beginPath(); g.arc(0, -36, 36, 0, 6.283); g.stroke(); g.beginPath(); g.arc(0, 38, 36, 0, 6.283); g.stroke();
+    g.fillStyle = 'rgba(255,230,150,.3)'; g.beginPath(); g.arc(0, -36, 32, 0, 6.283); g.arc(0, 38, 32, 0, 6.283); g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+// teleskobun çektiği fotoğraf: sarmal gökada; blur = bulanıklık (px)
+function photo(x, y, w, h, t, a, blur, label, labelCol) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y);
+  g.fillStyle = '#05060f'; g.strokeStyle = '#e8ecf4'; g.lineWidth = 10; g.shadowColor = '#cfe3ff'; g.shadowBlur = 25;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 14); g.fill(); g.stroke(); g.shadowBlur = 0;
+  g.beginPath(); g.roundRect(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 10); g.clip();
+  if (blur > .2) g.filter = `blur(${blur}px)`;
+  g.globalCompositeOperation = 'lighter';
+  const r3 = rnd(21), sc = Math.min(w, h) / 420;
+  for (let i = 0; i < 520; i++) {   // iki kollu sarmal
+    const arm = i % 2, u = r3(), rr = u * 190 * sc, an = u * 7 + arm * Math.PI + t * .15;
+    const px = Math.cos(an) * rr + (r3() - .5) * 22 * sc, py = Math.sin(an) * rr * .62 + (r3() - .5) * 16 * sc;
+    g.fillStyle = `rgba(${200 + r3() * 55 | 0},${190 + r3() * 50 | 0},255,${.35 + .5 * (1 - u)})`;
+    g.beginPath(); g.arc(px, py, (1.2 + r3() * 2.4) * sc, 0, 6.283); g.fill();
+  }
+  const cg = g.createRadialGradient(0, 0, 0, 0, 0, 70 * sc); cg.addColorStop(0, 'rgba(255,240,200,.95)'); cg.addColorStop(1, 'rgba(255,200,120,0)');
+  g.fillStyle = cg; g.beginPath(); g.arc(0, 0, 70 * sc, 0, 6.283); g.fill();
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc((r3() - .5) * w, (r3() - .5) * h, (.8 + r3() * 1.6) * sc, 0, 6.283); g.fill(); }
+  g.restore();
+  if (label) pill(label, x, y + h / 2 + 10, 44, labelCol, '#14111f', a, 1);
+}
+// mekik (yandan basit siluet)
+function shuttle(x, y, s, rot, a = 1, t = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.fillStyle = '#f2f4f8'; g.shadowColor = '#cfe3ff'; g.shadowBlur = 20;
+  g.beginPath(); g.moveTo(-150, -30); g.lineTo(110, -30); g.quadraticCurveTo(170, -20, 175, 5); g.quadraticCurveTo(165, 28, 110, 30); g.lineTo(-150, 30); g.closePath(); g.fill();
+  g.fillStyle = '#d7dce4'; g.beginPath(); g.moveTo(-40, 30); g.lineTo(-140, 95); g.lineTo(-160, 95); g.lineTo(-150, 30); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-120, -30); g.lineTo(-175, -95); g.lineTo(-150, -95); g.lineTo(-90, -30); g.closePath(); g.fill();
+  g.fillStyle = '#20242e'; g.fillRect(120, -14, 26, 12); g.fillRect(-60, -30, 120, 8);
+  g.shadowBlur = 0;
+  const fl = 22 + 8 * Math.sin(t * 30); g.fillStyle = `rgba(140,200,255,.7)`; g.beginPath(); g.moveTo(-150, -18); g.lineTo(-150 - fl * 2, 0); g.lineTo(-150, 18); g.fill();
+  g.restore();
+}
+// astronot simgesi
+function astro(x, y, s, t, a = 1, glow = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y + 6 * Math.sin(t * 2 + x)); g.scale(s, s);
+  g.fillStyle = '#f4f6fa'; if (glow) { g.shadowColor = AMBER; g.shadowBlur = 30 * glow; }
+  g.beginPath(); g.roundRect(-26, -10, 52, 62, 16); g.fill();
+  g.beginPath(); g.arc(0, -32, 26, 0, 6.283); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = '#e8a43a'; g.beginPath(); g.ellipse(4, -32, 17, 13, 0, 0, 6.283); g.fill();
+  g.fillStyle = '#f4f6fa'; g.fillRect(-40, 0, 14, 36); g.fillRect(26, 0, 14, 36); g.fillRect(-22, 50, 16, 26); g.fillRect(6, 50, 16, 26);
+  g.restore();
+}
+// ayna kesiti: doğru eğri (yeşil kesik) ve hatalı eğri (kenarlarda düz)
+function mirrorX(cx, cy, k, err, t, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a);
+  const Wd = 760, depth = 170;
+  const curve = (u, e) => cy + depth * (1 - u * u) + e * 60 * Math.pow(Math.abs(u), 4);
+  // ayna gövdesi
+  g.fillStyle = 'rgba(180,200,230,.18)'; g.beginPath(); g.moveTo(cx - Wd / 2, cy + depth + 60);
+  for (let i = 0; i <= 60; i++) { const u = -1 + 2 * i / 60; g.lineTo(cx + u * Wd / 2, curve(u, err) ); }
+  g.lineTo(cx + Wd / 2, cy + depth + 60); g.closePath(); g.fill();
+  // doğru eğri
+  g.setLineDash([18, 14]); g.strokeStyle = GREEN; g.lineWidth = 8; g.shadowColor = GREEN; g.shadowBlur = 15 * k;
+  g.globalAlpha = clamp(a) * clamp(k);
+  g.beginPath(); for (let i = 0; i <= 60; i++) { const u = -1 + 2 * i / 60; const yy = curve(u, 0); i ? g.lineTo(cx + u * Wd / 2, yy) : g.moveTo(cx + u * Wd / 2, yy); } g.stroke();
+  g.setLineDash([]);
+  // gerçek eğri
+  g.globalAlpha = clamp(a); g.strokeStyle = SILVER; g.lineWidth = 14; g.shadowColor = '#cfe3ff'; g.shadowBlur = 25;
+  g.beginPath(); for (let i = 0; i <= 60; i++) { const u = -1 + 2 * i / 60; const yy = curve(u, err); i ? g.lineTo(cx + u * Wd / 2, yy) : g.moveTo(cx + u * Wd / 2, yy); } g.stroke();
+  // ışınlar: hatalıysa odakta buluşmaz
+  g.shadowBlur = 0; g.lineWidth = 3;
+  for (let j = -3; j <= 3; j++) { if (!j) continue; const u = j / 3.4, x0 = cx + u * Wd / 2, y0 = curve(u, err);
+    const fy = cy - 260 + err * 140 * Math.abs(u) * Math.abs(u);
+    g.strokeStyle = `rgba(255,230,150,${.55 * clamp(a)})`; g.beginPath(); g.moveTo(x0, cy - 330); g.lineTo(x0, y0); g.lineTo(cx, fy); g.stroke(); }
+  g.restore();
+}
+// açılış karesi: Dünya üstünde Hubble + bulanık ilk fotoğraf
+function openFrame(t, a = 1, k = 0) {
+  g.save(); g.globalAlpha = clamp(a);
+  earth(t, 1);
+  hubble(540 + 20 * Math.sin(t * .8), 1420 + 14 * Math.sin(t * 1.1), 1.15, -.12 + .03 * Math.sin(t * .7), 1);
+  photo(800, 1080, 360, 270, t, 1, 14 + 3 * Math.sin(t * 3), '', AMBER);
+  glowText('?', 800, 1080, 120, '#ffe8a0', .9 * (1 - k), 900, 30);
+  g.restore();
+}
+
+const ART = {
+  launch(lt, t, S) {
+    const tD = wordT('dolarlık', 0) - S.start, tH = wordT('Hubble', 0) - S.start, tF = wordT('fotoğraflar', 0) - S.start, tB = wordT('bulanıktı.', 0) - S.start;
+    openFrame(t, 1, clamp((lt - tF) / .4));
+    pill('1,5 MİLYAR $', 270, 1000, 52, AMBER, '#14111f', clamp((lt - tD + .1) / .3), .8 + .2 * back((lt - tD + .1) / .35));
+    pill('HUBBLE', 380, 1640, 44, SEA, '#14111f', clamp((lt - tH + .1) / .3), .8 + .2 * back((lt - tH + .1) / .35));
+    pill('BULANIK!', 800, 1250, 52, RED, '#14111f', clamp((lt - tB + .1) / .3), .8 + .2 * back((lt - tB + .1) / .35));
+  },
+  mirror(lt, t, S) {
+    const tA = wordT('aynası,', 1) - S.start, tS = wordT('saç', 1) - S.start, tBi = wordT('biri', 1) - S.start, tDz = wordT('düzdü', 1) - S.start, tAl = wordT('alay', 1) - S.start;
+    const err = easeIO((lt - tDz + .3) / .6);
+    const ma = clamp((lt - tA + .5) / .4) * (1 - .55 * clamp((lt - tAl + .1) / .4));
+    hubble(540, 1080, .55 + .05 * Math.sin(t), -.05, clamp(1 - (lt - tA) / .5), 0);
+    mirrorX(540, 1380, clamp((lt - tA) / .6), err + .08 * Math.sin(t * 4) * err, t, ma);
+    pill('AYNA', 540, 1170, 46, SILVER, '#14111f', ma * clamp((lt - tA + .1) / .3), 1);
+    // saç teli karşılaştırması
+    const ha = clamp((lt - tS + .1) / .3) * (1 - clamp((lt - tAl + .1) / .3));
+    if (ha > .01) {
+      g.save(); g.globalAlpha = ha;
+      g.fillStyle = '#c9a25a'; g.shadowColor = '#c9a25a'; g.shadowBlur = 10; g.beginPath(); g.roundRect(140, 1820, 800 * ease((lt - tS) / .4), 50, 25); g.fill();
+      const sw = 50 / 50 * 1; g.fillStyle = RED; g.shadowColor = RED; g.shadowBlur = 20;
+      const bk = clamp((lt - tBi + .1) / .3);
+      g.globalAlpha = ha * bk; g.fillRect(140, 1800, 800, 5 * sw); g.restore();
+      pill('SAÇ TELİNİN 1/50\'Sİ', 540, 1740, 40, RED, '#14111f', ha * bk, .8 + .2 * back((lt - tBi + .1) / .35));
+    }
+    // alay: uçuşan "HA HA"
+    const la = clamp((lt - tAl + .1) / .3);
+    if (la > .01) {
+      const r4 = rnd(5);
+      for (let i = 0; i < 9; i++) { const x = 120 + r4() * 840, y = 1000 + r4() * 780 - 60 * ((lt - tAl) * (1 + r4())) ;
+        glowText('HA HA', x, y, 44 + r4() * 30, i % 2 ? '#ffd36a' : '#ff9fb2', la * (.6 + .4 * Math.sin(t * 6 + i)), 900, 14); }
+      pill('ALAY KONUSU', 540, 1420, 60, RED, '#14111f', la, .8 + .2 * back((lt - tAl + .1) / .35));
+    }
+  },
+  hope(lt, t, S) {
+    const tAy = wordT('Aynayı', 2) - S.start, tI = wordT('imkânsızdı', 2) - S.start, tAs = wordT('astronotların', 2) - S.start, tBa = wordT('Başarabilecekler', 2) - S.start;
+    earth(t, .9, 2600, 1100);
+    const q = easeIO((lt - tBa + .1) / .5);
+    g.save(); g.translate(0, -120 * q);
+    hubble(700, 1230, .75, -.1 + .03 * Math.sin(t), 1);
+    // ayna simgesi + kırmızı çarpı
+    const xa = clamp((lt - tI + .1) / .3);
+    if (xa > .01) { g.save(); g.globalAlpha = xa; g.translate(250, 1050); g.strokeStyle = SILVER; g.lineWidth = 14; g.shadowColor = '#cfe3ff'; g.shadowBlur = 20;
+      g.beginPath(); g.arc(0, -140, 160, Math.PI * .3, Math.PI * .7); g.stroke();
+      g.strokeStyle = RED; g.shadowColor = RED; const xk = back((lt - tI + .1) / .35);
+      g.beginPath(); g.moveTo(-60 * xk, -60 * xk); g.lineTo(60 * xk, 60 * xk); g.moveTo(60 * xk, -60 * xk); g.lineTo(-60 * xk, 60 * xk); g.stroke(); g.restore();
+      pill('DEĞİŞMEZ', 250, 1160, 40, RED, '#14111f', xa, 1); }
+    // mekik yaklaşır
+    const sp = easeIO((lt - tAs + .2) / 2.2);
+    shuttle(lerp(-220, 330, sp), 1450 - 80 * sp, .75, -.08, clamp((lt - tAs + .3) / .3), t);
+    g.restore();
+    { const ga = clamp((lt - tBa + .2) / .3); if (ga > .01) { g.save(); g.globalAlpha = ga * .85; g.fillStyle = '#0c0b22'; g.beginPath(); g.roundRect(220, 1440, 640, 320, 40); g.fill(); g.restore(); } }
+    gauge(540, 1660, 170, .5 + .42 * Math.sin(t * 5), 'BAŞARABİLECEKLER Mİ?', clamp((lt - tBa + .2) / .3));
+  },
+  glasses(lt, t, S) {
+    const t7 = wordT('7', 3) - S.start, t5 = wordT('5', 3) - S.start, tO = wordT('onarmadılar,', 3) - S.start, tBz = wordT('buzdolabı', 3) - S.start,
+      tG = wordT('gözlük', 3) - S.start, tEnd = wordT('taktılar.', 3, 't1') - S.start;
+    earth(t, .9, 2600, 1100);
+    const sp = ease((lt - tG + .1) / .6);
+    hubble(540, 1250, .95 * (1 + .08 * clamp((lt - tG) / .3) * (1 - clamp((lt - tG - .4) / .4))), -.08 + .02 * Math.sin(t), 1, sp, sp);
+    // 7 astronot halkası
+    for (let i = 0; i < 7; i++) { const k = clamp((lt - t7 + .4) * 4 - i * .35);
+      astro(120 + i * 140, 1000 + 14 * Math.sin(i), .8 * back(k), t + i, k * (1 - .5 * clamp((lt - tO) / .4))); }
+    pill('7 ASTRONOT', 540, 1110, 44, '#cfd8e3', '#14111f', clamp((lt - t7 + .1) / .3) * (1 - clamp((lt - t5) / .3)), 1);
+    pill('5 UZAY YÜRÜYÜŞÜ', 540, 1110, 44, AMBER, '#14111f', clamp((lt - t5 + .1) / .3) * (1 - clamp((lt - tO) / .3)), .8 + .2 * back((lt - t5 + .1) / .35));
+    // ayna onarılmadı
+    pill('AYNA ONARILMADI', 540, 1540, 48, RED, '#14111f', clamp((lt - tO + .1) / .3) * (1 - clamp((lt - tG) / .3)), .8 + .2 * back((lt - tO + .1) / .35));
+    pill('BUZDOLABI BOYUTU', 540, 1680, 40, SEA, '#14111f', clamp((lt - tBz + .1) / .3) * (1 - clamp((lt - tG) / .3)), 1);
+    pill('GÖZLÜK!', 540, 1560, 72, AMBER, '#14111f', clamp((lt - tG + .1) / .3), .8 + .2 * back((lt - tG + .1) / .35) + .03 * Math.sin(t * 5));
+    const hk = clamp((lt - tEnd + .5) / .3);
+    if (hk > .01) { heart(940, 1800, 1.3 * back((lt - tEnd + .5) / .4), '#ff4d6d', hk); glowText('Beğen', 940, 1862, 34, '#ff9fb2', hk, 800, 8); }
+  },
+  end(lt, t, S) {
+    const tK = wordT('kusursuzdu', 4) - S.start, tGo = wordT('gözü', 4) - S.start, tP = wordT('Peki', 4) - S.start, tAy = wordT('Aynayı', 4) - S.start,
+      tM = wordT('mercek,', 4) - S.start, t1 = wordT('1', 4) - S.start, tKy = wordT('kaymıştı.', 4) - S.start,
+      tT = wordT('Takip', 4) - S.start, tBe = wordT('beğen', 4) - S.start, tYo = wordT('yorumlara', 4) - S.start, tSe = wordT('sen', 4) - S.start;
+    const back2 = easeIO((lt - tSe + .2) / Math.max(.3, S.end - S.start - tSe + .2)), cf = 1 - clamp((lt - tSe + .1) / .3);
+    const ma = 1 - back2, pe = easeIO((lt - tP + .1) / .5);
+    if (ma > .01) {
+      g.save(); g.globalAlpha = ma;
+      if (pe < .99) {   // netleşen fotoğraf
+        g.save(); g.globalAlpha = ma * (1 - pe);
+        const sh = easeIO((lt - tK + .3) / .7);
+        photo(540, 1330, 620 + 40 * sh, 470 + 30 * sh, t, 1, lerp(14, 0, sh), sh > .5 ? 'NET!' : 'BULANIK', sh > .5 ? GREEN : RED);
+        hubble(860, 1030, .4, -.1, 1, 1, clamp((lt - tGo + .1) / .3));
+        g.restore();
+      }
+      if (pe > .01) {   // yeniden kanca: ölçüm aletindeki kaymış mercek
+        g.save(); g.globalAlpha = ma * pe;
+        const sl = easeIO((lt - tKy + .4) / .5);
+        // optik eksen
+        g.strokeStyle = 'rgba(255,230,150,.6)'; g.lineWidth = 4; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(80, 1350); g.lineTo(1000, 1350); g.stroke(); g.setLineDash([]);
+        // alet gövdesi
+        g.strokeStyle = SILVER; g.lineWidth = 10; g.shadowColor = '#cfe3ff'; g.shadowBlur = 20; g.beginPath(); g.roundRect(160, 1180, 760, 340, 30); g.stroke(); g.shadowBlur = 0;
+        for (const [lx, off] of [[330, 0], [540, 90 * sl], [750, 0]]) {
+          const isM = lx === 540;
+          g.save(); g.translate(lx + off, 1350); g.fillStyle = isM ? `rgba(255,${179 - 80 * sl | 0},${80 * (1 - sl) | 0},.6)` : 'rgba(150,220,255,.45)';
+          g.shadowColor = isM ? (sl > .5 ? RED : AMBER) : SEA; g.shadowBlur = 30;
+          g.beginPath(); g.ellipse(0, 0, 28, 130, 0, 0, 6.283); g.fill(); g.restore();
+        }
+        pill('MERCEK', 540, 1110, 44, AMBER, '#14111f', clamp((lt - tM + .1) / .3) * (1 - clamp((lt - tT + .1) / .25)), .8 + .2 * back((lt - tM + .1) / .35));
+        if (sl > .01) { g.save(); g.globalAlpha = ma * pe * sl; g.strokeStyle = RED; g.lineWidth = 6; g.beginPath(); g.moveTo(540, 1560); g.lineTo(540 + 90 * sl, 1560); g.stroke();
+          g.beginPath(); g.moveTo(540, 1540); g.lineTo(540, 1580); g.moveTo(630, 1540); g.lineTo(630, 1580); g.stroke(); g.restore(); }
+        pill('~1,3 MM KAYMA', 585, 1640, 50, RED, '#14111f', clamp((lt - t1 + .1) / .3) * (1 - clamp((lt - tT + .1) / .25)), .8 + .2 * back((lt - t1 + .1) / .35));
+        g.restore();
+      }
+      g.restore();
+    }
+    if (back2 > .01) openFrame(t, back2, 0);
+    const ca = clamp((lt - tT + .1) / .3) * cf;
+    pill('+ Takip et', 300, 1000, 50, AMBER, '#14111f', ca, .8 + .2 * back((lt - tT + .1) / .35));
+    const ha2 = clamp((lt - tBe + .1) / .3) * cf;
+    if (ha2 > .01) heart(560, 990, 1.3 * back((lt - tBe + .1) / .4), '#ff4d6d', ha2);
+    pill('Yorum yaz', 800, 1000, 50, '#9fd0ff', '#14111f', clamp((lt - tYo + .1) / .3) * cf, .8 + .2 * back((lt - tYo + .1) / .35));
+  },
+};
+function render(t) {
+  const si = sceneAt(t), S = D.scenes[si], lt = t - S.start;
+  const cam = {x: 40 * Math.sin(t * .3), y: si * 60 + 30 * Math.cos(t * .25)};
+  background(t, cam);
+  // sahne geçişi: hafif yakınlaşma darbesi
+  const punch = si > 0 ? 1 + .06 * (1 - ease(lt / .35)) : 1;
+  g.save(); g.translate(W / 2, 1300); g.scale(punch, punch); g.translate(-W / 2, -1300);
+  ART[S.art](lt, t, S);
+  g.restore();
+  if (si > 0 && lt < .18) { g.fillStyle = `rgba(255,240,220,${.22 * (1 - lt / .18)})`; g.fillRect(0, 0, W, H); }
+  // üst: ilerleme çubuğu
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.roundRect(60, 140, W - 120, 10, 5); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, 140, (W - 120) * clamp(t / D.total), 10, 5); g.fill();
+  if (S.hook) {
+    S.hook.split('\n').forEach((ln, i) => {
+      g.save(); g.font = '900 86px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)'; g.strokeText(ln, W / 2, 290 + i * 106);
+      g.shadowColor = 'rgba(255,179,0,.5)'; g.shadowBlur = 24; g.fillStyle = AMBER; g.fillText(ln, W / 2, 290 + i * 106);
+      g.restore();
+    });
+  } else if (S.tag) {
+    pill(S.tag, W / 2, 320, 46, AMBER, '#14111f', ease(lt / .3), .8 + .2 * back(lt / .35));
+  }
+  captions(t);
+}
+
+window.setup = async (data) => { D = data; await document.fonts.load('900 92px Inter'); await document.fonts.load('800 60px Inter'); await document.fonts.load('700 50px Inter'); buildChunks(); return true; };
+window.render = render;
+</script></body></html>
