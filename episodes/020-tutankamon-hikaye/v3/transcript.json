@@ -1,0 +1,484 @@
+{
+ "words": [
+  {
+   "text": "Kayıp",
+   "start_ms": 100,
+   "end_ms": 400
+  },
+  {
+   "text": "bir",
+   "start_ms": 400,
+   "end_ms": 600
+  },
+  {
+   "text": "firavunun",
+   "start_ms": 600,
+   "end_ms": 1000
+  },
+  {
+   "text": "mezarını",
+   "start_ms": 1000,
+   "end_ms": 1400
+  },
+  {
+   "text": "arayan",
+   "start_ms": 1400,
+   "end_ms": 1800
+  },
+  {
+   "text": "Howard",
+   "start_ms": 1800,
+   "end_ms": 2200
+  },
+  {
+   "text": "Carter'ın",
+   "start_ms": 2200,
+   "end_ms": 2800
+  },
+  {
+   "text": "parası",
+   "start_ms": 2900,
+   "end_ms": 3200
+  },
+  {
+   "text": "ve",
+   "start_ms": 3200,
+   "end_ms": 3300
+  },
+  {
+   "text": "zamanı",
+   "start_ms": 3300,
+   "end_ms": 3700
+  },
+  {
+   "text": "tükeniyordu.",
+   "start_ms": 3700,
+   "end_ms": 4400
+  },
+  {
+   "text": "1917'den",
+   "start_ms": 4600,
+   "end_ms": 5700
+  },
+  {
+   "text": "beri",
+   "start_ms": 5700,
+   "end_ms": 5900
+  },
+  {
+   "text": "beş",
+   "start_ms": 5900,
+   "end_ms": 6200
+  },
+  {
+   "text": "sezon",
+   "start_ms": 6200,
+   "end_ms": 6600
+  },
+  {
+   "text": "boyunca",
+   "start_ms": 6600,
+   "end_ms": 6900
+  },
+  {
+   "text": "neredeyse",
+   "start_ms": 6900,
+   "end_ms": 7500
+  },
+  {
+   "text": "hiçbir",
+   "start_ms": 7500,
+   "end_ms": 7800
+  },
+  {
+   "text": "şey",
+   "start_ms": 7800,
+   "end_ms": 7900
+  },
+  {
+   "text": "bulamamıştı",
+   "start_ms": 7900,
+   "end_ms": 8600
+  },
+  {
+   "text": "ve",
+   "start_ms": 8600,
+   "end_ms": 8800
+  },
+  {
+   "text": "parayı",
+   "start_ms": 8800,
+   "end_ms": 9100
+  },
+  {
+   "text": "veren",
+   "start_ms": 9100,
+   "end_ms": 9400
+  },
+  {
+   "text": "Lord",
+   "start_ms": 9400,
+   "end_ms": 9600
+  },
+  {
+   "text": "Carnarvon",
+   "start_ms": 9600,
+   "end_ms": 10200
+  },
+  {
+   "text": "vazgeçmek",
+   "start_ms": 10200,
+   "end_ms": 10700
+  },
+  {
+   "text": "üzereydi.",
+   "start_ms": 10700,
+   "end_ms": 11200
+  },
+  {
+   "text": "Carter",
+   "start_ms": 11500,
+   "end_ms": 11900
+  },
+  {
+   "text": "yalvardı",
+   "start_ms": 11900,
+   "end_ms": 12500
+  },
+  {
+   "text": "ve",
+   "start_ms": 12500,
+   "end_ms": 12600
+  },
+  {
+   "text": "1922'de",
+   "start_ms": 12600,
+   "end_ms": 13700
+  },
+  {
+   "text": "son",
+   "start_ms": 13700,
+   "end_ms": 14000
+  },
+  {
+   "text": "bir",
+   "start_ms": 14000,
+   "end_ms": 14100
+  },
+  {
+   "text": "sezon",
+   "start_ms": 14100,
+   "end_ms": 14400
+  },
+  {
+   "text": "daha",
+   "start_ms": 14400,
+   "end_ms": 14600
+  },
+  {
+   "text": "kazandı",
+   "start_ms": 14600,
+   "end_ms": 15200
+  },
+  {
+   "text": "ama",
+   "start_ms": 15300,
+   "end_ms": 15500
+  },
+  {
+   "text": "yine",
+   "start_ms": 15500,
+   "end_ms": 15700
+  },
+  {
+   "text": "bulamazsa",
+   "start_ms": 15700,
+   "end_ms": 16400
+  },
+  {
+   "text": "kazı",
+   "start_ms": 16500,
+   "end_ms": 16700
+  },
+  {
+   "text": "bitecekti.",
+   "start_ms": 16700,
+   "end_ms": 17300
+  },
+  {
+   "text": "Bulabilecek",
+   "start_ms": 17500,
+   "end_ms": 18000
+  },
+  {
+   "text": "mi?",
+   "start_ms": 18000,
+   "end_ms": 18200
+  },
+  {
+   "text": "4",
+   "start_ms": 18400,
+   "end_ms": 18600
+  },
+  {
+   "text": "Kasım'da",
+   "start_ms": 18600,
+   "end_ms": 19000
+  },
+  {
+   "text": "ilk",
+   "start_ms": 19000,
+   "end_ms": 19200
+  },
+  {
+   "text": "basamak",
+   "start_ms": 19200,
+   "end_ms": 19600
+  },
+  {
+   "text": "bulundu",
+   "start_ms": 19600,
+   "end_ms": 20100
+  },
+  {
+   "text": "ama",
+   "start_ms": 20200,
+   "end_ms": 20400
+  },
+  {
+   "text": "yeni",
+   "start_ms": 20400,
+   "end_ms": 20600
+  },
+  {
+   "text": "bir",
+   "start_ms": 20600,
+   "end_ms": 20700
+  },
+  {
+   "text": "yerde",
+   "start_ms": 20700,
+   "end_ms": 21100
+  },
+  {
+   "text": "değil,",
+   "start_ms": 21100,
+   "end_ms": 21400
+  },
+  {
+   "text": "Carter'ın",
+   "start_ms": 21800,
+   "end_ms": 22300
+  },
+  {
+   "text": "yıllar",
+   "start_ms": 22300,
+   "end_ms": 22600
+  },
+  {
+   "text": "önce",
+   "start_ms": 22600,
+   "end_ms": 22800
+  },
+  {
+   "text": "kazmadan",
+   "start_ms": 22800,
+   "end_ms": 23400
+  },
+  {
+   "text": "bıraktığı",
+   "start_ms": 23400,
+   "end_ms": 23800
+  },
+  {
+   "text": "işçi",
+   "start_ms": 23800,
+   "end_ms": 24100
+  },
+  {
+   "text": "kulübelerinin",
+   "start_ms": 24100,
+   "end_ms": 24600
+  },
+  {
+   "text": "hemen",
+   "start_ms": 24600,
+   "end_ms": 24800
+  },
+  {
+   "text": "altında.",
+   "start_ms": 24800,
+   "end_ms": 25200
+  },
+  {
+   "text": "Carter",
+   "start_ms": 26000,
+   "end_ms": 26400
+  },
+  {
+   "text": "mum",
+   "start_ms": 26400,
+   "end_ms": 26600
+  },
+  {
+   "text": "ışığıyla",
+   "start_ms": 26600,
+   "end_ms": 27000
+  },
+  {
+   "text": "içeri",
+   "start_ms": 27000,
+   "end_ms": 27200
+  },
+  {
+   "text": "baktı",
+   "start_ms": 27200,
+   "end_ms": 27700
+  },
+  {
+   "text": "ve",
+   "start_ms": 27700,
+   "end_ms": 27900
+  },
+  {
+   "text": "altınla",
+   "start_ms": 27900,
+   "end_ms": 28400
+  },
+  {
+   "text": "dolu",
+   "start_ms": 28400,
+   "end_ms": 28700
+  },
+  {
+   "text": "Tutankhamun",
+   "start_ms": 28700,
+   "end_ms": 29200
+  },
+  {
+   "text": "mezarını",
+   "start_ms": 29200,
+   "end_ms": 29600
+  },
+  {
+   "text": "gördü.",
+   "start_ms": 29600,
+   "end_ms": 30000
+  },
+  {
+   "text": "Peki",
+   "start_ms": 30800,
+   "end_ms": 31000
+  },
+  {
+   "text": "ya",
+   "start_ms": 31000,
+   "end_ms": 31200
+  },
+  {
+   "text": "içinde",
+   "start_ms": 31200,
+   "end_ms": 31600
+  },
+  {
+   "text": "kaç",
+   "start_ms": 31600,
+   "end_ms": 31800
+  },
+  {
+   "text": "eşya",
+   "start_ms": 31800,
+   "end_ms": 32200
+  },
+  {
+   "text": "vardı?",
+   "start_ms": 32200,
+   "end_ms": 32600
+  },
+  {
+   "text": "Mezardan",
+   "start_ms": 33200,
+   "end_ms": 33600
+  },
+  {
+   "text": "5.000'den",
+   "start_ms": 33600,
+   "end_ms": 34100
+  },
+  {
+   "text": "fazla",
+   "start_ms": 34100,
+   "end_ms": 34400
+  },
+  {
+   "text": "eşya",
+   "start_ms": 34400,
+   "end_ms": 34800
+  },
+  {
+   "text": "çıktı.",
+   "start_ms": 34800,
+   "end_ms": 35200
+  },
+  {
+   "text": "Takip",
+   "start_ms": 35600,
+   "end_ms": 36000
+  },
+  {
+   "text": "et,",
+   "start_ms": 36000,
+   "end_ms": 36300
+  },
+  {
+   "text": "beğen",
+   "start_ms": 36400,
+   "end_ms": 36700
+  },
+  {
+   "text": "ve",
+   "start_ms": 36700,
+   "end_ms": 36800
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 36800,
+   "end_ms": 37200
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 37200,
+   "end_ms": 37600
+  },
+  {
+   "text": "Sen",
+   "start_ms": 37700,
+   "end_ms": 37900
+  },
+  {
+   "text": "son",
+   "start_ms": 37900,
+   "end_ms": 38100
+  },
+  {
+   "text": "sezonda",
+   "start_ms": 38100,
+   "end_ms": 38500
+  },
+  {
+   "text": "pes",
+   "start_ms": 38500,
+   "end_ms": 38600
+  },
+  {
+   "text": "eder",
+   "start_ms": 38600,
+   "end_ms": 38900
+  },
+  {
+   "text": "miydin?",
+   "start_ms": 38900,
+   "end_ms": 39200
+  }
+ ]
+}

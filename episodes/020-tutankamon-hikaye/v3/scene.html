@@ -1,0 +1,421 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:Inter;font-weight:900;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let D = null;
+const AMBER = '#ffb300', CREAM = '#fff4dc';
+
+// ---------- yardımcılar ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, t) => a + (b - a) * t;
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function wordT(prefix, fromScene = 0, which = 't0') { const w = D.words.find(w => w.s >= fromScene && w.w.startsWith(prefix)); return w ? w[which] : 0; }
+function glowText(txt, x, y, size, color, a = 1, weight = 900, glow = 28, align = 'center') {
+  if (a <= 0.01) return;
+  g.save(); g.globalAlpha = clamp(a); g.font = `${weight} ${size}px Inter`; g.textAlign = align; g.textBaseline = 'middle';
+  g.shadowColor = color; g.shadowBlur = glow; g.fillStyle = color; g.fillText(txt, x, y);
+  g.shadowBlur = 0; g.fillText(txt, x, y); g.restore();
+}
+
+function pill(txt, x, y, size, bg, fg, a = 1, scale = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(scale, scale);
+  g.font = `800 ${size}px Inter`; const w = g.measureText(txt).width + size * 1.2, h = size * 1.7;
+  g.shadowColor = bg; g.shadowBlur = 30; g.fillStyle = bg;
+  g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, size * .04);
+  g.restore();
+}// ---------- altyazı ----------
+let CHUNKS = [];
+function buildChunks() {
+  g.font = '900 92px Inter';
+  let cur = [];
+  const push = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+  D.words.forEach((w, i) => {
+    const trial = cur.concat([w]).map(x => x.w).join(' ');
+    if (cur.length && (cur.length >= 3 || g.measureText(trial).width > 920 || cur[0].s !== w.s)) push();
+    cur.push(w);
+    if (/[,.:;?!]$/.test(w.w)) push();
+  });
+  push();
+}
+function captions(t) {
+  let k = -1;
+  CHUNKS.forEach((c, j) => { if (t >= c[0].t0 - .1) k = j; });
+  if (k < 0) k = 0;
+  const c = CHUNKS[k];
+  const lastEnd = c[c.length - 1].t1;
+  const next = CHUNKS[k + 1];
+  // sahnedeki son chunk okunduktan sonra kısa süre kalır
+  const p = k === 0 && t < c[0].t0 ? 1 : back((t - (c[0].t0 - .1)) / .22);
+  g.save(); g.font = '900 92px Inter'; g.textBaseline = 'middle';
+  const sp = 24, ws = c.map(w => g.measureText(w.w).width);
+  const tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
+  const y = 720;
+  g.translate(W / 2, y); g.scale(.75 + .25 * p, .75 + .25 * p); g.globalAlpha = clamp(p * 1.5);
+  let x = -tw / 2;
+  c.forEach((w, j) => {
+    const active = t >= w.t0 - .05 && (j === c.length - 1 || t < c[j + 1].t0 - .05);
+    const said = t >= w.t0 - .05;
+    if (active) {
+      g.fillStyle = AMBER; g.shadowColor = 'rgba(255,179,0,.6)'; g.shadowBlur = 30;
+      g.beginPath(); g.roundRect(x - 14, -62, ws[j] + 28, 120, 22); g.fill(); g.shadowBlur = 0;
+    }
+    g.lineWidth = 14; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)';
+    if (!active) g.strokeText(w.w, x, 4);
+    g.fillStyle = active ? '#14111f' : (said ? '#ffffff' : 'rgba(255,255,255,.92)');
+    g.fillText(w.w, x, 4);
+    x += ws[j] + sp;
+  });
+  g.restore();
+}
+
+// ---------- sahneler ----------
+function sceneAt(t) { let i = 0; D.scenes.forEach((s, j) => { if (t >= s.start) i = j; }); return i; }function countUp(v0, v1, k) { return Math.round(lerp(v0, v1, easeIO(k))); }
+function lerpArr(c0, c1, k) { k = clamp(k); return c0.map((v, i) => Math.round(lerp(v, c1[i], k))); }
+function lerpCol(c0, c1, k) { k = clamp(k); return `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], k))).join(',')})`; }
+function heart(x, y, s, col, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 25;
+  g.beginPath(); g.moveTo(0, 18); g.bezierCurveTo(-40, -8, -22, -40, 0, -20); g.bezierCurveTo(22, -40, 40, -8, 0, 18); g.fill(); g.restore();
+}
+function gauge(cx, cy, r, v, label, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.lineCap = 'round';
+  g.lineWidth = 22; g.strokeStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.arc(cx, cy, r, Math.PI, 0); g.stroke();
+  const gr = g.createLinearGradient(cx - r, 0, cx + r, 0); gr.addColorStop(0, '#ff4d4d'); gr.addColorStop(.5, '#ffb300'); gr.addColorStop(1, '#4be38b');
+  g.strokeStyle = gr; g.shadowColor = '#ffb300'; g.shadowBlur = 20; g.beginPath(); g.arc(cx, cy, r, Math.PI, Math.PI + Math.PI * clamp(v)); g.stroke();
+  const an = Math.PI + Math.PI * clamp(v); g.strokeStyle = '#fff'; g.lineWidth = 9; g.shadowBlur = 0;
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + (r - 30) * Math.cos(an), cy + (r - 30) * Math.sin(an)); g.stroke();
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 14, 0, 6.283); g.fill(); g.restore();
+  glowText(label, cx, cy + 55, 40, CREAM, a, 800, 10);
+}
+// ---------- arka plan: çöl gecesi (yalnız renkler değişti) ----------
+const R = rnd(7);
+const STARS = Array.from({length: 220}, () => ({x: R() * W * 1.4 - W * .2, y: R() * H * 1.4 - H * .2, r: Math.pow(R(), 3) * 3.2 + .5, ph: R() * 6.28, z: .2 + R() * .8}));
+const NEB = [{x: 200, y: 500, r: 700, c: [90, 50, 140]}, {x: 900, y: 1300, r: 800, c: [200, 110, 40]}, {x: 400, y: 1700, r: 600, c: [230, 140, 60]}];
+function background(t, cam) {
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#0a0718'); gr.addColorStop(.55, '#1a1230'); gr.addColorStop(1, '#3a2218');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  NEB.forEach((n, i) => {
+    const x = n.x + 60 * Math.sin(t * .15 + i) - cam.x * .15, y = n.y + 50 * Math.cos(t * .12 + i * 2) - cam.y * .15;
+    const rg = g.createRadialGradient(x, y, 0, x, y, n.r);
+    rg.addColorStop(0, `rgba(${n.c},0.22)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  });
+  STARS.forEach(s => {
+    const x = ((s.x - cam.x * s.z * .4 + t * 6 * s.z) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * .2;
+    const y = s.y - cam.y * s.z * .4;
+    const a = .35 + .65 * (.5 + .5 * Math.sin(t * 2.2 + s.ph));
+    g.fillStyle = `rgba(255,240,220,${a * (.4 + .6 * s.z)})`;
+    g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
+    if (s.r > 2.6) { g.fillStyle = `rgba(255,230,200,${a * .25})`; g.fillRect(x - s.r * 4, y - .7, s.r * 8, 1.4); g.fillRect(x - .7, y - s.r * 4, 1.4, s.r * 8); }
+  });
+  g.globalCompositeOperation = 'source-over';
+}
+
+// ---------- bu bölüme özel: Krallar Vadisi, Carter, işçi kulübeleri, mezar ----------
+const GOLD = '#ffcf4a', RED = '#ff5a5a', SAND = '#d9a35c', SEA = '#9fd0ff', GREEN = '#5fd38a';
+// vadi: iki yanda kayalık, ortada kum zemin
+function valley(t, a = 1, gy = 1560) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a);
+  // uzak kayalıklar
+  const cg = g.createLinearGradient(0, 1000, 0, gy); cg.addColorStop(0, '#7a4a2a'); cg.addColorStop(1, '#4a2a18');
+  g.fillStyle = cg; g.beginPath(); g.moveTo(0, gy);
+  const ridge = [[0, 1080], [120, 1010], [230, 1100], [330, 1180], [420, 1260], [540, 1300], [660, 1250], [760, 1150], [860, 1060], [960, 990], [1080, 1040]];
+  ridge.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(1080, gy); g.closePath(); g.fill();
+  // ay ışığı kenarı
+  g.strokeStyle = 'rgba(255,220,170,.35)'; g.lineWidth = 4; g.beginPath(); ridge.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+  // kum zemin
+  const sg = g.createLinearGradient(0, gy - 40, 0, 1920); sg.addColorStop(0, '#c98d4a'); sg.addColorStop(1, '#6e4222');
+  g.fillStyle = sg; g.beginPath(); g.moveTo(0, gy); g.quadraticCurveTo(540, gy - 50, 1080, gy); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();
+  // kum dalgaları
+  g.strokeStyle = 'rgba(255,220,160,.18)'; g.lineWidth = 3;
+  for (let i = 0; i < 5; i++) { const yy = gy + 60 + i * 55; g.beginPath(); g.moveTo(0, yy + 8 * Math.sin(t + i)); g.quadraticCurveTo(540, yy - 20, 1080, yy + 8 * Math.cos(t + i)); g.stroke(); }
+  g.restore();
+}
+// Ramses VI mezarının girişi (kayalıkta karanlık kapı)
+function rtomb(x, y, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.fillStyle = '#1a0e08'; g.shadowColor = '#000'; g.shadowBlur = 20;
+  g.beginPath(); g.roundRect(x - 55, y - 120, 110, 120, [12, 12, 0, 0]); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = 'rgba(255,210,150,.5)'; g.lineWidth = 5; g.strokeRect(x - 65, y - 130, 130, 130); g.restore();
+}
+// işçi kulübeleri (taş, düz çatı); lift = kaldırılma (0-1)
+function huts(x, y, a = 1, lift = 0, t = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a) * (1 - .85 * lift); g.translate(x, y - 160 * ease(lift));
+  for (let i = 0; i < 3; i++) {
+    const hx = (i - 1) * 120, w = 100, h = 70 + (i % 2) * 14;
+    const hg = g.createLinearGradient(0, -h, 0, 0); hg.addColorStop(0, '#d8b07a'); hg.addColorStop(1, '#9c7245');
+    g.fillStyle = hg; g.beginPath(); g.roundRect(hx - w / 2, -h, w, h, 6); g.fill();
+    g.fillStyle = '#8a5e33'; g.fillRect(hx - w / 2 - 6, -h - 10, w + 12, 12);
+    g.fillStyle = '#3a2412'; g.fillRect(hx - 14, -40, 28, 40);
+  }
+  g.restore();
+}
+// mezar merdiveni (kumda inen basamaklar); k = görünen basamak oranı
+function stairs(x, y, k, a = 1, glow = 0) {
+  if (a <= .01 || k <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y);
+  const n = 12, shown = Math.max(1, Math.round(n * clamp(k)));
+  g.fillStyle = '#1a0e08'; g.beginPath(); g.moveTo(-120, 0); g.lineTo(120, 0); g.lineTo(90, 18 * shown); g.lineTo(-90, 18 * shown); g.fill();
+  for (let i = 0; i < shown; i++) {
+    const w = 230 - i * 10; g.fillStyle = i ? '#b98a52' : GOLD;
+    if (!i && glow) { g.shadowColor = GOLD; g.shadowBlur = 40 * glow; }
+    g.fillRect(-w / 2, i * 18, w, 9); g.shadowBlur = 0;
+  }
+  g.restore();
+}
+// Carter: fötr şapka, ceket, kürek
+function carter(x, y, s, t, a = 1, dig = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s);
+  const sw = dig * Math.sin(t * 5) * .35;
+  g.fillStyle = '#2b1d14';
+  g.fillRect(-26, -40, 18, 70); g.fillRect(8, -40, 18, 70);                 // bacaklar
+  g.fillStyle = '#5b4433'; g.beginPath(); g.roundRect(-36, -150, 72, 115, 14); g.fill(); // ceket
+  g.fillStyle = '#f0c9a0'; g.beginPath(); g.arc(0, -180, 30, 0, 6.283); g.fill();     // yüz
+  g.fillStyle = '#3d2a1c'; g.fillRect(-48, -205, 96, 12); g.beginPath(); g.roundRect(-30, -240, 60, 40, 10); g.fill(); // şapka
+  // kollar + kürek
+  g.save(); g.translate(20, -130); g.rotate(.6 + sw);
+  g.fillStyle = '#5b4433'; g.fillRect(-10, 0, 20, 80);
+  g.strokeStyle = '#a77b4a'; g.lineWidth = 10; g.beginPath(); g.moveTo(0, 60); g.lineTo(0, 200); g.stroke();
+  g.fillStyle = '#b7bcc4'; g.beginPath(); g.moveTo(-24, 200); g.lineTo(24, 200); g.lineTo(16, 250); g.lineTo(-16, 250); g.fill();
+  g.restore();
+  g.restore();
+}
+// Lord Carnarvon: silindir şapka, para kesesi
+function lord(x, y, s, t, a = 1, bag = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y + 4 * Math.sin(t * 2)); g.scale(s, s);
+  g.fillStyle = '#1d1b2a'; g.fillRect(-24, -40, 18, 70); g.fillRect(6, -40, 18, 70);
+  g.fillStyle = '#2f2c44'; g.beginPath(); g.roundRect(-38, -150, 76, 115, 14); g.fill();
+  g.fillStyle = '#f0c9a0'; g.beginPath(); g.arc(0, -180, 30, 0, 6.283); g.fill();
+  g.fillStyle = '#111'; g.fillRect(-42, -208, 84, 10); g.fillRect(-28, -268, 56, 62);
+  if (bag > .01) { g.save(); g.translate(-75, -60); g.scale(bag, bag); g.fillStyle = GOLD; g.shadowColor = GOLD; g.shadowBlur = 25;
+    g.beginPath(); g.ellipse(0, 0, 42, 48, 0, 0, 6.283); g.fill(); g.shadowBlur = 0; g.fillStyle = '#8a5a10'; g.font = '900 44px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('£', 0, 6); g.restore(); }
+  g.restore();
+}
+// para çubuğu
+function moneyBar(x, y, v, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a);
+  g.fillStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.roundRect(x - 200, y - 22, 400, 44, 22); g.fill();
+  const col = v > .5 ? GOLD : v > .25 ? '#ff9a3c' : RED;
+  g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 20; g.beginPath(); g.roundRect(x - 200, y - 22, Math.max(44, 400 * clamp(v)), 44, 22); g.fill();
+  g.restore();
+  glowText('PARA', x - 250, y, 40, CREAM, a, 800, 8, 'right');
+}
+// kum saati
+function hourglass(x, y, s, k, t, a = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s); g.rotate(.05 * Math.sin(t * 3));
+  g.strokeStyle = CREAM; g.lineWidth = 8; g.shadowColor = GOLD; g.shadowBlur = 15;
+  g.beginPath(); g.moveTo(-50, -80); g.lineTo(50, -80); g.lineTo(6, 0); g.lineTo(50, 80); g.lineTo(-50, 80); g.lineTo(-6, 0); g.closePath(); g.stroke(); g.shadowBlur = 0;
+  g.fillStyle = SAND; const top = 1 - clamp(k);
+  g.beginPath(); g.moveTo(-44 * top, -76 + 70 * (1 - top)); g.lineTo(44 * top, -76 + 70 * (1 - top)); g.lineTo(0, -4); g.fill();
+  g.beginPath(); g.moveTo(-44, 76); g.lineTo(44, 76); g.lineTo(44 * (1 - k * .9), 76 - 66 * k); g.lineTo(-44 * (1 - k * .9), 76 - 66 * k); g.fill();
+  g.fillRect(-2, -4, 4, 80 * (k < 1 ? 1 : 0)); g.restore();
+}
+// kazı çukuru + sonuç işareti
+function pit(x, y, a, res, t) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.fillStyle = '#2a170c'; g.beginPath(); g.ellipse(x, y, 70 * back(a), 22, 0, 0, 6.283); g.fill();
+  g.fillStyle = '#a5743f'; g.beginPath(); g.ellipse(x - 70, y - 10, 30, 16, 0, Math.PI, 0); g.fill(); g.beginPath(); g.ellipse(x + 70, y - 10, 30, 16, 0, Math.PI, 0); g.fill();
+  if (res > .01) { g.globalAlpha = clamp(a) * clamp(res); g.strokeStyle = RED; g.lineWidth = 12; g.shadowColor = RED; g.shadowBlur = 20; const k = 28 * back(res);
+    g.beginPath(); g.moveTo(x - k, y - 70 - k); g.lineTo(x + k, y - 70 + k); g.moveTo(x + k, y - 70 - k); g.lineTo(x - k, y - 70 + k); g.stroke(); }
+  g.restore();
+}
+// altın parıltılar
+function glints(cx, cy, rw, rh, t, a = 1, n = 40) {
+  if (a <= .01) return;
+  const r5 = rnd(33); g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const x = cx + (r5() - .5) * rw, y = cy + (r5() - .5) * rh, ph = r5() * 6.28, s = 3 + r5() * 7;
+    const k = clamp(a) * (.3 + .7 * Math.max(0, Math.sin(t * 3 + ph)));
+    g.fillStyle = `rgba(255,215,110,${k})`; g.fillRect(x - s * 2, y - 1.5, s * 4, 3); g.fillRect(x - 1.5, y - s * 2, 3, s * 4); }
+  g.restore();
+}
+// altın maske (stilize firavun maskesi)
+function mask(x, y, s, a = 1, glow = 1) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.scale(s, s);
+  g.shadowColor = GOLD; g.shadowBlur = 50 * glow;
+  // başlık (nemes) çizgili
+  g.fillStyle = GOLD; g.beginPath(); g.moveTo(-60, -150); g.quadraticCurveTo(0, -190, 60, -150); g.lineTo(140, 120); g.lineTo(-140, 120); g.closePath(); g.fill(); g.shadowBlur = 0;
+  g.strokeStyle = '#2a4a9a'; g.lineWidth = 10;
+  for (let i = -5; i <= 5; i++) { if (!i) continue; g.beginPath(); g.moveTo(i * 11, -160); g.lineTo(i * 26, 115); g.stroke(); }
+  // yüz
+  const fg = g.createLinearGradient(0, -130, 0, 80); fg.addColorStop(0, '#ffe08a'); fg.addColorStop(1, '#d99a1f');
+  g.fillStyle = fg; g.beginPath(); g.roundRect(-72, -135, 144, 185, 56); g.fill();
+  g.fillStyle = '#1a1a2a'; g.beginPath(); g.ellipse(-26, -55, 16, 8, 0, 0, 6.283); g.ellipse(26, -55, 16, 8, 0, 0, 6.283); g.fill();
+  g.fillStyle = '#2a4a9a'; g.fillRect(-12, 45, 24, 60);   // sakal
+  g.restore();
+}
+// eşya simgeleri: vazo, sandık, sandalye
+function item(kind, x, y, s, a = 1, rot = 0) {
+  if (a <= .01) return;
+  g.save(); g.globalAlpha = clamp(a); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.fillStyle = GOLD; g.shadowColor = GOLD; g.shadowBlur = 18;
+  if (kind === 0) { g.beginPath(); g.moveTo(-14, -40); g.lineTo(14, -40); g.quadraticCurveTo(40, 0, 18, 40); g.lineTo(-18, 40); g.quadraticCurveTo(-40, 0, -14, -40); g.fill(); }
+  else if (kind === 1) { g.beginPath(); g.roundRect(-40, -26, 80, 52, 8); g.fill(); g.fillStyle = '#7a4d0e'; g.fillRect(-40, -6, 80, 5); }
+  else { g.fillRect(-30, -10, 60, 12); g.fillRect(-30, -50, 10, 90); g.fillRect(20, 0, 10, 40); }
+  g.restore();
+}
+// açılış karesi: gece vadide kazan Carter, gizli nokta
+function openFrame(t, a = 1, k = 0) {
+  g.save(); g.globalAlpha = clamp(a);
+  valley(t, 1);
+  rtomb(560, 1300, .9);
+  huts(560, 1560, 1, 0, t);
+  carter(280, 1720, 1.05, t, 1, 1);
+  glowText('?', 560, 1660, 120, GOLD, .9 * (1 - k) * (.75 + .25 * Math.sin(t * 4)), 900, 40);
+  g.restore();
+}
+
+const ART = {
+  search(lt, t, S) {
+    const tF = wordT('firavunun', 0) - S.start, tC = wordT('Carter', 0) - S.start, tP = wordT('parası', 0) - S.start, tT = wordT('tükeniyordu.', 0) - S.start;
+    openFrame(t, 1, 0);
+    pill('KAYIP FİRAVUN', 760, 1040, 46, GOLD, '#14111f', clamp((lt - tF + .1) / .3), .8 + .2 * back((lt - tF + .1) / .35));
+    pill('HOWARD CARTER', 280, 1840, 40, SEA, '#14111f', clamp((lt - tC + .1) / .3), .8 + .2 * back((lt - tC + .1) / .35));
+    const mv = lerp(1, .12, easeIO((lt - tP) / 1.4));
+    moneyBar(620, 1180, mv, clamp((lt - tP + .2) / .3));
+    hourglass(900, 1450, .9, clamp((lt - tP) / 1.6), t, clamp((lt - tT + .2) / .3));
+  },
+  years(lt, t, S) {
+    const t17 = wordT('1917', 1) - S.start, t5 = wordT('5', 1) - S.start, tH = wordT('hiçbir', 1) - S.start, tL = wordT('Lord', 1) - S.start, tV = wordT('vazgeçmek', 1) - S.start;
+    valley(t, 1, 1500);
+    const yr = countUp(1917, 1922, (lt - t17) / 2.4);
+    glowText(String(clamp((lt - t17 + .1) / .3) > 0 ? (lt > t17 ? yr : 1917) : 1917), 540, 1080, 120, GOLD, clamp((lt - t17 + .1) / .3) * (1 - clamp((lt - tL) / .3)), 900, 30);
+    for (let i = 0; i < 5; i++) { const k = clamp((lt - t5 + .2) * 3 - i * .5);
+      pit(150 + i * 195, 1640 + (i % 2) * 70, k, clamp((lt - tH) * 2 - i * .3), t); }
+    pill('5 SEZON', 540, 1230, 50, CREAM, '#14111f', clamp((lt - t5 + .1) / .3) * (1 - clamp((lt - tL) / .3)), .8 + .2 * back((lt - t5 + .1) / .35));
+    pill('NEREDEYSE HİÇBİR ŞEY', 540, 1340, 44, RED, '#14111f', clamp((lt - tH + .1) / .3) * (1 - clamp((lt - tL) / .3)), .8 + .2 * back((lt - tH + .1) / .35));
+    const la = clamp((lt - tL + .1) / .3);
+    lord(760, 1420 - 60 * (1 - ease((lt - tL) / .5)), 1.0, t, la, lerp(1, .35, easeIO((lt - tV) / .8)));
+    pill('LORD CARNARVON', 760, 1490, 40, SEA, '#14111f', la, 1);
+    pill('VAZGEÇİYOR', 380, 1130, 54, RED, '#14111f', clamp((lt - tV + .1) / .3), .8 + .2 * back((lt - tV + .1) / .35) + .03 * Math.sin(t * 6));
+  },
+  last(lt, t, S) {
+    const tY = wordT('yalvardı', 2) - S.start, t22 = wordT('1922', 2) - S.start, tS = wordT('son', 2) - S.start, tBz = wordT('bulamazsa', 2) - S.start, tB = wordT('Bulabilecek', 2) - S.start;
+    valley(t, 1, 1500);
+    const q = easeIO((lt - tB + .1) / .5);
+    g.save(); g.translate(0, -100 * q);
+    carter(330, 1640, 1.0, t, 1, lt < tS ? 0 : 1);
+    lord(760, 1640, 1.0, t, 1, clamp(.35 + ease((lt - tS) / .5) * .65));
+    pill('LÜTFEN!', 330, 1290, 46, CREAM, '#14111f', clamp((lt - tY + .1) / .3) * (1 - clamp((lt - t22) / .3)), .8 + .2 * back((lt - tY + .1) / .35));
+    glowText('1922', 540, 1120, 120, GOLD, clamp((lt - t22 + .1) / .3) * (1 - q), 900, 30);
+    pill('SON SEZON', 540, 1240, 56, GOLD, '#14111f', clamp((lt - tS + .1) / .3) * (1 - q), .8 + .2 * back((lt - tS + .1) / .35));
+    hourglass(540, 1450, .9, clamp((lt - tS) / 3), t, clamp((lt - tBz + .2) / .3) * (1 - clamp((lt - tB + .3) / .2)));
+    g.restore();
+    { const ga = clamp((lt - tB + .2) / .3); if (ga > .01) { g.save(); g.globalAlpha = ga * .85; g.fillStyle = '#140c1c'; g.beginPath(); g.roundRect(220, 1440, 640, 320, 40); g.fill(); g.restore(); } }
+    gauge(540, 1660, 170, .5 + .42 * Math.sin(t * 5), 'BULABİLECEK Mİ?', clamp((lt - tB + .2) / .3));
+  },
+  huts(lt, t, S) {
+    const tBa = wordT('basamak', 3) - S.start, tA = wordT('ama', 3) - S.start, tD = wordT('değil,', 3) - S.start, tY = wordT('yıllar', 3) - S.start,
+      tK = wordT('kulübelerinin', 3) - S.start, tH = wordT('hemen', 3) - S.start, tEnd = wordT('altında.', 3, 't1') - S.start;
+    valley(t, 1);
+    rtomb(560, 1300, .9);
+    // uzaktaki yeni yerler: X
+    const fa = clamp((lt - tA + .1) / .3) * (1 - clamp((lt - tY) / .4));
+    pit(180, 1700, fa, clamp((lt - tD + .1) / .3), t); pit(900, 1700, fa, clamp((lt - tD + .1) / .3), t);
+    const lift = clamp((lt - tK + .1) / .6);
+    huts(560, 1560, 1, lift, t);
+    const gl = clamp((lt - tBa + .1) / .3);
+    stairs(560, 1580, lt < tK ? .1 * gl : lerp(.1, 1, ease((lt - tK) / 1.2)), 1, gl * (.6 + .4 * Math.sin(t * 6)));
+    pill('İLK BASAMAK', 560, 1830, 44, GOLD, '#14111f', gl * (1 - clamp((lt - tA) / .3)), .8 + .2 * back((lt - tBa + .1) / .35));
+    pill('YENİ YER DEĞİL', 540, 1110, 50, RED, '#14111f', clamp((lt - tD + .1) / .3) * (1 - clamp((lt - tK) / .3)), .8 + .2 * back((lt - tD + .1) / .35));
+    pill('KULÜBELERİN ALTINDA!', 540, 1110, 54, GOLD, '#14111f', clamp((lt - tH + .1) / .3), .8 + .2 * back((lt - tH + .1) / .35) + .03 * Math.sin(t * 5));
+    carter(250, 1760, .85, t, 1, 1);
+    const hk = clamp((lt - tEnd + .5) / .3);
+    if (hk > .01) { heart(940, 1800, 1.3 * back((lt - tEnd + .5) / .4), '#ff4d6d', hk); glowText('Beğen', 940, 1862, 34, '#ff9fb2', hk, 800, 8); }
+  },
+  end(lt, t, S) {
+    const tM = wordT('mum', 4) - S.start, tAl = wordT('altınla', 4) - S.start, tTu = wordT('Tutankamon', 4) - S.start, tP = wordT('Peki', 4) - S.start,
+      t5 = wordT('5.000', 4) - S.start, tT = wordT('Takip', 4) - S.start, tBe = wordT('beğen', 4) - S.start, tYo = wordT('yorumlara', 4) - S.start, tSe = wordT('sen', 4) - S.start;
+    const back2 = easeIO((lt - tSe + .2) / Math.max(.3, S.end - S.start - tSe + .2)), cf = 1 - clamp((lt - tSe + .1) / .3);
+    const ma = 1 - back2, pe = easeIO((lt - tP + .1) / .5);
+    if (ma > .01) {
+      g.save(); g.globalAlpha = ma;
+      // karanlık oda, mum ışığı
+      const lightR = lerp(120, 700, ease((lt - tAl + .2) / 1.0));
+      const fx = 540 + 6 * Math.sin(t * 13), fy = 1350;
+      const lg = g.createRadialGradient(fx, fy, 0, fx, fy, lightR); lg.addColorStop(0, 'rgba(255,190,90,.55)'); lg.addColorStop(1, 'rgba(255,150,50,0)');
+      { const rg = g.createLinearGradient(0, 760, 0, 1100); rg.addColorStop(0, 'rgba(12,7,5,0)'); rg.addColorStop(1, 'rgba(12,7,5,1)'); g.fillStyle = rg; g.fillRect(0, 760, W, 1160); }
+      g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      if (pe < .99) {
+        g.save(); g.globalAlpha = ma * (1 - pe);
+        mask(540, 1330, 1.25 * (.85 + .15 * back((lt - tTu + .1) / .5)), clamp((lt - tAl + .1) / .5), 1);
+        glints(540, 1400, 900, 700, t, clamp((lt - tAl) / .4), 50);
+        pill('TUTANKAMON', 540, 1640, 52, GOLD, '#14111f', clamp((lt - tTu + .1) / .3), .8 + .2 * back((lt - tTu + .1) / .35));
+        // mum
+        g.fillStyle = CREAM; g.fillRect(180, 1700, 30, 90);
+        g.fillStyle = '#ffd36a'; g.shadowColor = GOLD; g.shadowBlur = 40; g.beginPath(); g.ellipse(195, 1680 + 2 * Math.sin(t * 15), 12, 24, 0, 0, 6.283); g.fill();
+        g.restore();
+      }
+      if (pe > .01) {
+        g.save(); g.globalAlpha = ma * pe;
+        const k = clamp((lt - t5 + .9) / 1.1), n = Math.round(60 * ease(k));
+        const r6 = rnd(9);
+        for (let i = 0; i < 60; i++) { const x = 140 + r6() * 800, y = 1250 + r6() * 520, kd = i % 3, rr = (r6() - .5) * .6;
+          if (i < n) item(kd, x, y - 30 * (1 - clamp((n - i) / 4)), .9, 1, rr + .05 * Math.sin(t * 2 + i)); }
+        glints(540, 1500, 900, 600, t, .7, 30);
+        const v = countUp(0, 5000, clamp((lt - t5 + .9) / 1.0));
+        glowText(v.toLocaleString('tr-TR') + (v >= 5000 ? '+' : ''), 540, 1110, 130, GOLD, clamp((lt - tP + .1) / .4) * (1 - clamp((lt - tT + .1) / .25)), 900, 34);
+        pill('EŞYA', 540, 1220, 48, CREAM, '#14111f', clamp((lt - tP + .1) / .4) * (1 - clamp((lt - tT + .1) / .25)), 1);
+        g.restore();
+      }
+      g.restore();
+    }
+    if (back2 > .01) openFrame(t, back2, 0);
+    const ca = clamp((lt - tT + .1) / .3) * cf;
+    pill('+ Takip et', 300, 1000, 50, AMBER, '#14111f', ca, .8 + .2 * back((lt - tT + .1) / .35));
+    const ha2 = clamp((lt - tBe + .1) / .3) * cf;
+    if (ha2 > .01) heart(560, 990, 1.3 * back((lt - tBe + .1) / .4), '#ff4d6d', ha2);
+    pill('Yorum yaz', 800, 1000, 50, '#9fd0ff', '#14111f', clamp((lt - tYo + .1) / .3) * cf, .8 + .2 * back((lt - tYo + .1) / .35));
+  },
+};
+function render(t) {
+  const si = sceneAt(t), S = D.scenes[si], lt = t - S.start;
+  const cam = {x: 40 * Math.sin(t * .3), y: si * 60 + 30 * Math.cos(t * .25)};
+  background(t, cam);
+  // sahne geçişi: hafif yakınlaşma darbesi
+  const punch = si > 0 ? 1 + .06 * (1 - ease(lt / .35)) : 1;
+  g.save(); g.translate(W / 2, 1300); g.scale(punch, punch); g.translate(-W / 2, -1300);
+  ART[S.art](lt, t, S);
+  g.restore();
+  if (si > 0 && lt < .18) { g.fillStyle = `rgba(255,240,220,${.22 * (1 - lt / .18)})`; g.fillRect(0, 0, W, H); }
+  // üst: ilerleme çubuğu
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.roundRect(60, 140, W - 120, 10, 5); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, 140, (W - 120) * clamp(t / D.total), 10, 5); g.fill();
+  if (S.hook) {
+    S.hook.split('\n').forEach((ln, i) => {
+      g.save(); g.font = '900 86px Inter'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 12; g.lineJoin = 'round'; g.strokeStyle = 'rgba(8,6,20,.9)'; g.strokeText(ln, W / 2, 290 + i * 106);
+      g.shadowColor = 'rgba(255,179,0,.5)'; g.shadowBlur = 24; g.fillStyle = AMBER; g.fillText(ln, W / 2, 290 + i * 106);
+      g.restore();
+    });
+  } else if (S.tag) {
+    pill(S.tag, W / 2, 320, 46, AMBER, '#14111f', ease(lt / .3), .8 + .2 * back(lt / .35));
+  }
+  captions(t);
+}
+
+window.setup = async (data) => { D = data; await document.fonts.load('900 92px Inter'); await document.fonts.load('800 60px Inter'); await document.fonts.load('700 50px Inter'); buildChunks(); return true; };
+window.render = render;
+</script></body></html>
