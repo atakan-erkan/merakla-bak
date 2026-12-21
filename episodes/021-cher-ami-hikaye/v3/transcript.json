@@ -1,0 +1,519 @@
+{
+ "words": [
+  {
+   "text": "500'den",
+   "start_ms": 100,
+   "end_ms": 700
+  },
+  {
+   "text": "fazla",
+   "start_ms": 700,
+   "end_ms": 900
+  },
+  {
+   "text": "Amerikan",
+   "start_ms": 900,
+   "end_ms": 1200
+  },
+  {
+   "text": "askeri",
+   "start_ms": 1200,
+   "end_ms": 1800
+  },
+  {
+   "text": "Fransa'da",
+   "start_ms": 2000,
+   "end_ms": 2400
+  },
+  {
+   "text": "bir",
+   "start_ms": 2400,
+   "end_ms": 2500
+  },
+  {
+   "text": "ormanda",
+   "start_ms": 2500,
+   "end_ms": 3000
+  },
+  {
+   "text": "Alman",
+   "start_ms": 3000,
+   "end_ms": 3300
+  },
+  {
+   "text": "birlikleri",
+   "start_ms": 3300,
+   "end_ms": 3800
+  },
+  {
+   "text": "tarafından",
+   "start_ms": 3800,
+   "end_ms": 4200
+  },
+  {
+   "text": "kuşatılmıştı.",
+   "start_ms": 4200,
+   "end_ms": 4800
+  },
+  {
+   "text": "1918'in",
+   "start_ms": 5400,
+   "end_ms": 6500
+  },
+  {
+   "text": "4",
+   "start_ms": 6500,
+   "end_ms": 6700
+  },
+  {
+   "text": "Ekim",
+   "start_ms": 6700,
+   "end_ms": 6900
+  },
+  {
+   "text": "günüde",
+   "start_ms": 6900,
+   "end_ms": 7200
+  },
+  {
+   "text": "üstlerine",
+   "start_ms": 7200,
+   "end_ms": 7700
+  },
+  {
+   "text": "top",
+   "start_ms": 7700,
+   "end_ms": 7900
+  },
+  {
+   "text": "mermileri",
+   "start_ms": 7900,
+   "end_ms": 8400
+  },
+  {
+   "text": "yağdı",
+   "start_ms": 8400,
+   "end_ms": 8800
+  },
+  {
+   "text": "ama",
+   "start_ms": 9000,
+   "end_ms": 9200
+  },
+  {
+   "text": "mermileri",
+   "start_ms": 9200,
+   "end_ms": 9600
+  },
+  {
+   "text": "atan",
+   "start_ms": 9600,
+   "end_ms": 10100
+  },
+  {
+   "text": "kendi",
+   "start_ms": 10200,
+   "end_ms": 10500
+  },
+  {
+   "text": "topçularıydı.",
+   "start_ms": 10500,
+   "end_ms": 11200
+  },
+  {
+   "text": "Komutanın",
+   "start_ms": 11700,
+   "end_ms": 12200
+  },
+  {
+   "text": "son",
+   "start_ms": 12200,
+   "end_ms": 12400
+  },
+  {
+   "text": "umudu",
+   "start_ms": 12400,
+   "end_ms": 12700
+  },
+  {
+   "text": "Cher",
+   "start_ms": 12700,
+   "end_ms": 13000
+  },
+  {
+   "text": "Ami",
+   "start_ms": 13000,
+   "end_ms": 13100
+  },
+  {
+   "text": "adlı",
+   "start_ms": 13100,
+   "end_ms": 13400
+  },
+  {
+   "text": "güvercindi",
+   "start_ms": 13400,
+   "end_ms": 14100
+  },
+  {
+   "text": "ve",
+   "start_ms": 14300,
+   "end_ms": 14400
+  },
+  {
+   "text": "bacağına",
+   "start_ms": 14400,
+   "end_ms": 14800
+  },
+  {
+   "text": "ateşi",
+   "start_ms": 14800,
+   "end_ms": 15100
+  },
+  {
+   "text": "durdurun",
+   "start_ms": 15100,
+   "end_ms": 15500
+  },
+  {
+   "text": "diyen",
+   "start_ms": 15500,
+   "end_ms": 15800
+  },
+  {
+   "text": "bir",
+   "start_ms": 15800,
+   "end_ms": 15900
+  },
+  {
+   "text": "not",
+   "start_ms": 15900,
+   "end_ms": 16100
+  },
+  {
+   "text": "bağlandı.",
+   "start_ms": 16100,
+   "end_ms": 16600
+  },
+  {
+   "text": "Mesaj",
+   "start_ms": 17300,
+   "end_ms": 17600
+  },
+  {
+   "text": "yetişecek",
+   "start_ms": 17600,
+   "end_ms": 18100
+  },
+  {
+   "text": "mi?",
+   "start_ms": 18100,
+   "end_ms": 18300
+  },
+  {
+   "text": "Cher",
+   "start_ms": 18600,
+   "end_ms": 18800
+  },
+  {
+   "text": "Ami",
+   "start_ms": 18800,
+   "end_ms": 19000
+  },
+  {
+   "text": "ateşin",
+   "start_ms": 19000,
+   "end_ms": 19400
+  },
+  {
+   "text": "içinden",
+   "start_ms": 19400,
+   "end_ms": 19800
+  },
+  {
+   "text": "uçarken",
+   "start_ms": 19800,
+   "end_ms": 20300
+  },
+  {
+   "text": "vuruldu",
+   "start_ms": 20300,
+   "end_ms": 20800
+  },
+  {
+   "text": "ama",
+   "start_ms": 21100,
+   "end_ms": 21300
+  },
+  {
+   "text": "yine",
+   "start_ms": 21300,
+   "end_ms": 21500
+  },
+  {
+   "text": "de",
+   "start_ms": 21500,
+   "end_ms": 21600
+  },
+  {
+   "text": "göğsü",
+   "start_ms": 21600,
+   "end_ms": 22000
+  },
+  {
+   "text": "yaralı",
+   "start_ms": 22000,
+   "end_ms": 22500
+  },
+  {
+   "text": "ve",
+   "start_ms": 22500,
+   "end_ms": 22600
+  },
+  {
+   "text": "bir",
+   "start_ms": 22600,
+   "end_ms": 22800
+  },
+  {
+   "text": "bacağı",
+   "start_ms": 22800,
+   "end_ms": 23200
+  },
+  {
+   "text": "kopmak",
+   "start_ms": 23200,
+   "end_ms": 23500
+  },
+  {
+   "text": "üzereiken",
+   "start_ms": 23500,
+   "end_ms": 24100
+  },
+  {
+   "text": "güvercinliğine",
+   "start_ms": 24100,
+   "end_ms": 24700
+  },
+  {
+   "text": "ulaştı.",
+   "start_ms": 24700,
+   "end_ms": 25200
+  },
+  {
+   "text": "Not",
+   "start_ms": 26000,
+   "end_ms": 26200
+  },
+  {
+   "text": "hala",
+   "start_ms": 26200,
+   "end_ms": 26600
+  },
+  {
+   "text": "bacağında",
+   "start_ms": 26600,
+   "end_ms": 27100
+  },
+  {
+   "text": "asılıydı",
+   "start_ms": 27100,
+   "end_ms": 27700
+  },
+  {
+   "text": "ve",
+   "start_ms": 27800,
+   "end_ms": 27900
+  },
+  {
+   "text": "7",
+   "start_ms": 27900,
+   "end_ms": 28200
+  },
+  {
+   "text": "Ekim",
+   "start_ms": 28200,
+   "end_ms": 28400
+  },
+  {
+   "text": "gecesi",
+   "start_ms": 28400,
+   "end_ms": 28800
+  },
+  {
+   "text": "askerlere",
+   "start_ms": 28800,
+   "end_ms": 29300
+  },
+  {
+   "text": "ulaşıldı.",
+   "start_ms": 29300,
+   "end_ms": 29900
+  },
+  {
+   "text": "194",
+   "start_ms": 30300,
+   "end_ms": 31000
+  },
+  {
+   "text": "kişi",
+   "start_ms": 31000,
+   "end_ms": 31200
+  },
+  {
+   "text": "kurtuldu.",
+   "start_ms": 31200,
+   "end_ms": 31700
+  },
+  {
+   "text": "Peki",
+   "start_ms": 32700,
+   "end_ms": 32900
+  },
+  {
+   "text": "ya",
+   "start_ms": 32900,
+   "end_ms": 33100
+  },
+  {
+   "text": "Cher",
+   "start_ms": 33100,
+   "end_ms": 33400
+  },
+  {
+   "text": "Ami",
+   "start_ms": 33400,
+   "end_ms": 33500
+  },
+  {
+   "text": "dişi",
+   "start_ms": 33500,
+   "end_ms": 33800
+  },
+  {
+   "text": "miydi?",
+   "start_ms": 33800,
+   "end_ms": 34100
+  },
+  {
+   "text": "Ordu",
+   "start_ms": 34800,
+   "end_ms": 35000
+  },
+  {
+   "text": "kayıtlarında",
+   "start_ms": 35000,
+   "end_ms": 35600
+  },
+  {
+   "text": "öyle",
+   "start_ms": 35600,
+   "end_ms": 35900
+  },
+  {
+   "text": "yazıyordu",
+   "start_ms": 35900,
+   "end_ms": 36500
+  },
+  {
+   "text": "ama",
+   "start_ms": 36700,
+   "end_ms": 36900
+  },
+  {
+   "text": "2021'deki",
+   "start_ms": 36900,
+   "end_ms": 38000
+  },
+  {
+   "text": "genetik",
+   "start_ms": 38000,
+   "end_ms": 38400
+  },
+  {
+   "text": "test",
+   "start_ms": 38400,
+   "end_ms": 38800
+  },
+  {
+   "text": "onun",
+   "start_ms": 38800,
+   "end_ms": 39100
+  },
+  {
+   "text": "erkek",
+   "start_ms": 39100,
+   "end_ms": 39500
+  },
+  {
+   "text": "olduğunu",
+   "start_ms": 39500,
+   "end_ms": 39800
+  },
+  {
+   "text": "gösterdi.",
+   "start_ms": 39800,
+   "end_ms": 40400
+  },
+  {
+   "text": "Takip",
+   "start_ms": 41000,
+   "end_ms": 41300
+  },
+  {
+   "text": "et,",
+   "start_ms": 41300,
+   "end_ms": 41700
+  },
+  {
+   "text": "beğen",
+   "start_ms": 41800,
+   "end_ms": 42300
+  },
+  {
+   "text": "ve",
+   "start_ms": 42300,
+   "end_ms": 42400
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 42400,
+   "end_ms": 42900
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 42900,
+   "end_ms": 43200
+  },
+  {
+   "text": "Bir",
+   "start_ms": 43400,
+   "end_ms": 43600
+  },
+  {
+   "text": "güvercinin",
+   "start_ms": 43600,
+   "end_ms": 44100
+  },
+  {
+   "text": "bunu",
+   "start_ms": 44100,
+   "end_ms": 44300
+  },
+  {
+   "text": "başaracağına",
+   "start_ms": 44300,
+   "end_ms": 44900
+  },
+  {
+   "text": "inanır",
+   "start_ms": 44900,
+   "end_ms": 45300
+  },
+  {
+   "text": "mıydın?",
+   "start_ms": 45300,
+   "end_ms": 45600
+  }
+ ]
+}
