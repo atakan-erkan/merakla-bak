@@ -1,0 +1,524 @@
+{
+ "words": [
+  {
+   "text": "33",
+   "start_ms": 100,
+   "end_ms": 400
+  },
+  {
+   "text": "madenci",
+   "start_ms": 400,
+   "end_ms": 1100
+  },
+  {
+   "text": "Şili'de",
+   "start_ms": 1200,
+   "end_ms": 1600
+  },
+  {
+   "text": "çöken",
+   "start_ms": 1600,
+   "end_ms": 2000
+  },
+  {
+   "text": "bir",
+   "start_ms": 2000,
+   "end_ms": 2100
+  },
+  {
+   "text": "madende",
+   "start_ms": 2100,
+   "end_ms": 2800
+  },
+  {
+   "text": "yerin",
+   "start_ms": 2800,
+   "end_ms": 3100
+  },
+  {
+   "text": "600",
+   "start_ms": 3100,
+   "end_ms": 3600
+  },
+  {
+   "text": "metreden",
+   "start_ms": 3600,
+   "end_ms": 3900
+  },
+  {
+   "text": "fazla",
+   "start_ms": 3900,
+   "end_ms": 4200
+  },
+  {
+   "text": "altında",
+   "start_ms": 4200,
+   "end_ms": 4600
+  },
+  {
+   "text": "mahsur",
+   "start_ms": 4600,
+   "end_ms": 4900
+  },
+  {
+   "text": "kaldı.",
+   "start_ms": 4900,
+   "end_ms": 5400
+  },
+  {
+   "text": "5",
+   "start_ms": 5700,
+   "end_ms": 5900
+  },
+  {
+   "text": "Ağustos",
+   "start_ms": 5900,
+   "end_ms": 6300
+  },
+  {
+   "text": "2010'daki",
+   "start_ms": 6300,
+   "end_ms": 7000
+  },
+  {
+   "text": "çöküşten",
+   "start_ms": 7000,
+   "end_ms": 7400
+  },
+  {
+   "text": "sonra",
+   "start_ms": 7400,
+   "end_ms": 7800
+  },
+  {
+   "text": "sığınaktaki",
+   "start_ms": 7800,
+   "end_ms": 8500
+  },
+  {
+   "text": "acil",
+   "start_ms": 8500,
+   "end_ms": 8900
+  },
+  {
+   "text": "yiyecek",
+   "start_ms": 8900,
+   "end_ms": 9400
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 9400,
+   "end_ms": 10000
+  },
+  {
+   "text": "iki",
+   "start_ms": 10000,
+   "end_ms": 10150
+  },
+  {
+   "text": "üç",
+   "start_ms": 10150,
+   "end_ms": 10300
+  },
+  {
+   "text": "gün",
+   "start_ms": 10300,
+   "end_ms": 10400
+  },
+  {
+   "text": "yetecekti",
+   "start_ms": 10400,
+   "end_ms": 11100
+  },
+  {
+   "text": "ve",
+   "start_ms": 11100,
+   "end_ms": 11200
+  },
+  {
+   "text": "yukarıyla",
+   "start_ms": 11200,
+   "end_ms": 11600
+  },
+  {
+   "text": "hiçbir",
+   "start_ms": 11600,
+   "end_ms": 12000
+  },
+  {
+   "text": "bağlantı",
+   "start_ms": 12000,
+   "end_ms": 12400
+  },
+  {
+   "text": "yoktu.",
+   "start_ms": 12400,
+   "end_ms": 12800
+  },
+  {
+   "text": "Madenciler",
+   "start_ms": 13100,
+   "end_ms": 13800
+  },
+  {
+   "text": "iki",
+   "start_ms": 13800,
+   "end_ms": 14000
+  },
+  {
+   "text": "günde",
+   "start_ms": 14000,
+   "end_ms": 14200
+  },
+  {
+   "text": "bir",
+   "start_ms": 14200,
+   "end_ms": 14400
+  },
+  {
+   "text": "ikişer",
+   "start_ms": 14400,
+   "end_ms": 14700
+  },
+  {
+   "text": "kaşık",
+   "start_ms": 14700,
+   "end_ms": 15000
+  },
+  {
+   "text": "ton",
+   "start_ms": 15000,
+   "end_ms": 15200
+  },
+  {
+   "text": "balığıyla",
+   "start_ms": 15200,
+   "end_ms": 15600
+  },
+  {
+   "text": "idare",
+   "start_ms": 15600,
+   "end_ms": 15900
+  },
+  {
+   "text": "ederken",
+   "start_ms": 15900,
+   "end_ms": 16500
+  },
+  {
+   "text": "kurtarmacılar",
+   "start_ms": 16600,
+   "end_ms": 17300
+  },
+  {
+   "text": "yukarıdan",
+   "start_ms": 17300,
+   "end_ms": 17700
+  },
+  {
+   "text": "sondaj",
+   "start_ms": 17700,
+   "end_ms": 18100
+  },
+  {
+   "text": "delikleri",
+   "start_ms": 18100,
+   "end_ms": 18500
+  },
+  {
+   "text": "açıyordu.",
+   "start_ms": 18500,
+   "end_ms": 19000
+  },
+  {
+   "text": "Onları",
+   "start_ms": 19100,
+   "end_ms": 19400
+  },
+  {
+   "text": "bulabilecekler",
+   "start_ms": 19400,
+   "end_ms": 20100
+  },
+  {
+   "text": "mi?",
+   "start_ms": 20100,
+   "end_ms": 20300
+  },
+  {
+   "text": "Delikler",
+   "start_ms": 20500,
+   "end_ms": 20900
+  },
+  {
+   "text": "birkaç",
+   "start_ms": 20900,
+   "end_ms": 21300
+  },
+  {
+   "text": "kez",
+   "start_ms": 21300,
+   "end_ms": 21400
+  },
+  {
+   "text": "hedefi",
+   "start_ms": 21400,
+   "end_ms": 21700
+  },
+  {
+   "text": "ıskaladı",
+   "start_ms": 21700,
+   "end_ms": 22400
+  },
+  {
+   "text": "ama",
+   "start_ms": 22400,
+   "end_ms": 22600
+  },
+  {
+   "text": "17.",
+   "start_ms": 22600,
+   "end_ms": 23100
+  },
+  {
+   "text": "gün",
+   "start_ms": 23100,
+   "end_ms": 23300
+  },
+  {
+   "text": "matkap",
+   "start_ms": 23300,
+   "end_ms": 23700
+  },
+  {
+   "text": "sığınağın",
+   "start_ms": 23700,
+   "end_ms": 24100
+  },
+  {
+   "text": "yanına",
+   "start_ms": 24100,
+   "end_ms": 24400
+  },
+  {
+   "text": "ulaştı",
+   "start_ms": 24400,
+   "end_ms": 24800
+  },
+  {
+   "text": "ve",
+   "start_ms": 24800,
+   "end_ms": 25000
+  },
+  {
+   "text": "geri",
+   "start_ms": 25000,
+   "end_ms": 25200
+  },
+  {
+   "text": "çekildiğinde",
+   "start_ms": 25200,
+   "end_ms": 26000
+  },
+  {
+   "text": "ucunda",
+   "start_ms": 26100,
+   "end_ms": 26400
+  },
+  {
+   "text": "bantlı",
+   "start_ms": 26400,
+   "end_ms": 26800
+  },
+  {
+   "text": "bir",
+   "start_ms": 26800,
+   "end_ms": 26900
+  },
+  {
+   "text": "not",
+   "start_ms": 26900,
+   "end_ms": 27200
+  },
+  {
+   "text": "vardı.",
+   "start_ms": 27200,
+   "end_ms": 27600
+  },
+  {
+   "text": "Notta",
+   "start_ms": 28100,
+   "end_ms": 28400
+  },
+  {
+   "text": "sığınakta",
+   "start_ms": 28400,
+   "end_ms": 28900
+  },
+  {
+   "text": "iyiyiz,",
+   "start_ms": 28900,
+   "end_ms": 29500
+  },
+  {
+   "text": "33",
+   "start_ms": 29600,
+   "end_ms": 30000
+  },
+  {
+   "text": "kişiyiz",
+   "start_ms": 30000,
+   "end_ms": 30400
+  },
+  {
+   "text": "yazıyordu",
+   "start_ms": 30400,
+   "end_ms": 31000
+  },
+  {
+   "text": "ve",
+   "start_ms": 31000,
+   "end_ms": 31100
+  },
+  {
+   "text": "69",
+   "start_ms": 31100,
+   "end_ms": 31700
+  },
+  {
+   "text": "gün",
+   "start_ms": 31700,
+   "end_ms": 31800
+  },
+  {
+   "text": "sonra",
+   "start_ms": 31800,
+   "end_ms": 32000
+  },
+  {
+   "text": "hepsi",
+   "start_ms": 32000,
+   "end_ms": 32400
+  },
+  {
+   "text": "sağ",
+   "start_ms": 32400,
+   "end_ms": 32500
+  },
+  {
+   "text": "çıkarıldı.",
+   "start_ms": 32500,
+   "end_ms": 33100
+  },
+  {
+   "text": "Peki",
+   "start_ms": 33800,
+   "end_ms": 34000
+  },
+  {
+   "text": "ya",
+   "start_ms": 34000,
+   "end_ms": 34100
+  },
+  {
+   "text": "onları",
+   "start_ms": 34100,
+   "end_ms": 34400
+  },
+  {
+   "text": "çıkaran",
+   "start_ms": 34400,
+   "end_ms": 34700
+  },
+  {
+   "text": "kapsül",
+   "start_ms": 34700,
+   "end_ms": 35100
+  },
+  {
+   "text": "ne",
+   "start_ms": 35100,
+   "end_ms": 35200
+  },
+  {
+   "text": "kadar",
+   "start_ms": 35200,
+   "end_ms": 35400
+  },
+  {
+   "text": "genişti?",
+   "start_ms": 35400,
+   "end_ms": 35900
+  },
+  {
+   "text": "Yalnızca",
+   "start_ms": 36500,
+   "end_ms": 36800
+  },
+  {
+   "text": "53",
+   "start_ms": 36800,
+   "end_ms": 37200
+  },
+  {
+   "text": "santimetreydi.",
+   "start_ms": 37200,
+   "end_ms": 38000
+  },
+  {
+   "text": "Takip",
+   "start_ms": 38300,
+   "end_ms": 38600
+  },
+  {
+   "text": "et,",
+   "start_ms": 38600,
+   "end_ms": 39000
+  },
+  {
+   "text": "beğen",
+   "start_ms": 39100,
+   "end_ms": 39500
+  },
+  {
+   "text": "ve",
+   "start_ms": 39500,
+   "end_ms": 39600
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 39600,
+   "end_ms": 40000
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 40000,
+   "end_ms": 40400
+  },
+  {
+   "text": "Sen",
+   "start_ms": 40500,
+   "end_ms": 40600
+  },
+  {
+   "text": "o",
+   "start_ms": 40600,
+   "end_ms": 40700
+  },
+  {
+   "text": "kapsüle",
+   "start_ms": 40700,
+   "end_ms": 41000
+  },
+  {
+   "text": "biner",
+   "start_ms": 41000,
+   "end_ms": 41300
+  },
+  {
+   "text": "miydin?",
+   "start_ms": 41300,
+   "end_ms": 41600
+  }
+ ]
+}
