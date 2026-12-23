@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 (async () => { const dir = __dirname, data = JSON.parse(fs.readFileSync(path.join(dir, 'data.json')));
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(180000);
-  p.on('console', m => console.log('page:', m.text())); p.on('pageerror', e => console.log('ERR', e.message));
+  p.on('console', m => console.log('page:', m.text())); p.on('pageerror', e => { console.log('ERR', e.message); process.exitCode = 1; });
   await p.goto('file://' + path.join(dir, 'scene.html')); await p.evaluate(async d => { await Promise.all([document.fonts.load('900 80px Inter'), document.fonts.load('800 80px Inter')]); setup(d); }, data);
   if (process.argv[2] === 'preview') { const out = process.argv[3]; for (const t of process.argv.slice(4).map(Number)) { const s = Date.now(); await p.evaluate(t => render(t), t); await p.screenshot({ path: `${out}/pv_${t.toFixed(2).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 90 }); console.log(t, Date.now()-s, 'ms'); } await b.close(); return; }
   const k = +process.argv[2], n = +process.argv[3], N = Math.round(data.total*30), i0 = Math.floor(N*k/n), i1 = Math.floor(N*(k+1)/n), out = path.join(dir, `part${k}.mp4`), tmp = path.join(dir, `tmp${k}.mp4`);

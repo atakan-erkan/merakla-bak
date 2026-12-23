@@ -8,7 +8,43 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 - Yayın: günde **1 video**, her gün 20:00 (Europe/Istanbul), aynı video hem YouTube Shorts hem Instagram Reels'te. (7 Aralık 2026'ya kadar YouTube'da 12:30 ve 20:00 olmak üzere günde 2 videoydu.)
 - İki ayrı zamanlanmış görev var: **üretim görevi** (öğleden sonra; videoyu üretir, YouTube'a 20:00'ye zamanlar) ve **Instagram görevi** (20:00 civarı; aynı videoyu Reels olarak paylaşır, çünkü Instagram ileri tarihli gönderiye izin vermiyor). Her görev aşağıda kendi bölümünü uygular.
 - Format: dikey 1080x1920, 30 fps, 25-45 saniye, yüzsüz animasyon + seslendirme.
-- **13 Aralık 2026'dan itibaren her video "hikâye döngüsü" (`hikaye`) formatında** (aşağıdaki bölüm). Eski dönen formatlar (`neden`, `bilmiyordun`, `karsilastirma`, `tahmin`) artık kullanılmıyor; arşiv olarak duruyor.
+- **23 Aralık 2026'dan itibaren her video "deneyim" (`deneyim`) formatında, 3B v4 motoruyla** (aşağıdaki "Deneyim formatı (v4)" bölümü). O bölüm, "Üretim görevi çalıştığında" 2., 4., 5., 6. ve 7. adımların ve "Hikâye döngüsü" bölümünün **yerine geçer**; çelişirse o bölüm geçerlidir. Bilgi doğrulama, yükleme, takvim ve Instagram adımları aynen sürer.
+- 13-22 Aralık 2026 arasında `hikaye` formatı kullanıldı. Eski dönen formatlar (`neden`, `bilmiyordun`, `karsilastirma`, `tahmin`) artık kullanılmıyor; arşiv olarak duruyor.
+
+## Deneyim formatı (v4) — 23 Aralık 2026'dan itibaren
+Referans bölüm: `episodes/023-degisim-korlugu/v4/`. Kullanıcı bu videoyu beğendi; yeni videolar bu görünüm ve kalitede olmalı.
+
+**Fikir: hikâyenin kahramanı izleyicidir.** Video bir bilgiyi anlatmakla kalmaz, onu izleyiciye videonun içinde yaşatır.
+1. **Neden başlar:** ilk cümle izleyiciye "sen" diye seslenir ve yarı emin olduğu bir şeyi sorar ("fark ederdin, değil mi?") ya da tek kişinin tek tuhaf hareketini gösterir. İlk saniyede ekranda beklenmedik bir hareket olur. "Bir grup mahsur kaldı, kurtulacaklar mı?" kalıbı kullanılmaz (Reels'te en çok geçilen kalıp).
+2. **Neden sonuna kadar izler:** cevap baştan tahmin edilemez; ortada gerçek bir deney/olay, sonra dönüp "peki ya sen?" sürprizi gelir.
+3. **Neden tekrar izler:** sonda dürüst bir sebep kalır (saklı bir ayrıntı, kaçırılan bir şey, yeniden denenecek bir test). Vaat edilen şey videoda gerçekten ve görünür biçimde bulunmalı; ekranda olmayan bir şey için "bul" denmez.
+4. **Tek çağrı:** yalnızca hikâyeye özel yorum çağrısı; "takip et, beğen" sesli söylenmez.
+
+**Konu sırası (her gün farklı tür, art arda aynı numara yok; 023'teki "5 şey değişti" numarasını en az iki hafta tekrar etme):**
+- Hafıza yanılması: gösterilen listede hiç olmayan bir kelimeyi hatırlatma (DRM deneyi).
+- Hangisi uzun/büyük/koyu: izleyici seçer, sonra ölçü gelir, yanılsama bozulur.
+- Say bakalım: izleyici bir şeyi sayarken arkadan tuhaf bir şey geçer.
+- Tek kişi, tek tuhaf karar: gerçek, doğrulanmış olay.
+- Bedenin/beynin şu anda yaptığı bir şeyi fark ettirme, tahmin ve olasılık oyunları.
+Yanılsama ve testler videoda gerçekten çalışmalı: ölçüleri koddan hesapla, önizlemede kontrol et.
+
+**Senaryo:** 30-36 sn, 80-95 kelime, 6-7 kısa sahne, sahne başına en fazla 2 cümle. "Akıcı anlatım" maddeleri aynen geçerli. Açıklama, başlık ve Instagram metni saklı cevabı vermez.
+
+**Seslendirme:** tek parça.
+- Önce ElevenLabs dene: `{"text": ..., "intent": {"language": "tr", "optimizeFor": "balanced"}, "voice": "reysXkJLMibjniIpXDCq", "constraints": {"allowedProviders": {"tts": ["elevenlabs"]}}}` (ses: Ercüment, Turkish Storyteller).
+- 402 dönerse (Speko hesabına ilk yükleme yapılmamış) yeniden deneme; cartesia/Emre ile seslendir ("Üretim görevi çalıştığında" 5. adımındaki gövde) ve kullanıcı özetinde "ElevenLabs hâlâ kapalı" de.
+- Ses `vo_raw.wav`, yazıya dökme yanıtı (`words` dizisiyle) `transcript.json` olarak kaydedilir. Kelime sayısı `prep.py` içindeki `SHOW` ile aynı olmalı.
+
+**Video:** `sablon/v4/` içeriğini `episodes/<NNN-konu>/v4/` içine kopyala.
+- `engine.js` (WebGL2 motoru: gölge, SSAO, alan derinliği), `kit.js` (`person`, `map3`, `conifer`, `bike`, `lamp`, `bench`, `pet`, altyazı, `txt`, `pill`, `ring`), `render.js`, `mix.sh`: dokunma. Yeni eşya gerekiyorsa `scene.js`'e yaz; genel işe yarıyorsa kite de ekle.
+- `scene.js`: bölüme özel dünya, karakterler, `K` (zaman noktaları), `shot(t)` (çekimler ve kamera), `overlay(t)`. Baştan yaz; 023'teki kampüsü her gün aynen kullanma, mekân, renk ve karakterler değişsin. Her zaman `at('kelime', sahne)` ile sese bağla.
+- `prep.py`: `SHOW` metni, `q0/q1/q2` müzik anları ve efekt satırlarını konuya göre değiştir.
+- Çekimler: 3-6 saniyede bir yeni kamera açısı, konuşan/tepki veren karakterler, her an hareket. Altyazı y=1405; önemli şeyler y 200-1330 arasında kalsın.
+- Döngü: son kare ilk karenin dünyasına döner. Süreyle biriken hareket (saat ibresi, bulut) başta ve sonda aynı yerde olmalı.
+- Çalıştır: `python3 prep.py` → `node render.js preview <klasör> 0.1 2 4 ...` (en az 15 kare; ilk kare, her çekim, çekim geçişleri) → kusurları düzelt → `node render.js 0 2` ve `node render.js 1 2` arka planda birlikte (toplam ~17 dk; komutlar 10 dakikada kesildiği için bekleyerek kontrol et) → `sh mix.sh` → `video_v4.mp4`. Bitmiş videodan kare dizisi çıkarıp bir kez daha bak.
+- Video `videos/<NNN-konu>.mp4` olarak kopyalanır (95 MB altında).
+
+**Zaman payı:** görev 15:10'da başlar. 18:30'a kadar v4 videosu bitmiyorsa sahneyi sadeleştir; yarım ya da hatalı video yükleme, kullanıcıya bildir.
 
 ## Üretim görevi çalıştığında
 1. `yayin-takvimi.json` dosyasını oku.
@@ -71,7 +107,7 @@ Bu depo "Mercekle Bak" YouTube kanalının videolarını üretir ve barındırı
 
 **`instagram_aciklama` kuralı:** 1. satır başlık sorusu (+ en fazla 1 emoji); boş satır; videodaki bilginin 2-3 cümlelik özeti; boş satır; yorum sorusu ("... Yorumlara yaz 👇"); "Her gün yeni bir hikâye için takip et."; boş satır; en fazla 5 hashtag (Instagram sınırı), her zaman `#merceklebak` dahil. `#shorts` yok. En fazla 2.200 karakter.
 
-## Hikâye döngüsü (`hikaye`, 13 Aralık 2026'dan itibaren tek format)
+## Hikâye döngüsü (`hikaye`, arşiv: 13-22 Aralık 2026)
 Beyin, sonucu belirsiz olana takılır; video sonucu sona kadar saklayarak izletir. Her video şu 4 adımla kurulur:
 1. **Risk:** tutulacak bir karakter, kaybedilecek bir şey ve aciliyet.
 2. **Büyük soru:** izleyicinin kafasına tek bir soru bırak ("Başaracak mı?"); `hook` olarak ekranda sabit durur.
