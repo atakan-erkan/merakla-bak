@@ -1,0 +1,11 @@
+// node render.js preview <çıktı> t1 t2 ...  |  node render.js <parça> <parçaSayısı>
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+(async () => { const dir = __dirname, data = JSON.parse(fs.readFileSync(path.join(dir, 'data.json')));
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(180000);
+  p.on('console', m => console.log('page:', m.text())); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto('file://' + path.join(dir, 'scene.html')); await p.evaluate(async d => { await Promise.all([document.fonts.load('900 80px Inter'), document.fonts.load('800 80px Inter')]); setup(d); }, data);
+  if (process.argv[2] === 'preview') { const out = process.argv[3]; for (const t of process.argv.slice(4).map(Number)) { const s = Date.now(); await p.evaluate(t => render(t), t); await p.screenshot({ path: `${out}/pv_${t.toFixed(2).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 90 }); console.log(t, Date.now()-s, 'ms'); } await b.close(); return; }
+  const k = +process.argv[2], n = +process.argv[3], N = Math.round(data.total*30), i0 = Math.floor(N*k/n), i1 = Math.floor(N*(k+1)/n), out = path.join(dir, `part${k}.mp4`), tmp = path.join(dir, `tmp${k}.mp4`);
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = i0; i < i1; i++) { await p.evaluate(t => render(t), i/30); const buf = await p.screenshot({ type: 'jpeg', quality: 92 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); if ((i-i0) % 60 == 0) console.log(k, i-i0, '/', i1-i0); }
+  ff.stdin.end(); const code = await new Promise(r => ff.on('close', r)); await b.close(); if (code) process.exit(1); fs.renameSync(tmp, out); console.log('bitti', out); })();
