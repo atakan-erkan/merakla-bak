@@ -10,7 +10,8 @@
 #
 # Kişi tanımı (Kisi): takım (motor.TEAMS adı), rol ("oyuncu" | "kaleci" | "hakem"), numara, isim (sırt),
 # ten ("acik" | "bugday" | "esmer" | "koyu"), sac_renk ("siyah" | "kahve" | "sari" | "kizil" | "gri"),
-# sac ("kisa" | "kazima" | "kel"), sakal ("yok" | "kirli" | "tam"), forma renkleri isteğe bağlı elle (c1, c2, desen).
+# sac ("kisa" | "kazima" | "kel"), sakal ("yok" | "kirli" | "tam"), maske (True: siyah koruyucu yüz maskesi),
+# forma renkleri isteğe bağlı elle (c1, c2, desen).
 # Bu özellikler oyuncuyu temsil etmek içindir; gerçek yüz benzerliği değildir.
 import os, io, json, struct
 import numpy as np
@@ -299,6 +300,24 @@ class Kisi:
         P = np.stack([x, y, z], 1)
         return col * (1 + 0.025 * _hash3(P, 0.8, self.seed))[:, None]
 
+    def sac_yogunluk(self, P):
+        """Kafa yüzeyinde saç yoğunluğu (0..1); boyama ve saç hacmi için."""
+        stil = self.k.get("sac", "kisa")
+        if stil == "kel": return np.zeros(len(P))
+        hc = np.array([-2.3, 160.0, 1.5]); rel = P - hc; y = P[:, 1]
+        phi = np.arctan2(rel[:, 0], rel[:, 2])
+        yh = 157.8 + 7.3 * np.cos(phi) + 0.9 * np.exp(-((np.abs(phi) - 0.55) / 0.22) ** 2)   # şakaklarda hafif geri çekilme
+        yh = yh + 0.12 * _hash3(P, 0.3, self.seed + 7)
+        ear = _sm(8.4, 9.2, np.abs(rel[:, 0])) * (1 - _sm(162.5, 164.0, y))
+        edge = _sm(yh - 0.3, yh + 0.9, y) * _sm(149.5, 151.0, y) * (1 - ear)
+        if stil == "kazima":
+            top = np.maximum(1 - _sm(0.9, 1.3, np.abs(phi)), _sm(165.0, 167.0, y))
+            return edge * (top + (1 - top) * (0.3 + 0.7 * _sm(yh + 2.5, yh + 5.0, y)))
+        return edge * 0.95
+
+    def sac_kalinlik(self):
+        return {"kisa": 0.55, "kazima": 0.7, "kel": 0.0}.get(self.k.get("sac", "kisa"), 0.55)
+
     def _kafa(self, P, uv):
         A = asset(); k = self.k
         hc = np.array([-2.3, 160.0, 1.5]); rel = P - hc; y = P[:, 1]
@@ -309,18 +328,22 @@ class Kisi:
         col *= (1 + 0.025 * _hash3(P, 0.5, self.seed))[:, None]
         lips = _sm(150.9, 151.6, y) * (1 - _sm(153.8, 154.5, y)) * (1 - _sm(2.2, 3.0, np.abs(rel[:, 0]))) * _sm(7.8, 8.8, rel[:, 2])
         col *= (1 - lips[:, None] * np.array([0.06, 0.2, 0.22]))
-        phi = np.arctan2(rel[:, 0], rel[:, 2]); yh = 158.5 + 8.0 * np.cos(phi)
         ear = _sm(8.4, 9.2, np.abs(rel[:, 0])) * (1 - _sm(162.5, 164.0, y))
-        stil = k.get("sac", "kisa")
-        if stil != "kel":
-            edge = _sm(yh - 0.2, yh + 1.0, y) * _sm(149.5, 151.0, y) * (1 - ear)
-            if stil == "kazima":
-                top = np.maximum(1 - _sm(0.9, 1.3, np.abs(phi)), _sm(165.0, 167.0, y))
-                dens = edge * (top + (1 - top) * (0.3 + 0.7 * _sm(yh + 2.5, yh + 5.0, y)))
-            else:
-                dens = edge * 0.95
-            hcol = self.sac[None] * (1 + 0.14 * _hash3(P, 0.35, self.seed + 1))[:, None]
+        dens = self.sac_yogunluk(P)
+        if dens.any():
+            streak = _hash3(P * np.array([1.0, 0.25, 1.0]), 0.22, self.seed + 1)
+            root = 0.75 + 0.25 * _sm(0.0, 1.0, dens)
+            hcol = self.sac[None] * (root * (1 + 0.16 * streak))[:, None]
             col = col * (1 - dens[:, None]) + hcol * dens[:, None]
+        if k.get("maske"):   # siyah koruyucu yüz maskesi (göz delikleri açık, arkadan bant)
+            front = _sm(2.0, 4.0, rel[:, 2])
+            low = 156.9 + 1.2 * _sm(3.0, 7.0, np.abs(rel[:, 0]))        # yanaklarda yukarı kıvrılan alt kenar
+            m = front * _sm(low - 0.3, low + 0.3, y) * (1 - _sm(162.9, 163.5, y)) * (1 - _sm(7.0, 7.6, np.abs(rel[:, 0])))
+            band = _sm(160.4, 160.7, y) * (1 - _sm(161.8, 162.1, y)) * (1 - front)
+            nose = (1 - _sm(1.5, 2.1, np.abs(rel[:, 0]))) * _sm(155.0, 155.6, y) * _sm(9.0, 10.5, rel[:, 2])
+            m = np.clip(np.maximum.reduce([m, band, nose]), 0, 1)
+            mc = np.array(k.get("maske_renk", (18, 18, 20)), float)
+            col = col * (1 - m[:, None]) + mc * m[:, None]
         sak = k.get("sakal", "yok")
         if sak != "yok":
             m = _sm(146.3, 147.5, y) * (1 - _sm(155.0, 156.4, y)) * _sm(-3.5, -1.5, rel[:, 2]) * (1 - ear)
@@ -342,6 +365,9 @@ def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.
     Vl, Fl, UVl, Nl, Ml = [], [], [], [], []; off = 0; parts = []
     for pi, p in enumerate(kisiler):
         for mi, (m, V) in enumerate(zip(A['meshes'], p['Vs'])):
+            if mi == 4 and p['kisi'].sac_kalinlik() > 0:   # saça hafif hacim: kafa yüzeyini normal yönünde it
+                d = p['kisi'].sac_yogunluk(m['R'])
+                V = V + vertex_normals(V, m['F']) * (p['kisi'].sac_kalinlik() * np.clip(d * 1.3, 0, 1))[:, None]
             Vl.append(V); Fl.append(m['F'] + off); UVl.append(m['UV']); Nl.append(vertex_normals(V, m['F']))
             Ml.append(np.full(len(V), len(parts))); parts.append((p['kisi'], mi, off)); off += len(V)
     V = np.concatenate(Vl); F = np.concatenate(Fl); UV = np.concatenate(UVl); N = np.concatenate(Nl); MID = np.concatenate(Ml)
