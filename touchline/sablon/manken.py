@@ -1,12 +1,14 @@
-# Touchline Vault – 3B yüzsüz manken (VAR / ofsayt sahneleri için)
-# Kaynak model: kullanıcının yüklediği ZBrush gövdesi (assets/manken.npz, tek gövde, ~13.900 köşe, birim ≈ cm, ayak y=0, yüz +z).
+# Touchline Vault – 3B gri manken (VAR / ofsayt sahneleri için)
+# Kaynak model: kullanıcının yüklediği ZBrush modeli (assets/manken.npz: simetrik gövde + gözler + kısa saç,
+# part: 0 gövde, 1 göz, 2 saç; birim ≈ cm, ayak y=0, yüz +z).
 # motor.py'ye dokunmaz; sadece TEAMS / JDESEN renklerini okur.
 import os
 import numpy as np
 SHOULDER = (17.0, 131.0, -3.0)   # sağ omuz (sol = x aynası)
 WRIST = (43.0, 101.0, 8.0)
 ELBOW_T = 0.5
-HEAD_C = np.array([0.0, 159.0, 0.3]); HEAD_R = np.array([8.3, 9.6, 9.0])
+EYE = (2.8, 158.15, 6.0, 1.3)     # sağ göz merkezi + yarıçap (sol = x aynası)
+HAIR = (38, 32, 28)
 from numba import njit
 from PIL import Image
 
@@ -18,28 +20,13 @@ def _smooth(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 def rest_mesh():
-    """Dinlenme pozundaki gövde: kafa yumurta biçimine getirilir (yüz yok), kol/bacak ağırlıkları hesaplanır."""
+    """Dinlenme pozundaki gövde ve kol/bacak ağırlıkları."""
     global _REST
     if _REST is not None: return _REST
     d = np.load(os.path.join(HERE, "assets", "manken.npz"))
     V = d["V"].astype(np.float64).copy(); F = d["F"].astype(np.int64)
-    # yüzsüz kafa: modelin kafası (göz/ağız delikleri var) atılır, yerine pürüzsüz elipsoid konur
-    c = HEAD_C; R = HEAD_R
-    jaw = (V[:, 1] > 145.5) & (V[:, 1] < 152)
-    V[jaw, 2] = np.minimum(V[jaw, 2], 3.6 + (V[jaw, 1] - 145.5) * 0.15)
-    hj = jaw & (V[:, 1] > 148.5); V[hj, 0] = np.clip(V[hj, 0], -6.2, 6.2)
-    head_f = (V[F][:, :, 1] > 150.5).all(1)
-    F = F[~head_f]
-    nu, nv = 48, 28
-    th = np.linspace(0, np.pi, nv); ph = np.linspace(0, 2 * np.pi, nu, endpoint=False)
-    TH, PH = np.meshgrid(th, ph, indexing="ij")
-    E = np.stack([np.sin(TH) * np.sin(PH), np.cos(TH), np.sin(TH) * np.cos(PH)], -1).reshape(-1, 3) * R + c
-    idx = np.arange(nv * nu).reshape(nv, nu); a = idx[:-1]; b = np.roll(idx[:-1], -1, 1); cc = idx[1:]; d2 = np.roll(idx[1:], -1, 1)
-    EF = np.concatenate([np.stack([a, cc, b], -1).reshape(-1, 3), np.stack([b, cc, d2], -1).reshape(-1, 3)])
-    T = E[EF]; nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); out = ((T.mean(1) - c) * nrm).sum(1) < 0
-    EF[out] = EF[out][:, ::-1]
-    n0 = len(V); V = np.concatenate([V, E]); F = np.concatenate([F, EF + n0])
-    w = np.zeros(len(V)); w[n0:] = 1.0
+    part = d["part"].astype(np.int64) if "part" in d.files else np.zeros(len(V), np.int64)
+    w = np.where(part > 0, 1.0, _smooth(149.0, 152.0, V[:, 1]))   # kafa (rijit, sadece gövdeyle eğilir)
     # kollar: omuz→bilek ekseni etrafındaki köşeler (+ el)
     side = np.sign(V[:, 0]); side[side == 0] = 1
     sh = np.stack([SHOULDER[0] * side, np.full(len(V), SHOULDER[1]), np.full(len(V), SHOULDER[2])], 1)
@@ -51,10 +38,10 @@ def rest_mesh():
     w_arm = np.maximum(w_arm, ((np.abs(V[:, 0]) > 21.5) & (V[:, 1] > 76) & (V[:, 1] < 128)).astype(float))
     w_arm = np.maximum(w_arm, ((t > 0.85) & (dist < 16)).astype(float))
     w_fore = w_arm * _smooth(0.42, 0.58, t)
-    w_arm[w > 0] = 0; w_fore[w > 0] = 0
-    w_leg = _smooth(93.0, 80.0, V[:, 1]) * (1 - w_arm)
-    w_shin = _smooth(52.0, 44.0, V[:, 1]) * (1 - w_arm)
-    _REST = dict(V=V, F=F, side=side, w_arm=w_arm, w_fore=w_fore, w_leg=w_leg, w_shin=w_shin, t_arm=t, w_head=w)
+    w_arm[part > 0] = 0; w_fore[part > 0] = 0
+    w_leg = _smooth(93.0, 80.0, V[:, 1]) * (1 - w_arm) * (part == 0)
+    w_shin = _smooth(52.0, 44.0, V[:, 1]) * (1 - w_arm) * (part == 0)
+    _REST = dict(V=V, F=F, side=side, w_arm=w_arm, w_fore=w_fore, w_leg=w_leg, w_shin=w_shin, t_arm=t, w_head=w, part=part)
     return _REST
 
 def _rot(axis, deg):
@@ -136,6 +123,16 @@ def kit_colors(rest, c1, c2, desen="plain", skin=(150, 155, 162)):
     col[socks] = c1
     col[(y > 38) & (y < 44) & (~arm)] = c2
     col[boots] = (22, 22, 26)
+    if rest.shape[-1] > 5:   # göz ve saç
+        part = np.rint(rest[..., 5]).astype(int)
+        hair = part == 2; col[hair] = HAIR
+        eye = part == 1
+        if eye.any():
+            ex = np.where(x >= 0, EYE[0], -EYE[0])
+            dv = np.stack([x - ex, y - EYE[1], z - EYE[2]], -1)
+            fz = dv[..., 2] / (np.linalg.norm(dv, axis=-1) + 1e-9)
+            ec = np.where((fz > 0.965)[..., None], np.array([12, 10, 10.]), np.where((fz > 0.86)[..., None], np.array([70, 48, 32.]), np.array([228, 226, 220.])))
+            col[eye] = ec[eye]
     return col
 
 # ---------------- yazılım rasterleyici ----------------
@@ -192,14 +189,9 @@ def render(players, cam, pitch_fn=None, planes=(), ss=2):
     C = Camera(cam.eye, cam.eye + cam.R[2], 1, W, H); C.R = cam.R; C.fl = cam.fl * ss
     Vs, Fs, attr, Ns, cols = [], [], [], [], []
     off = 0
-    rest_attr = np.concatenate([m["V"], m["w_arm"][:, None], m["t_arm"][:, None]], 1)
+    rest_attr = np.concatenate([m["V"], m["w_arm"][:, None], m["t_arm"][:, None], m["part"][:, None].astype(float)], 1)
     for k, p in enumerate(players):
         Nv = vertex_normals(p["V"], m["F"])
-        hw = m["w_head"]; hm = hw > 0
-        hc = p["V"][hw > 0.99].mean(0)
-        ha = (p["V"][hm] - hc); ha /= np.linalg.norm(ha, axis=1, keepdims=True) + 1e-9
-        Nv[hm] = Nv[hm] * (1 - hw[hm, None]) + ha * hw[hm, None]
-        Nv /= np.linalg.norm(Nv, axis=1, keepdims=True) + 1e-9
         Vs.append(p["V"]); Fs.append(m["F"] + off); Ns.append(Nv)
         attr.append(np.concatenate([rest_attr, np.full((len(p["V"]), 1), k)], 1)); off += len(p["V"])
     V = np.concatenate(Vs); F = np.concatenate(Fs); N = np.concatenate(Ns); A = np.concatenate(attr)
@@ -231,12 +223,13 @@ def render(players, cam, pitch_fn=None, planes=(), ss=2):
     nrm = N[tri[:, 0]] * w0[:, None] + N[tri[:, 1]] * w1[:, None] + N[tri[:, 2]] * w2[:, None]
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
     ra = A[tri[:, 0]] * w0[:, None] + A[tri[:, 1]] * w1[:, None] + A[tri[:, 2]] * w2[:, None]
-    pid = np.rint(A[tri[:, 0], 5]).astype(int)
+    pid = np.rint(A[tri[:, 0], 6]).astype(int)
     base = np.zeros((len(f), 3))
     for k, p in enumerate(players):
         s = pid == k
         base[s] = kit_colors(ra[s], p["c1"], p["c2"], p.get("desen", "plain"))
     view = -D[hit] / np.linalg.norm(D[hit], axis=1, keepdims=True)
+    nrm *= np.where((nrm * view).sum(1) < 0, -1.0, 1.0)[:, None]   # saç telleri gibi açık yüzeyler için çift taraflı
     Lk = np.array([-0.45, 0.8, 0.55]); Lk /= np.linalg.norm(Lk)
     Lf = np.array([0.6, 0.3, -0.5]); Lf /= np.linalg.norm(Lf)
     dif = np.clip(nrm @ Lk, 0, 1) * 0.75 + np.clip(nrm @ Lf, 0, 1) * 0.22 + 0.28
