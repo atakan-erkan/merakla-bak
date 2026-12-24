@@ -309,7 +309,7 @@ def poz(tur="kos", adim=1.0, faz=1.0, egim=8.0):
     if tur in ("kos", "sprint"):
         add("Spine", X, egim * k * 0.6); add("Spine1", X, egim * k * 0.4)
         add("LeftUpLeg", X, -32 * s * k); add("RightUpLeg", X, 26 * s * k)
-        add("LeftLeg", X, 20 * k if s > 0 else 70 * k); add("RightLeg", X, 70 * k if s > 0 else 20 * k)
+        add("LeftLeg", X, (45 - 25 * s) * k); add("RightLeg", X, (45 + 25 * s) * k)   # faz -1..1 sürekli: akıcı koşu döngüsü
         add("LeftFoot", X, -10 * s * k); add("RightFoot", X, 15 * s * k)
         add("LeftArm", Z, 10); add("RightArm", Z, -10)
         add("LeftArm", X, 34 * s * k); add("RightArm", X, -34 * s * k)
