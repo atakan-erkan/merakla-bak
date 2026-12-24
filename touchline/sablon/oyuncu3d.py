@@ -1,12 +1,14 @@
 # Touchline Vault – iskeletli 3B oyuncu / kaleci / hakem (VAR ve maç anı sahneleri için)
 #
-# Temel model: "neymar 3d free football model #free + animation", yazar Ltti....................Ttg,
+# Gövde: "Male Body" – Alexander Antipov, https://sketchfab.com/3d-models/male-body-15a422001834483c9750ce6117d59cc1
+# İskelet ve deri ağırlıkları: "neymar 3d free football model #free + animation" – Ltti....................Ttg,
 # https://sketchfab.com/3d-models/neymar-3d-free-football-model-free-animation-abe6e9655ca24423ad3d34a7c773a765
-# Lisans CC-BY-4.0: bu modeli kullanan her videonun açıklamasına kaynak satırı (KAYNAK_SATIRI) eklenmeli.
+# İkisi de CC-BY-4.0: bu modülü kullanan her videonun açıklamasına kaynak_satiri() eklenmeli.
 #
-# Modelden yalnızca geometri, iskelet (Mixamo, 58 eklem), UV ve genel göz dokusu alınır. Orijinal dokulardaki
-# gerçek yüz fotoğrafı, dövmeler, kulüp arması, sponsor ve marka logoları KULLANILMAZ: forma, ten, saç ve sakal
-# her kişi için bu dosyada sıfırdan üretilir (assets/oyuncu3d.npz, build_asset ile bir kez oluşturulur).
+# assets/oyuncu3d.npz = Male Body + aktarılmış Mixamo iskeleti (build_asset_govde ile kurulur; kafa işaret noktaları
+# LM_MALE içinde, değişirse varlığı yeniden kur). assets/iskelet_neymar.npz yalnız iskelet kaynağıdır: içinde gerçek
+# yüz fotoğrafı, dövme, arma ya da marka logosu yoktur. Forma, numara, ten, saç, sakal ve göz piksel başına,
+# vücut konumuna göre boyanır.
 #
 # Kişi tanımı (Kisi): takım (motor.TEAMS adı), rol ("oyuncu" | "kaleci" | "hakem"), numara, isim (sırt),
 # ten ("acik" | "bugday" | "esmer" | "koyu"), sac_renk ("siyah" | "kahve" | "sari" | "kizil" | "gri"),
@@ -18,13 +20,23 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSET = os.path.join(HERE, "assets", "oyuncu3d.npz")
+ASSET = os.path.join(HERE, "assets", "oyuncu3d.npz")          # kullanılan gövde (Male Body + aktarılmış iskelet)
+DONOR = os.path.join(HERE, "assets", "iskelet_neymar.npz")    # iskelet ve deri ağırlıkları kaynağı
 SCALE = 55.0  # model birimi → cm (boy ≈ 173 cm)
 KAYNAK_SATIRI = ('3B oyuncu modeli: "neymar 3d free football model #free + animation" – Ltti....................Ttg '
                  '(Sketchfab), CC BY 4.0, dokular ve formalar Touchline Vault tarafından değiştirildi.')
 
 TEN = {"acik": (232, 196, 170), "bugday": (205, 160, 120), "esmer": (160, 112, 78), "koyu": (98, 64, 44)}
 SAC_RENK = {"siyah": (24, 20, 18), "kahve": (70, 46, 30), "sari": (196, 160, 96), "kizil": (140, 64, 30), "gri": (150, 148, 144)}
+
+# Kafa işaret noktaları (cm, dinlenme pozu): saç çizgisi, kulak, dudak, sakal, maske, göz.
+LM_NEYMAR = dict(hc=(-2.3, 160.0, 1.5), hair=(157.8, 7.3), hair_min=149.5, ear=(8.4, 9.2, 162.5, 164.0),
+                 lips=(150.9, 151.6, 153.8, 154.5, 2.2, 3.0, 7.8, 8.8), beard=(146.3, 147.5, 155.0, 156.4),
+                 neck=(149.5, 151.0, 3.5, 5.5), nosecut=(154.0, 154.6, 1.0, 1.8, 10.0, 11.0),
+                 mask=(156.9, 162.9, 163.5, 7.0, 7.6, 160.4, 162.1, 155.0, 155.6, 9.0, 10.5),
+                 kazima_top=(165.0, 167.0), face=(149, 152, 164.5, 167.5, 7.0, 9.0), eyes=None)
+def lm():
+    A = asset(); return A.get('lm') or LM_NEYMAR
 
 # ======================= varlık (asset) üretimi: bir kez =======================
 _CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
@@ -100,14 +112,143 @@ def build_asset(glb_path, out=ASSET):
     np.savez_compressed(out, **data)
     return out
 
+LM_MALE = dict(hc=(0.0, 161.0, 0.5), hair=(159.4, 7.0), hair_min=151.5, ear=(7.7, 8.5, 163.5, 165.0),
+               lips=(154.8, 155.3, 156.6, 157.1, 2.6, 3.4, 8.7, 9.6), beard=(149.5, 150.5, 158.0, 159.2),
+               neck=(151.5, 152.8, 4.0, 6.0), nosecut=(157.4, 158.0, 1.6, 2.4, 10.3, 11.3),
+               mask=(160.3, 165.0, 165.6, 7.0, 7.6, 162.3, 163.8, 158.6, 159.2, 10.0, 11.5),
+               kazima_top=(166.5, 168.5), face=None,
+               eyes=dict(c=(2.85, 162.7), rx=1.3, ry=0.62, zmin=7.0, iris=0.48, pupil=0.2))
+KAYNAK_MALE = ('3B oyuncu modelleri: "Male Body" – Alexander Antipov (Sketchfab) ve iskelet için "neymar 3d free '
+               'football model #free + animation" – Ltti....................Ttg (Sketchfab), ikisi de CC BY 4.0; '
+               'Touchline Vault tarafından birleştirildi, formalar ve görünüm değiştirildi.')
+
+def build_asset_govde(glb_path, donor=DONOR, out=ASSET, landmarks=LM_MALE, kaynak=KAYNAK_MALE):
+    """İskeletsiz bir gövdeye (GLB) iskelet kaynağının Mixamo iskeletini ve deri ağırlıklarını aktarır.
+    Gövde iskelet boyuna ölçeklenir, iskelet gövdenin duruşuna (A-poz) getirilir, her köşe en yakın kaynak
+    köşelerin ağırlıklarını ve bölgesini (forma/kol/bacak/krampon/kafa) alır."""
+    from scipy.spatial import cKDTree
+    b = open(glb_path, 'rb').read(); cl = struct.unpack('<I', b[12:16])[0]
+    J = json.loads(b[20:20+cl]); off = 20 + cl; bl = struct.unpack('<I', b[off:off+4])[0]; BIN = b[off+8:off+8+bl]
+    def acc(i):
+        a = J['accessors'][i]; bv = J['bufferViews'][a['bufferView']]
+        dt = np.dtype(_CT[a['componentType']]); n = _NC[a['type']]; o = bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        st = bv.get('byteStride', 0) or dt.itemsize * n
+        raw = np.frombuffer(BIN, dtype=np.uint8, count=st*(a['count']-1)+dt.itemsize*n, offset=o)
+        return np.lib.stride_tricks.as_strided(raw, (a['count'], n*dt.itemsize), (st, 1)).copy().view(dt).reshape(a['count'], n)
+    par = {}
+    for i, n in enumerate(J['nodes']):
+        for c in n.get('children', []): par[c] = i
+    Ps, Fs, off_v = [], [], 0
+    for i, n in enumerate(J['nodes']):
+        if 'mesh' not in n: continue
+        M = _trs(n); j = i
+        while j in par: j = par[j]; M = _trs(J['nodes'][j]) @ M
+        for p in J['meshes'][n['mesh']]['primitives']:
+            P = acc(p['attributes']['POSITION']).astype(float); P = (np.c_[P, np.ones(len(P))] @ M.T)[:, :3]
+            Ps.append(P); Fs.append(acc(p['indices']).reshape(-1, 3).astype(np.int64) + off_v); off_v += len(P)
+    P = np.concatenate(Ps); F = np.concatenate(Fs)
+    # dikiş köşelerini birleştir (yumuşak normaller için)
+    q = np.round(P / (np.ptp(P[:, 1]) * 1e-5)).astype(np.int64); u, inv = np.unique(q, axis=0, return_inverse=True); inv = inv.ravel()
+    V = np.zeros((len(u), 3)); np.add.at(V, inv, P); V /= np.bincount(inv)[:, None]; F = inv[F]
+    F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]
+    D = _load(donor)
+    dv = skin_mesh(D, {}); dall = np.concatenate(dv[:5])
+    V = (V - np.array([0, V[:, 1].min(), 0])) * (dall[:, 1].max() / np.ptp(V[:, 1]))   # gövde boyu = iskelet kaynağının boyu
+    V[:, 0] -= V[:, 0].mean() if abs(V[:, 0].mean()) > 0.5 else 0.0
+    tor = lambda Q: Q[(Q[:, 1] > 100) & (Q[:, 1] < 140) & (np.abs(Q[:, 0]) < 15)].mean(0)
+    sh = tor(V) - tor(dall); sh[1] = 0          # iskeleti gövdeye kaydır (gövde ölçüleri sabit kalsın)
+    T = np.eye(4); T[:3, 3] = sh / SCALE; D['rootW'] = T @ D['rootW']; D['rest_world'] = _world(dict(D, rest_world=None), {})
+    # iskeleti gövdenin duruşuna getir: kol ve bacak açıları
+    def ang(Q, side, y0, y1, xmin):
+        m = (np.sign(Q[:, 0]) == side) & (Q[:, 1] > y0) & (Q[:, 1] < y1) & (np.abs(Q[:, 0]) > xmin)
+        return Q[m].mean(0)
+    rots = {}
+    W0 = D['rest_world']
+    jp = lambda nm, W: W[D['names'].index(nm)][:3, 3] * SCALE
+    for side, nm, hand in ((1, "LeftArm", "LeftHand"), (-1, "RightArm", "RightHand")):
+        if np.sign(jp(nm, W0)[0]) != side: side = -side
+        sp = jp(nm, W0); hp = jp(hand, W0)
+        tgt = ang(V, side, 80, 100, abs(sp[0]) + 8)
+        a0 = np.degrees(np.arctan2(hp[0] - sp[0], sp[1] - hp[1])); a1 = np.degrees(np.arctan2(tgt[0] - sp[0], sp[1] - tgt[1]))
+        rots[nm] = _rotm(Z, a1 - a0)
+    for nm, foot in (("LeftUpLeg", "LeftFoot"), ("RightUpLeg", "RightFoot")):
+        hp = jp(nm, W0); fp = jp(foot, W0); side = np.sign(fp[0])
+        tgt = ang(V, side, 5, 15, 2)
+        a0 = np.degrees(np.arctan2(fp[0] - hp[0], hp[1] - fp[1])); a1 = np.degrees(np.arctan2(tgt[0] - hp[0], hp[1] - tgt[1]))
+        rots[nm] = _rotm(Z, a1 - a0)
+    Wm = _world(D, rots)
+    dv = skin_mesh(D, rots)
+    src = np.concatenate(dv[:5])
+    nj = len(D['names']); dense_src = []
+    for m in D['meshes'][:5]:
+        d = np.zeros((len(m['P']), nj)); np.add.at(d, (np.repeat(np.arange(len(m['P'])), 4), m['J'].ravel()), m['W'].ravel()); dense_src.append(d)
+    dense_src = np.concatenate(dense_src)
+    tree = cKDTree(src); dist, idx = tree.query(V, k=8)
+    w = 1 / (dist + 0.4) ** 2; w /= w.sum(1, keepdims=True)
+    dense = (dense_src[idx] * w[:, :, None]).sum(1)
+    # simetri: iskelet (Left* = +x tarafı esas) ve -x köşelerinin ağırlıkları aynadan
+    names = list(D['names']); mir = np.array([names.index(n.replace("Left", "#").replace("Right", "Left").replace("#", "Right"))
+                                              if ("Left" in n or "Right" in n) else i for i, n in enumerate(names)])
+    lside = 1.0 if Wm[names.index("LeftArm")][0, 3] > 0 else -1.0
+    Mx = np.diag([-1.0, 1, 1, 1])
+    for i, n in enumerate(names):
+        src_side = "Left" if lside > 0 else "Right"
+        if (("Right" in n) and lside > 0) or (("Left" in n) and lside < 0):
+            Wm[i] = Mx @ Wm[mir[i]] @ Mx
+        elif "Left" not in n and "Right" not in n:
+            Wm[i][0, 3] = 0.0
+    mt = cKDTree(V * np.array([-1, 1, 1])); _, mv = mt.query(V)
+    neg = V[:, 0] * lside < 0
+    dense[neg] = dense[mv[neg]][:, mir]
+    top = np.argsort(-dense, 1)[:, :4]; tw = np.take_along_axis(dense, top, 1); tw /= tw.sum(1, keepdims=True)
+    # bölgeler: eklem ve ölçü kuralları (0 forma, 1 kol teni, 2 bacak teni, 3 krampon, 4 kafa)
+    dn = np.array([names[j].replace("Left", "").replace("Right", "") for j in top[:, 0]])
+    jpos = lambda n: Wm[names.index(n)][:3, 3] * SCALE
+    vrole = np.zeros(len(V), int)
+    sh_ = np.where((V[:, 0] * lside >= 0)[:, None], jpos("LeftArm"), jpos("RightArm"))
+    el_ = np.where((V[:, 0] * lside >= 0)[:, None], jpos("LeftForeArm"), jpos("RightForeArm"))
+    ax_ = el_ - sh_; tt = ((V - sh_) * ax_).sum(1) / (ax_ * ax_).sum(1)
+    KOL_SONU = 0.55
+    isarm = np.char.startswith(dn, "Arm") | np.char.startswith(dn, "ForeArm") | np.char.startswith(dn, "Hand")
+    vrole[isarm & ((tt > KOL_SONU) | ~np.char.startswith(dn, "Arm"))] = 1
+    kne = jpos("LeftLeg")[1]
+    vrole[np.char.startswith(dn, "UpLeg") & (V[:, 1] < kne + 16)] = 2
+    vrole[np.char.startswith(dn, "Leg") & (V[:, 1] > kne - 4)] = 2
+    vrole[(V[:, 1] < 11.0) | np.char.startswith(dn, "Foot") | np.char.startswith(dn, "Toe")] = 3
+    vrole[(V[:, 1] > 147.0) & (np.abs(V[:, 0]) < 12)] = 4
+    vrole[np.char.startswith(dn, "Head")] = 4
+    a_ac = float(np.degrees(np.arctan2(abs(jpos("LeftForeArm")[0] - jpos("LeftArm")[0]), jpos("LeftArm")[1] - jpos("LeftForeArm")[1])))
+    landmarks = dict(landmarks, kol=dict(omuz=[float(v) for v in jpos("LeftArm")], dirsek=[float(v) for v in jpos("LeftForeArm")],
+                                         kol_sonu=KOL_SONU, ac=a_ac, sorta=float(kne + 16), corap=float(kne - 4)))
+    frole = np.array([np.bincount(r, minlength=5).argmax() for r in vrole[F]])
+    data = dict(ibm=np.linalg.inv(Wm), loc=np.stack([np.linalg.inv(Wm[D['parent'][j]] if D['parent'][j] >= 0 else D['rootW']) @ Wm[j] for j in range(nj)]),
+                parent=D['parent'], rootW=D['rootW'], names=np.array(D['names']), lm=json.dumps(landmarks), kaynak=kaynak)
+    for k in range(5):
+        Fk = F[frole == k]; used = np.unique(Fk); r = -np.ones(len(V), int); r[used] = np.arange(len(used))
+        data[f'm{k}_P'] = (V[used] / SCALE).astype(np.float32); data[f'm{k}_UV'] = np.zeros((len(used), 2), np.float32)
+        data[f'm{k}_J'] = top[used].astype(np.int16); data[f'm{k}_W'] = tw[used].astype(np.float32); data[f'm{k}_F'] = r[Fk].astype(np.int32)
+    data['n_mesh'] = 5
+    np.savez_compressed(out, **data)
+    global _A; _A = None
+    return out
+
+def kaynak_satiri():
+    return asset().get('kaynak') or KAYNAK_SATIRI
+
 # ======================= yükleme, iskelet, deri =======================
 _A = None
 def asset():
     global _A
-    if _A is not None: return _A
-    d = np.load(ASSET)
+    if _A is None: _A = _load(ASSET)
+    return _A
+
+def _load(path):
+    d = np.load(path)
     A = dict(ibm=d['ibm'], loc=d['loc'], parent=d['parent'], rootW=d['rootW'], names=list(d['names']),
-             eye_tex=d['eye_tex'], face_detail=d['face_detail'], meshes=[])
+             eye_tex=d['eye_tex'] if 'eye_tex' in d.files else None,
+             face_detail=d['face_detail'] if 'face_detail' in d.files else None,
+             lm=json.loads(str(d['lm'])) if 'lm' in d.files else None,
+             kaynak=str(d['kaynak']) if 'kaynak' in d.files else None, meshes=[])
     for k in range(int(d['n_mesh'])):
         A['meshes'].append(dict(P=d[f'm{k}_P'].astype(np.float64), UV=d[f'm{k}_UV'].astype(np.float64), J=d[f'm{k}_J'].astype(np.int64),
                                 W=d[f'm{k}_W'].astype(np.float64), F=d[f'm{k}_F'].astype(np.int64)))
@@ -117,7 +258,6 @@ def asset():
         m['R'] = V  # dinlenme pozunda cm cinsinden konum (boyama için)
         m['dom'] = m['J'][np.arange(len(m['J'])), m['W'].argmax(1)]
     A['rest_world'] = _world(A, {})
-    _A = A
     return A
 
 def _rotm(axis, deg):
@@ -156,6 +296,10 @@ def poz(tur="kos", adim=1.0, faz=1.0, egim=8.0):
     def add(n, ax, d):
         R = _rotm(ax, d); r[n] = R @ r[n] if n in r else R
     s = faz
+    kol = (lm() or {}).get("kol")
+    if kol:   # A-pozda duran gövde: kolları önce yanlara indir
+        ac = kol["ac"] - 4
+        add("LeftArm", Z, -ac); add("RightArm", Z, ac)
     if tur == "dur":
         add("LeftArm", Z, 8); add("RightArm", Z, -8)
         return r
@@ -201,10 +345,20 @@ def ofsayt_x(Vs):
 def _sm(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
 
-def _hash3(P, scale, seed):
-    q = np.floor(P / scale)
+def _hraw(q, seed):
     h = np.sin(q[:, 0] * 127.1 + q[:, 1] * 311.7 + q[:, 2] * 74.7 + seed * 13.13) * 43758.5453
     return (h - np.floor(h)) * 2 - 1
+
+def _hash3(P, scale, seed):
+    """Yumuşak değer gürültüsü (köşeler arası üç doğrusal ara değer), -1..1."""
+    g = P / scale; q = np.floor(g); f = g - q; f = f * f * (3 - 2 * f)
+    out = 0.0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (f[:, 0] if dx else 1 - f[:, 0]) * (f[:, 1] if dy else 1 - f[:, 1]) * (f[:, 2] if dz else 1 - f[:, 2])
+                out = out + w * _hraw(q + np.array([dx, dy, dz]), seed)
+    return out
 
 def _font(size, bold=True):
     fd = os.path.join(os.path.dirname(HERE), "fonts")
@@ -248,6 +402,15 @@ class Kisi:
 
     def paint(self, mi, P, N, nm, uv):
         A = asset(); x, y, z = P[:, 0], P[:, 1], P[:, 2]; n = len(P)
+        kol = lm().get("kol")
+        if kol and mi <= 4:   # tek parça gövde: bölge piksel başına, düz kenarlarla
+            reg = self._bolge(P, nm, kol)
+            col = np.zeros((n, 3))
+            for r in range(5):
+                s = reg == r
+                if s.any(): col[s] = self.paint(r + 10, P[s], N[s], nm[s], uv[s])
+            return col
+        if mi >= 10: mi -= 10
         if mi == 0: return self._forma(x, y, z, N, nm)
         if mi in (1, 2):
             col = np.tile(self.ten, (n, 1)) * (1 + 0.03 * _hash3(P, 1.6, self.seed))[:, None]
@@ -260,6 +423,23 @@ class Kisi:
         if mi == 4: return self._kafa(P, uv)
         T = A['eye_tex'].astype(float); th, tw = T.shape[:2]
         return T[np.clip((np.mod(uv[:, 1], 1) * th).astype(int), 0, th - 1), np.clip((np.mod(uv[:, 0], 1) * tw).astype(int), 0, tw - 1)]
+
+    def _bolge(self, P, nm, kol):
+        x, y, z = P[:, 0], P[:, 1], P[:, 2]
+        om = np.array(kol["omuz"]); de = np.array(kol["dirsek"]); sg = np.where(x >= 0, 1.0, -1.0)
+        omv = np.c_[om[0] * sg, np.full(len(x), om[1]), np.full(len(x), om[2])]
+        axv = np.c_[(de[0] - om[0]) * sg, np.full(len(x), de[1] - om[1]), np.full(len(x), de[2] - om[2])]
+        tt = ((P - omv) * axv).sum(1) / (axv * axv).sum(1)
+        arm = (np.char.find(nm, "Arm") >= 0) | (np.char.find(nm, "Hand") >= 0)
+        upleg = np.char.find(nm, "UpLeg") >= 0
+        leg = (np.char.find(nm, "Leg") >= 0) & ~upleg
+        foot = (np.char.find(nm, "Foot") >= 0) | (np.char.find(nm, "Toe") >= 0)
+        reg = np.zeros(len(x), int)
+        reg[arm & ((tt > kol["kol_sonu"]) | (np.char.find(nm, "ForeArm") >= 0) | (np.char.find(nm, "Hand") >= 0))] = 1
+        reg[(upleg & (y < kol["sorta"])) | (leg & (y > kol["corap"]))] = 2
+        reg[(y < 11.0) | foot] = 3
+        reg[((y > 147.0) & (np.abs(x) < 12)) | (np.char.find(nm, "Head") >= 0)] = 4
+        return reg
 
     def _forma(self, x, y, z, N, nm):
         c1, c2, desen, rol = self.c1, self.c2, self.desen, self.rol
@@ -278,7 +458,15 @@ class Kisi:
         elif desen == "sleeves":
             col[shirt & sleeve] = c2
         col[shirt & ~sleeve & (y > 145.3)] = c2 if desen != "halves" else (240, 240, 240)
-        cuff = shirt & sleeve & (np.abs(x) > 26.5)
+        kol = lm().get("kol")
+        if kol:
+            om = np.array(kol["omuz"]); de = np.array(kol["dirsek"]); sg = np.where(x >= 0, 1.0, -1.0)[:, None]
+            omv = np.c_[om[0] * sg[:, 0], np.full(len(x), om[1]), np.full(len(x), om[2])]
+            axv = np.c_[(de[0] - om[0]) * sg[:, 0], np.full(len(x), de[1] - om[1]), np.full(len(x), de[2] - om[2])]
+            tt = ((np.stack([x, y, z], 1) - omv) * axv).sum(1) / (axv * axv).sum(1)
+            cuff = shirt & sleeve & (tt > kol["kol_sonu"] - 0.09)
+        else:
+            cuff = shirt & sleeve & (np.abs(x) > 26.5)
         col[cuff] = c2 if desen != "sleeves" else c1
         col[shorts] = c2 if rol != "hakem" else c1
         col[socks] = c1
@@ -304,14 +492,16 @@ class Kisi:
         """Kafa yüzeyinde saç yoğunluğu (0..1); boyama ve saç hacmi için."""
         stil = self.k.get("sac", "kisa")
         if stil == "kel": return np.zeros(len(P))
-        hc = np.array([-2.3, 160.0, 1.5]); rel = P - hc; y = P[:, 1]
+        L = lm(); rel = P - np.array(L["hc"]); y = P[:, 1]
         phi = np.arctan2(rel[:, 0], rel[:, 2])
-        yh = 157.8 + 7.3 * np.cos(phi) + 0.9 * np.exp(-((np.abs(phi) - 0.55) / 0.22) ** 2)   # şakaklarda hafif geri çekilme
+        base, amp = L["hair"]
+        yh = base + amp * np.cos(phi) + 0.9 * np.exp(-((np.abs(phi) - 0.55) / 0.22) ** 2)   # şakaklarda hafif geri çekilme
         yh = yh + 0.12 * _hash3(P, 0.3, self.seed + 7)
-        ear = _sm(8.4, 9.2, np.abs(rel[:, 0])) * (1 - _sm(162.5, 164.0, y))
-        edge = _sm(yh - 0.3, yh + 0.9, y) * _sm(149.5, 151.0, y) * (1 - ear)
+        e = L["ear"]; ear = _sm(e[0], e[1], np.abs(rel[:, 0])) * (1 - _sm(e[2], e[3], y))
+        edge = _sm(yh - 0.3, yh + 0.9, y) * _sm(L["hair_min"], L["hair_min"] + 1.5, y) * (1 - ear)
         if stil == "kazima":
-            top = np.maximum(1 - _sm(0.9, 1.3, np.abs(phi)), _sm(165.0, 167.0, y))
+            t0, t1 = L["kazima_top"]
+            top = np.maximum(1 - _sm(0.9, 1.3, np.abs(phi)), _sm(t0, t1, y))
             return edge * (top + (1 - top) * (0.3 + 0.7 * _sm(yh + 2.5, yh + 5.0, y)))
         return edge * 0.95
 
@@ -319,41 +509,78 @@ class Kisi:
         return {"kisa": 0.55, "kazima": 0.7, "kel": 0.0}.get(self.k.get("sac", "kisa"), 0.55)
 
     def _kafa(self, P, uv):
-        A = asset(); k = self.k
-        hc = np.array([-2.3, 160.0, 1.5]); rel = P - hc; y = P[:, 1]
-        det = A['face_detail']; th, tw = det.shape
-        d = det[np.clip((np.mod(uv[:, 1], 1) * th).astype(int), 0, th - 1), np.clip((np.mod(uv[:, 0], 1) * tw).astype(int), 0, tw - 1)]
-        fm = _sm(1.0, 4.0, rel[:, 2]) * _sm(149, 152, y) * (1 - _sm(164.5, 167.5, y)) * (1 - _sm(7.0, 9.0, np.abs(rel[:, 0])))
-        col = np.tile(self.ten, (len(P), 1)) * (1 + (d - 1) * 0.9 * fm)[:, None]
+        A = asset(); k = self.k; L = lm()
+        rel = P - np.array(L["hc"]); y = P[:, 1]; ax = np.abs(rel[:, 0])
+        col = np.tile(self.ten, (len(P), 1))
+        if A.get('face_detail') is not None and L.get("face"):
+            det = A['face_detail']; th, tw = det.shape; f = L["face"]
+            d = det[np.clip((np.mod(uv[:, 1], 1) * th).astype(int), 0, th - 1), np.clip((np.mod(uv[:, 0], 1) * tw).astype(int), 0, tw - 1)]
+            fm = _sm(1.0, 4.0, rel[:, 2]) * _sm(f[0], f[1], y) * (1 - _sm(f[2], f[3], y)) * (1 - _sm(f[4], f[5], ax))
+            col *= (1 + (d - 1) * 0.9 * fm)[:, None]
         col *= (1 + 0.025 * _hash3(P, 0.5, self.seed))[:, None]
-        lips = _sm(150.9, 151.6, y) * (1 - _sm(153.8, 154.5, y)) * (1 - _sm(2.2, 3.0, np.abs(rel[:, 0]))) * _sm(7.8, 8.8, rel[:, 2])
+        l = L["lips"]
+        lips = _sm(l[0], l[1], y) * (1 - _sm(l[2], l[3], y)) * (1 - _sm(l[4], l[5], ax)) * _sm(l[6], l[7], rel[:, 2])
         col *= (1 - lips[:, None] * np.array([0.06, 0.2, 0.22]))
-        ear = _sm(8.4, 9.2, np.abs(rel[:, 0])) * (1 - _sm(162.5, 164.0, y))
+        e = L["ear"]; ear = _sm(e[0], e[1], ax) * (1 - _sm(e[2], e[3], y))
         dens = self.sac_yogunluk(P)
         if dens.any():
             streak = _hash3(P * np.array([1.0, 0.25, 1.0]), 0.22, self.seed + 1)
             root = 0.75 + 0.25 * _sm(0.0, 1.0, dens)
             hcol = self.sac[None] * (root * (1 + 0.16 * streak))[:, None]
             col = col * (1 - dens[:, None]) + hcol * dens[:, None]
+        if L.get("eyes"):   # gözleri geometri üzerine boya (ayrı göz küresi olmayan gövde)
+            g = L["eyes"]
+            for sx in (1, -1):
+                dx = (P[:, 0] - sx * g["c"][0]); dy = (y - g["c"][1]); r = np.sqrt(dx ** 2 + dy ** 2)
+                inside = ((dx / g["rx"]) ** 2 + (dy / g["ry"]) ** 2 < 1) & (P[:, 2] > g["zmin"])
+                ew = np.array((236, 232, 226.)); ir = np.array(k.get("goz", (72, 48, 30)), float)
+                c = np.where((r < g["pupil"])[:, None], np.array((10, 8, 8.)), np.where((r < g["iris"])[:, None], ir, ew))
+                col[inside] = c[inside]
         if k.get("maske"):   # siyah koruyucu yüz maskesi (göz delikleri açık, arkadan bant)
+            mk = L["mask"]
             front = _sm(2.0, 4.0, rel[:, 2])
-            low = 156.9 + 1.2 * _sm(3.0, 7.0, np.abs(rel[:, 0]))        # yanaklarda yukarı kıvrılan alt kenar
-            m = front * _sm(low - 0.3, low + 0.3, y) * (1 - _sm(162.9, 163.5, y)) * (1 - _sm(7.0, 7.6, np.abs(rel[:, 0])))
-            band = _sm(160.4, 160.7, y) * (1 - _sm(161.8, 162.1, y)) * (1 - front)
-            nose = (1 - _sm(1.5, 2.1, np.abs(rel[:, 0]))) * _sm(155.0, 155.6, y) * _sm(9.0, 10.5, rel[:, 2])
+            low = mk[0] + 1.2 * _sm(3.0, 7.0, ax)        # yanaklarda yukarı kıvrılan alt kenar
+            m = front * _sm(low - 0.3, low + 0.3, y) * (1 - _sm(mk[1], mk[2], y)) * (1 - _sm(mk[3], mk[4], ax))
+            band = _sm(mk[5], mk[5] + 0.3, y) * (1 - _sm(mk[6] - 0.3, mk[6], y)) * (1 - front)
+            nose = (1 - _sm(1.5, 2.1, ax)) * _sm(mk[7], mk[8], y) * _sm(mk[9], mk[10], rel[:, 2])
             m = np.clip(np.maximum.reduce([m, band, nose]), 0, 1)
+            if L.get("eyes"):   # göz delikleri
+                g = L["eyes"]
+                for sx in (1, -1):
+                    m *= 1 - (((P[:, 0] - sx * g["c"][0]) / (g["rx"] * 1.1)) ** 2 + ((y - g["c"][1]) / (g["ry"] * 1.6)) ** 2 < 1)
             mc = np.array(k.get("maske_renk", (18, 18, 20)), float)
             col = col * (1 - m[:, None]) + mc * m[:, None]
         sak = k.get("sakal", "yok")
         if sak != "yok":
-            m = _sm(146.3, 147.5, y) * (1 - _sm(155.0, 156.4, y)) * _sm(-3.5, -1.5, rel[:, 2]) * (1 - ear)
-            m *= 1 - (1 - _sm(149.5, 151.0, y)) * (1 - _sm(3.5, 5.5, rel[:, 2]))          # boyun
+            bd = L["beard"]; nk = L["neck"]; nc = L["nosecut"]
+            m = _sm(bd[0], bd[1], y) * (1 - _sm(bd[2], bd[3], y)) * _sm(-3.5, -1.5, rel[:, 2]) * (1 - ear)
+            m *= 1 - (1 - _sm(nk[0], nk[1], y)) * (1 - _sm(nk[2], nk[3], rel[:, 2]))          # boyun
             m *= 1 - lips
-            m *= 1 - _sm(154.0, 154.6, y) * (1 - _sm(1.0, 1.8, np.abs(rel[:, 0]))) * _sm(10.0, 11.0, rel[:, 2])
+            m *= 1 - _sm(nc[0], nc[1], y) * (1 - _sm(nc[2], nc[3], ax)) * _sm(nc[4], nc[5], rel[:, 2])
             dens = (0.42 if sak == "kirli" else 0.88) * m * (1 + 0.2 * _hash3(P, 0.3, self.seed + 2))
             dens = np.clip(dens, 0, 1)
             col = col * (1 - dens[:, None]) + self.sac[None] * dens[:, None]
         return col
+
+def _kumas_kalinlik(P, nm, kol):
+    """Forma/şort/çorap için köşe başına kumaş kalınlığı (cm); bölge sınırlarında yumuşakça sıfıra iner."""
+    x, y = P[:, 0], P[:, 1]
+    om = np.array(kol["omuz"]); de = np.array(kol["dirsek"]); sg = np.where(x >= 0, 1.0, -1.0)
+    omv = np.c_[om[0] * sg, np.full(len(x), om[1]), np.full(len(x), om[2])]
+    axv = np.c_[(de[0] - om[0]) * sg, np.full(len(x), de[1] - om[1]), np.full(len(x), de[2] - om[2])]
+    tt = ((P - omv) * axv).sum(1) / (axv * axv).sum(1)
+    arm = np.char.find(nm, "Arm") >= 0; fore = (np.char.find(nm, "ForeArm") >= 0) | (np.char.find(nm, "Hand") >= 0)
+    upleg = np.char.find(nm, "UpLeg") >= 0; leg = (np.char.find(nm, "Leg") >= 0) & ~upleg
+    kal = 0.8 + 0.5 * _sm(103, 99, y)                                   # şort biraz daha bol
+    kal *= 1 - _sm(144.8, 146.8, y)                                    # yaka
+    kal = np.where(arm, kal * (1 - _sm(kol["kol_sonu"] - 0.07, kol["kol_sonu"], tt)), kal)
+    kal = np.where(fore, 0.0, kal)
+    kal = np.where(upleg, kal * _sm(kol["sorta"] - 1.2, kol["sorta"] + 0.3, y), kal)
+    sock = 0.35 * (1 - _sm(kol["corap"] - 0.3, kol["corap"] + 1.2, y)) * _sm(9.0, 12.0, y)
+    kal = np.where(leg, sock, kal)
+    kal = np.where((y < 12) | (np.char.find(nm, "Foot") >= 0) | (np.char.find(nm, "Toe") >= 0), 0.0, kal)
+    kal = np.where((y > 147.0) | (np.char.find(nm, "Head") >= 0), 0.0, kal)
+    return kal
 
 # ======================= çizim =======================
 def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.09):
@@ -365,6 +592,10 @@ def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.
     Vl, Fl, UVl, Nl, Ml = [], [], [], [], []; off = 0; parts = []
     for pi, p in enumerate(kisiler):
         for mi, (m, V) in enumerate(zip(A['meshes'], p['Vs'])):
+            kol = lm().get("kol")
+            if kol and mi <= 3:   # forma bölgesine kumaş hacmi: gövdeden biraz dışarı it
+                if 'kal' not in m: m['kal'] = _kumas_kalinlik(m['R'], np.array(A['names'])[m['dom']].astype(str), kol)
+                if m['kal'].any(): V = V + vertex_normals(V, m['F']) * m['kal'][:, None]
             if mi == 4 and p['kisi'].sac_kalinlik() > 0:   # saça hafif hacim: kafa yüzeyini normal yönünde it
                 d = p['kisi'].sac_yogunluk(m['R'])
                 V = V + vertex_normals(V, m['F']) * (p['kisi'].sac_kalinlik() * np.clip(d * 1.3, 0, 1))[:, None]
