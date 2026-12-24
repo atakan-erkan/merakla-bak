@@ -14,7 +14,8 @@
 # ten ("acik" | "bugday" | "esmer" | "koyu"), sac_renk ("siyah" | "kahve" | "sari" | "kizil" | "gri"),
 # sac ("kisa" | "kazima" | "kel"), sakal ("yok" | "kirli" | "tam"), maske (True: siyah koruyucu yüz maskesi),
 # forma renkleri isteğe bağlı elle (c1, c2, desen).
-# Bu özellikler oyuncuyu temsil etmek içindir; gerçek yüz benzerliği değildir.
+# Varsayılan görünüm "manken": VAR grafiklerindeki gibi gri ten, kel, kimliksiz yüz; ten/saç/sakal/göz seçenekleri
+# yalnız gorunum="kisi" verilirse kullanılır. Gerçek yüz benzerliği yapılmaz.
 import os, io, json, struct
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -26,6 +27,7 @@ SCALE = 55.0  # model birimi → cm (boy ≈ 173 cm)
 KAYNAK_SATIRI = ('3B oyuncu modeli: "neymar 3d free football model #free + animation" – Ltti....................Ttg '
                  '(Sketchfab), CC BY 4.0, dokular ve formalar Touchline Vault tarafından değiştirildi.')
 
+MANKEN_GRI = (168, 170, 172)
 TEN = {"acik": (232, 196, 170), "bugday": (205, 160, 120), "esmer": (160, 112, 78), "koyu": (98, 64, 44)}
 SAC_RENK = {"siyah": (24, 20, 18), "kahve": (70, 46, 30), "sari": (196, 160, 96), "kizil": (140, 64, 30), "gri": (150, 148, 144)}
 
@@ -396,7 +398,11 @@ class Kisi:
         # numara rengi: desenli formada beyaz (koyu kontur), düz formada ikinci renk
         self.num = np.array((245, 245, 240.)) if desen != "plain" else self.c2
         self.num_kontur = np.array((15, 15, 20.)) if desen != "plain" else None
-        self.ten = np.array(TEN.get(k.get("ten", "bugday"), TEN["bugday"]), float)
+        # görünüm: "manken" (varsayılan, VAR grafiklerindeki gibi gri, kel, kimliksiz yüz) | "kisi" (ten/saç/sakal/göz)
+        self.manken = k.get("gorunum", "manken") == "manken"
+        if self.manken:
+            k = self.k = dict(k, sac="kel", sakal="yok", maske=k.get("maske", False))
+        self.ten = np.array(MANKEN_GRI if self.manken else TEN.get(k.get("ten", "bugday"), TEN["bugday"]), float)
         self.sac = np.array(SAC_RENK.get(k.get("sac_renk", "siyah")), float)
         self.seed = sum(ord(c) for c in json.dumps({a: str(b) for a, b in k.items()}, sort_keys=True)) % 997
 
@@ -421,6 +427,7 @@ class Kisi:
             col = np.tile(np.array(self.k.get("krampon", (26, 26, 30)), float), (n, 1))
             col[y < 1.2] = (200, 200, 200) if self.rol != "hakem" else (30, 30, 30); return col
         if mi == 4: return self._kafa(P, uv)
+        if self.manken: return np.tile(self.ten, (n, 1))
         T = A['eye_tex'].astype(float); th, tw = T.shape[:2]
         return T[np.clip((np.mod(uv[:, 1], 1) * th).astype(int), 0, th - 1), np.clip((np.mod(uv[:, 0], 1) * tw).astype(int), 0, tw - 1)]
 
@@ -520,7 +527,7 @@ class Kisi:
         col *= (1 + 0.025 * _hash3(P, 0.5, self.seed))[:, None]
         l = L["lips"]
         lips = _sm(l[0], l[1], y) * (1 - _sm(l[2], l[3], y)) * (1 - _sm(l[4], l[5], ax)) * _sm(l[6], l[7], rel[:, 2])
-        col *= (1 - lips[:, None] * np.array([0.06, 0.2, 0.22]))
+        if not self.manken: col *= (1 - lips[:, None] * np.array([0.06, 0.2, 0.22]))
         e = L["ear"]; ear = _sm(e[0], e[1], ax) * (1 - _sm(e[2], e[3], y))
         dens = self.sac_yogunluk(P)
         if dens.any():
@@ -528,7 +535,7 @@ class Kisi:
             root = 0.75 + 0.25 * _sm(0.0, 1.0, dens)
             hcol = self.sac[None] * (root * (1 + 0.16 * streak))[:, None]
             col = col * (1 - dens[:, None]) + hcol * dens[:, None]
-        if L.get("eyes"):   # gözleri geometri üzerine boya (ayrı göz küresi olmayan gövde)
+        if L.get("eyes") and not self.manken:   # gözleri geometri üzerine boya (ayrı göz küresi olmayan gövde)
             g = L["eyes"]
             for sx in (1, -1):
                 dx = (P[:, 0] - sx * g["c"][0]); dy = (y - g["c"][1]); r = np.sqrt(dx ** 2 + dy ** 2)
@@ -583,7 +590,7 @@ def _kumas_kalinlik(P, nm, kol):
     return kal
 
 # ======================= çizim =======================
-def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.09):
+def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.09, kontur=True):
     """kisiler: [dict(Vs=oyuncu_mesh(...), kisi=Kisi({...}))]. Döner: RGB PIL."""
     from manken import Camera, _raster, vertex_normals
     A = asset()
@@ -639,6 +646,19 @@ def render(kisiler, cam, pitch_fn=None, planes=(), ss=2, plane_h=195, plane_a=0.
     spec = np.clip((nrm * hv).sum(1), 0, 1) ** 30 * 0.12
     rim = (1 - np.clip((nrm * view).sum(1), 0, 1)) ** 3 * 0.18
     img[hit] = np.clip(base / 255 * dif[:, None] + spec[:, None] + rim[:, None] * np.array([0.8, 0.9, 1.0]), 0, 1) * 255
+    if kontur:   # oyuncu siluetinin çevresine ince koyu çizgi (yayın grafiği görünümü)
+        from scipy import ndimage
+        pid = np.full(fid.shape, -1)
+        owner = np.array([pi for pi, p in enumerate(kisiler) for _ in range(len(A['meshes']))])
+        pid[hit] = owner[mm]
+        edge = np.zeros(fid.shape, bool)
+        r = max(2, int(1.6 * ss))
+        grown = ndimage.grey_dilation(np.where(hit, zb, 1e18) * -1, size=(2 * r + 1, 2 * r + 1)) * -1
+        edge |= (~hit) & (grown < 1e17)
+        # oyuncular üst üste gelirse arkadakinin kenarı
+        zn = ndimage.grey_erosion(np.where(hit, zb, 1e18), size=(2 * r + 1, 2 * r + 1))
+        edge |= hit & (zb - zn > 40)
+        img[edge] = img[edge] * 0.15 + np.array([8, 10, 9.]) * 0.85
     for (px, col) in planes:
         t = (px - C.eye[0]) / np.where(np.abs(D[..., 0]) > 1e-9, D[..., 0], 1e-9)
         Pp = C.eye + D * t[..., None]
