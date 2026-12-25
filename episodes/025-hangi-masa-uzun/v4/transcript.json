@@ -1,0 +1,489 @@
+{
+ "words": [
+  {
+   "text": "Bu",
+   "start_ms": 100,
+   "end_ms": 200
+  },
+  {
+   "text": "iki",
+   "start_ms": 200,
+   "end_ms": 400
+  },
+  {
+   "text": "masadan",
+   "start_ms": 400,
+   "end_ms": 800
+  },
+  {
+   "text": "hangisinin",
+   "start_ms": 800,
+   "end_ms": 1300
+  },
+  {
+   "text": "daha",
+   "start_ms": 1300,
+   "end_ms": 1500
+  },
+  {
+   "text": "uzun",
+   "start_ms": 1500,
+   "end_ms": 1700
+  },
+  {
+   "text": "olduğunu",
+   "start_ms": 1700,
+   "end_ms": 2000
+  },
+  {
+   "text": "bir",
+   "start_ms": 2000,
+   "end_ms": 2100
+  },
+  {
+   "text": "bakışta",
+   "start_ms": 2100,
+   "end_ms": 2500
+  },
+  {
+   "text": "söylersin,",
+   "start_ms": 2500,
+   "end_ms": 3200
+  },
+  {
+   "text": "değil",
+   "start_ms": 3200,
+   "end_ms": 3400
+  },
+  {
+   "text": "mi?",
+   "start_ms": 3400,
+   "end_ms": 3600
+  },
+  {
+   "text": "Kırmızı",
+   "start_ms": 3800,
+   "end_ms": 4200
+  },
+  {
+   "text": "mı,",
+   "start_ms": 4200,
+   "end_ms": 4500
+  },
+  {
+   "text": "mavi",
+   "start_ms": 4700,
+   "end_ms": 5100
+  },
+  {
+   "text": "mi?",
+   "start_ms": 5100,
+   "end_ms": 5300
+  },
+  {
+   "text": "İçinden",
+   "start_ms": 5500,
+   "end_ms": 6000
+  },
+  {
+   "text": "birini",
+   "start_ms": 6000,
+   "end_ms": 6200
+  },
+  {
+   "text": "seç",
+   "start_ms": 6200,
+   "end_ms": 6500
+  },
+  {
+   "text": "ve",
+   "start_ms": 6500,
+   "end_ms": 6600
+  },
+  {
+   "text": "sakın",
+   "start_ms": 6600,
+   "end_ms": 6900
+  },
+  {
+   "text": "değiştirme.",
+   "start_ms": 6900,
+   "end_ms": 7500
+  },
+  {
+   "text": "Şimdi",
+   "start_ms": 8000,
+   "end_ms": 8300
+  },
+  {
+   "text": "kırmızı",
+   "start_ms": 8300,
+   "end_ms": 8600
+  },
+  {
+   "text": "masanın",
+   "start_ms": 8600,
+   "end_ms": 9000
+  },
+  {
+   "text": "üstünü",
+   "start_ms": 9000,
+   "end_ms": 9300
+  },
+  {
+   "text": "kaldırıyorum.",
+   "start_ms": 9300,
+   "end_ms": 10000
+  },
+  {
+   "text": "Hiç",
+   "start_ms": 10100,
+   "end_ms": 10300
+  },
+  {
+   "text": "uzatıp",
+   "start_ms": 10300,
+   "end_ms": 10600
+  },
+  {
+   "text": "kısaltmadan",
+   "start_ms": 10600,
+   "end_ms": 11200
+  },
+  {
+   "text": "çeviriyorum",
+   "start_ms": 11200,
+   "end_ms": 11900
+  },
+  {
+   "text": "ve",
+   "start_ms": 12000,
+   "end_ms": 12100
+  },
+  {
+   "text": "mavi",
+   "start_ms": 12100,
+   "end_ms": 12400
+  },
+  {
+   "text": "masanın",
+   "start_ms": 12400,
+   "end_ms": 12700
+  },
+  {
+   "text": "üstüne",
+   "start_ms": 12700,
+   "end_ms": 13000
+  },
+  {
+   "text": "koyuyorum.",
+   "start_ms": 13000,
+   "end_ms": 13500
+  },
+  {
+   "text": "Tıpatıp",
+   "start_ms": 13900,
+   "end_ms": 14300
+  },
+  {
+   "text": "oturdu.",
+   "start_ms": 14300,
+   "end_ms": 14900
+  },
+  {
+   "text": "Çünkü",
+   "start_ms": 15100,
+   "end_ms": 15300
+  },
+  {
+   "text": "bu",
+   "start_ms": 15300,
+   "end_ms": 15400
+  },
+  {
+   "text": "iki",
+   "start_ms": 15400,
+   "end_ms": 15600
+  },
+  {
+   "text": "yüzeyin",
+   "start_ms": 15600,
+   "end_ms": 16000
+  },
+  {
+   "text": "ekrandaki",
+   "start_ms": 16000,
+   "end_ms": 16500
+  },
+  {
+   "text": "boyu",
+   "start_ms": 16500,
+   "end_ms": 16700
+  },
+  {
+   "text": "da,",
+   "start_ms": 16700,
+   "end_ms": 17000
+  },
+  {
+   "text": "eni",
+   "start_ms": 17100,
+   "end_ms": 17300
+  },
+  {
+   "text": "de,",
+   "start_ms": 17300,
+   "end_ms": 17500
+  },
+  {
+   "text": "şekli",
+   "start_ms": 17600,
+   "end_ms": 17900
+  },
+  {
+   "text": "de",
+   "start_ms": 17900,
+   "end_ms": 18000
+  },
+  {
+   "text": "birbirinin",
+   "start_ms": 18000,
+   "end_ms": 18500
+  },
+  {
+   "text": "aynısı.",
+   "start_ms": 18500,
+   "end_ms": 18900
+  },
+  {
+   "text": "Bu",
+   "start_ms": 19000,
+   "end_ms": 19100
+  },
+  {
+   "text": "yanılsamayı",
+   "start_ms": 19100,
+   "end_ms": 19700
+  },
+  {
+   "text": "psikolog",
+   "start_ms": 19700,
+   "end_ms": 20100
+  },
+  {
+   "text": "Roger",
+   "start_ms": 20100,
+   "end_ms": 20400
+  },
+  {
+   "text": "Shepard",
+   "start_ms": 20400,
+   "end_ms": 20700
+  },
+  {
+   "text": "1990'da",
+   "start_ms": 20700,
+   "end_ms": 21700
+  },
+  {
+   "text": "yayımladı.",
+   "start_ms": 21700,
+   "end_ms": 22200
+  },
+  {
+   "text": "Beynin",
+   "start_ms": 22500,
+   "end_ms": 22800
+  },
+  {
+   "text": "düz",
+   "start_ms": 22800,
+   "end_ms": 23000
+  },
+  {
+   "text": "ekranda",
+   "start_ms": 23000,
+   "end_ms": 23400
+  },
+  {
+   "text": "bile",
+   "start_ms": 23400,
+   "end_ms": 23600
+  },
+  {
+   "text": "derinlik",
+   "start_ms": 23600,
+   "end_ms": 24000
+  },
+  {
+   "text": "görüyor",
+   "start_ms": 24000,
+   "end_ms": 24400
+  },
+  {
+   "text": "ve",
+   "start_ms": 24400,
+   "end_ms": 24500
+  },
+  {
+   "text": "uzağa",
+   "start_ms": 24500,
+   "end_ms": 24800
+  },
+  {
+   "text": "giden",
+   "start_ms": 24800,
+   "end_ms": 25000
+  },
+  {
+   "text": "kenarı",
+   "start_ms": 25000,
+   "end_ms": 25300
+  },
+  {
+   "text": "olduğundan",
+   "start_ms": 25300,
+   "end_ms": 25800
+  },
+  {
+   "text": "uzun",
+   "start_ms": 25800,
+   "end_ms": 26000
+  },
+  {
+   "text": "sanıyor.",
+   "start_ms": 26000,
+   "end_ms": 26400
+  },
+  {
+   "text": "Üstelik",
+   "start_ms": 26700,
+   "end_ms": 27100
+  },
+  {
+   "text": "Shepard'a",
+   "start_ms": 27100,
+   "end_ms": 27400
+  },
+  {
+   "text": "göre",
+   "start_ms": 27400,
+   "end_ms": 27600
+  },
+  {
+   "text": "sırrı",
+   "start_ms": 27600,
+   "end_ms": 28000
+  },
+  {
+   "text": "bilmek",
+   "start_ms": 28000,
+   "end_ms": 28300
+  },
+  {
+   "text": "bile",
+   "start_ms": 28300,
+   "end_ms": 28600
+  },
+  {
+   "text": "neredeyse",
+   "start_ms": 28600,
+   "end_ms": 29100
+  },
+  {
+   "text": "işe",
+   "start_ms": 29100,
+   "end_ms": 29300
+  },
+  {
+   "text": "yaramıyor.",
+   "start_ms": 29300,
+   "end_ms": 29800
+  },
+  {
+   "text": "O",
+   "start_ms": 29900,
+   "end_ms": 30000
+  },
+  {
+   "text": "yüzden",
+   "start_ms": 30000,
+   "end_ms": 30300
+  },
+  {
+   "text": "başa",
+   "start_ms": 30300,
+   "end_ms": 30600
+  },
+  {
+   "text": "dön",
+   "start_ms": 30600,
+   "end_ms": 30800
+  },
+  {
+   "text": "ve",
+   "start_ms": 30900,
+   "end_ms": 31000
+  },
+  {
+   "text": "masalara",
+   "start_ms": 31000,
+   "end_ms": 31400
+  },
+  {
+   "text": "bir",
+   "start_ms": 31400,
+   "end_ms": 31600
+  },
+  {
+   "text": "daha",
+   "start_ms": 31600,
+   "end_ms": 31700
+  },
+  {
+   "text": "bak.",
+   "start_ms": 31700,
+   "end_ms": 32000
+  },
+  {
+   "text": "İlk",
+   "start_ms": 32200,
+   "end_ms": 32400
+  },
+  {
+   "text": "seçimin",
+   "start_ms": 32400,
+   "end_ms": 32800
+  },
+  {
+   "text": "kırmızı",
+   "start_ms": 32800,
+   "end_ms": 33200
+  },
+  {
+   "text": "mıydı,",
+   "start_ms": 33200,
+   "end_ms": 33600
+  },
+  {
+   "text": "mavi",
+   "start_ms": 33800,
+   "end_ms": 34100
+  },
+  {
+   "text": "miydi?",
+   "start_ms": 34100,
+   "end_ms": 34500
+  },
+  {
+   "text": "Yorumlara",
+   "start_ms": 34600,
+   "end_ms": 35100
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 35100,
+   "end_ms": 35300
+  }
+ ]
+}
