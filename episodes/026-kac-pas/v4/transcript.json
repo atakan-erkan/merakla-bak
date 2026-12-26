@@ -1,0 +1,384 @@
+{
+ "words": [
+  {
+   "text": "Beyaz",
+   "start_ms": 100,
+   "end_ms": 400
+  },
+  {
+   "text": "tişörtlüler",
+   "start_ms": 400,
+   "end_ms": 1000
+  },
+  {
+   "text": "topu",
+   "start_ms": 1000,
+   "end_ms": 1200
+  },
+  {
+   "text": "birbirine",
+   "start_ms": 1200,
+   "end_ms": 1600
+  },
+  {
+   "text": "kaç",
+   "start_ms": 1600,
+   "end_ms": 1800
+  },
+  {
+   "text": "kez",
+   "start_ms": 1800,
+   "end_ms": 2000
+  },
+  {
+   "text": "atacak?",
+   "start_ms": 2000,
+   "end_ms": 2500
+  },
+  {
+   "text": "Sayabilir",
+   "start_ms": 2700,
+   "end_ms": 3100
+  },
+  {
+   "text": "misin?",
+   "start_ms": 3100,
+   "end_ms": 3500
+  },
+  {
+   "text": "Siyahları",
+   "start_ms": 3700,
+   "end_ms": 4200
+  },
+  {
+   "text": "boş",
+   "start_ms": 4200,
+   "end_ms": 4400
+  },
+  {
+   "text": "ver.",
+   "start_ms": 4400,
+   "end_ms": 4700
+  },
+  {
+   "text": "Gözünü",
+   "start_ms": 5000,
+   "end_ms": 5400
+  },
+  {
+   "text": "beyazların",
+   "start_ms": 5400,
+   "end_ms": 5800
+  },
+  {
+   "text": "topundan",
+   "start_ms": 5800,
+   "end_ms": 6200
+  },
+  {
+   "text": "ayırma.",
+   "start_ms": 6200,
+   "end_ms": 6800
+  },
+  {
+   "text": "Başlıyoruz.",
+   "start_ms": 6900,
+   "end_ms": 7500
+  },
+  {
+   "text": "Güzel",
+   "start_ms": 8100,
+   "end_ms": 8400
+  },
+  {
+   "text": "gidiyorsun.",
+   "start_ms": 8400,
+   "end_ms": 9000
+  },
+  {
+   "text": "Sakın",
+   "start_ms": 9100,
+   "end_ms": 9400
+  },
+  {
+   "text": "sayıyı",
+   "start_ms": 9400,
+   "end_ms": 9700
+  },
+  {
+   "text": "karıştırma.",
+   "start_ms": 9700,
+   "end_ms": 10300
+  },
+  {
+   "text": "Cevap",
+   "start_ms": 10900,
+   "end_ms": 11200
+  },
+  {
+   "text": "dokuz",
+   "start_ms": 11200,
+   "end_ms": 11700
+  },
+  {
+   "text": "ama",
+   "start_ms": 11700,
+   "end_ms": 11900
+  },
+  {
+   "text": "asıl",
+   "start_ms": 11900,
+   "end_ms": 12200
+  },
+  {
+   "text": "soru",
+   "start_ms": 12200,
+   "end_ms": 12400
+  },
+  {
+   "text": "şu.",
+   "start_ms": 12400,
+   "end_ms": 12700
+  },
+  {
+   "text": "Aralarından",
+   "start_ms": 12800,
+   "end_ms": 13300
+  },
+  {
+   "text": "geçen",
+   "start_ms": 13300,
+   "end_ms": 13600
+  },
+  {
+   "text": "ayıyı",
+   "start_ms": 13600,
+   "end_ms": 13900
+  },
+  {
+   "text": "gördün",
+   "start_ms": 13900,
+   "end_ms": 14200
+  },
+  {
+   "text": "mü?",
+   "start_ms": 14200,
+   "end_ms": 14400
+  },
+  {
+   "text": "Harvard'da",
+   "start_ms": 15000,
+   "end_ms": 15400
+  },
+  {
+   "text": "iki",
+   "start_ms": 15400,
+   "end_ms": 15700
+  },
+  {
+   "text": "psikolog",
+   "start_ms": 15700,
+   "end_ms": 16100
+  },
+  {
+   "text": "bu",
+   "start_ms": 16100,
+   "end_ms": 16300
+  },
+  {
+   "text": "deneyi",
+   "start_ms": 16300,
+   "end_ms": 16600
+  },
+  {
+   "text": "goril",
+   "start_ms": 16600,
+   "end_ms": 16800
+  },
+  {
+   "text": "kostümüyle",
+   "start_ms": 16800,
+   "end_ms": 17300
+  },
+  {
+   "text": "yaptı",
+   "start_ms": 17300,
+   "end_ms": 17700
+  },
+  {
+   "text": "ve",
+   "start_ms": 17800,
+   "end_ms": 17900
+  },
+  {
+   "text": "izleyenlerin",
+   "start_ms": 17900,
+   "end_ms": 18500
+  },
+  {
+   "text": "yaklaşık",
+   "start_ms": 18500,
+   "end_ms": 18900
+  },
+  {
+   "text": "yarısı",
+   "start_ms": 18900,
+   "end_ms": 19200
+  },
+  {
+   "text": "gorili",
+   "start_ms": 19200,
+   "end_ms": 19600
+  },
+  {
+   "text": "fark",
+   "start_ms": 19600,
+   "end_ms": 19800
+  },
+  {
+   "text": "etmedi.",
+   "start_ms": 19800,
+   "end_ms": 20200
+  },
+  {
+   "text": "Üstelik",
+   "start_ms": 20400,
+   "end_ms": 20800
+  },
+  {
+   "text": "goril",
+   "start_ms": 20800,
+   "end_ms": 21100
+  },
+  {
+   "text": "tam",
+   "start_ms": 21100,
+   "end_ms": 21300
+  },
+  {
+   "text": "ortada",
+   "start_ms": 21300,
+   "end_ms": 21600
+  },
+  {
+   "text": "durup",
+   "start_ms": 21600,
+   "end_ms": 21900
+  },
+  {
+   "text": "göğsüne",
+   "start_ms": 21900,
+   "end_ms": 22200
+  },
+  {
+   "text": "vurmuştu",
+   "start_ms": 22200,
+   "end_ms": 22800
+  },
+  {
+   "text": "ama",
+   "start_ms": 23000,
+   "end_ms": 23200
+  },
+  {
+   "text": "beynin",
+   "start_ms": 23200,
+   "end_ms": 23500
+  },
+  {
+   "text": "saymaya",
+   "start_ms": 23500,
+   "end_ms": 23900
+  },
+  {
+   "text": "odaklanınca",
+   "start_ms": 23900,
+   "end_ms": 24400
+  },
+  {
+   "text": "gerisini",
+   "start_ms": 24400,
+   "end_ms": 24900
+  },
+  {
+   "text": "görmezden",
+   "start_ms": 24900,
+   "end_ms": 25400
+  },
+  {
+   "text": "geliyor.",
+   "start_ms": 25400,
+   "end_ms": 25800
+  },
+  {
+   "text": "Ayıyı",
+   "start_ms": 26100,
+   "end_ms": 26400
+  },
+  {
+   "text": "gördüysen",
+   "start_ms": 26400,
+   "end_ms": 27000
+  },
+  {
+   "text": "son",
+   "start_ms": 27000,
+   "end_ms": 27200
+  },
+  {
+   "text": "bir",
+   "start_ms": 27200,
+   "end_ms": 27300
+  },
+  {
+   "text": "soru.",
+   "start_ms": 27300,
+   "end_ms": 27700
+  },
+  {
+   "text": "Elinde",
+   "start_ms": 27900,
+   "end_ms": 28200
+  },
+  {
+   "text": "ne",
+   "start_ms": 28200,
+   "end_ms": 28300
+  },
+  {
+   "text": "vardı?",
+   "start_ms": 28300,
+   "end_ms": 28700
+  },
+  {
+   "text": "Başa",
+   "start_ms": 28900,
+   "end_ms": 29100
+  },
+  {
+   "text": "dön,",
+   "start_ms": 29100,
+   "end_ms": 29500
+  },
+  {
+   "text": "bak",
+   "start_ms": 29600,
+   "end_ms": 29800
+  },
+  {
+   "text": "ve",
+   "start_ms": 29800,
+   "end_ms": 30000
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 30000,
+   "end_ms": 30400
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 30400,
+   "end_ms": 30800
+  }
+ ]
+}
