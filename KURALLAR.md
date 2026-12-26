@@ -28,6 +28,11 @@ Referans bölüm: `episodes/023-degisim-korlugu/v4/`. Kullanıcı bu videoyu be�
 - Bedenin/beynin şu anda yaptığı bir şeyi fark ettirme, tahmin ve olasılık oyunları.
 Yanılsama ve testler videoda gerçekten çalışmalı: ölçüleri koddan hesapla, önizlemede kontrol et.
 
+**Gizli öğe kuralı (026'dan ders: izleyiciler ayı için "çok belli" yazdı):** gizli öğe izleyiciyi gerçekten şaşırtmalı.
+- Öğe, izleyiciye boş vermesi söylenen grupla aynı renk tonunda olsun; ortada durmasın, oyuncuların arkasından geçsin ve izleyicinin en meşgul olduğu anda görünsün. Yine de başa dönüp bakınca açıkça bulunabilmeli.
+- Göreni de kazan: "görmedin" varsayımıyla konuşma; fark edeni öven kısa bir satır ekle (ör. "Gördüysen tebrikler, gerçek deneyde yaklaşık yarısı kaçırdı."). Oran yalnızca doğrulanmış kaynaktan gelsin.
+- Sondaki tek kelimeyle cevaplanabilen yorum sorusunu koru ("elinde ne vardı?" çok yorum getirdi).
+
 **Senaryo:** 30-36 sn, 80-95 kelime, 6-7 kısa sahne, sahne başına en fazla 2 cümle. "Akıcı anlatım" maddeleri aynen geçerli. Açıklama, başlık ve Instagram metni saklı cevabı vermez.
 
 **Seslendirme:** tek parça.
