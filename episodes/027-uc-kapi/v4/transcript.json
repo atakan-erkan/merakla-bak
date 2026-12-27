@@ -1,0 +1,484 @@
+{
+ "words": [
+  {
+   "text": "Üç",
+   "start_ms": 100,
+   "end_ms": 200
+  },
+  {
+   "text": "kapıdan",
+   "start_ms": 200,
+   "end_ms": 600
+  },
+  {
+   "text": "birinin",
+   "start_ms": 600,
+   "end_ms": 900
+  },
+  {
+   "text": "arkasında",
+   "start_ms": 900,
+   "end_ms": 1300
+  },
+  {
+   "text": "araba",
+   "start_ms": 1300,
+   "end_ms": 1600
+  },
+  {
+   "text": "var.",
+   "start_ms": 1600,
+   "end_ms": 2000
+  },
+  {
+   "text": "Sen",
+   "start_ms": 2200,
+   "end_ms": 2400
+  },
+  {
+   "text": "hangisini",
+   "start_ms": 2400,
+   "end_ms": 2800
+  },
+  {
+   "text": "seçerdin?",
+   "start_ms": 2800,
+   "end_ms": 3300
+  },
+  {
+   "text": "Diyelim",
+   "start_ms": 3900,
+   "end_ms": 4200
+  },
+  {
+   "text": "1",
+   "start_ms": 4200,
+   "end_ms": 4300
+  },
+  {
+   "text": "numarayı",
+   "start_ms": 4300,
+   "end_ms": 4700
+  },
+  {
+   "text": "seçtin.",
+   "start_ms": 4700,
+   "end_ms": 5300
+  },
+  {
+   "text": "Arabanın",
+   "start_ms": 5500,
+   "end_ms": 5900
+  },
+  {
+   "text": "yerini",
+   "start_ms": 5900,
+   "end_ms": 6200
+  },
+  {
+   "text": "bilen",
+   "start_ms": 6200,
+   "end_ms": 6500
+  },
+  {
+   "text": "sunucu",
+   "start_ms": 6500,
+   "end_ms": 6900
+  },
+  {
+   "text": "3",
+   "start_ms": 6900,
+   "end_ms": 7200
+  },
+  {
+   "text": "numarayı",
+   "start_ms": 7200,
+   "end_ms": 7500
+  },
+  {
+   "text": "açtı",
+   "start_ms": 7500,
+   "end_ms": 8000
+  },
+  {
+   "text": "ve",
+   "start_ms": 8100,
+   "end_ms": 8200
+  },
+  {
+   "text": "karşına",
+   "start_ms": 8200,
+   "end_ms": 8600
+  },
+  {
+   "text": "bir",
+   "start_ms": 8600,
+   "end_ms": 8700
+  },
+  {
+   "text": "keçi",
+   "start_ms": 8700,
+   "end_ms": 9000
+  },
+  {
+   "text": "çıktı.",
+   "start_ms": 9000,
+   "end_ms": 9400
+  },
+  {
+   "text": "Şimdi",
+   "start_ms": 10000,
+   "end_ms": 10200
+  },
+  {
+   "text": "1",
+   "start_ms": 10200,
+   "end_ms": 10400
+  },
+  {
+   "text": "numarada",
+   "start_ms": 10400,
+   "end_ms": 10800
+  },
+  {
+   "text": "kalır",
+   "start_ms": 10800,
+   "end_ms": 11100
+  },
+  {
+   "text": "mısın",
+   "start_ms": 11100,
+   "end_ms": 11600
+  },
+  {
+   "text": "yoksa",
+   "start_ms": 11700,
+   "end_ms": 12000
+  },
+  {
+   "text": "2",
+   "start_ms": 12000,
+   "end_ms": 12200
+  },
+  {
+   "text": "numaraya",
+   "start_ms": 12200,
+   "end_ms": 12500
+  },
+  {
+   "text": "geçer",
+   "start_ms": 12500,
+   "end_ms": 12800
+  },
+  {
+   "text": "misin?",
+   "start_ms": 12800,
+   "end_ms": 13100
+  },
+  {
+   "text": "Çoğu",
+   "start_ms": 13800,
+   "end_ms": 14000
+  },
+  {
+   "text": "insan",
+   "start_ms": 14000,
+   "end_ms": 14400
+  },
+  {
+   "text": "fark",
+   "start_ms": 14400,
+   "end_ms": 14600
+  },
+  {
+   "text": "etmez",
+   "start_ms": 14600,
+   "end_ms": 15000
+  },
+  {
+   "text": "deyip",
+   "start_ms": 15000,
+   "end_ms": 15200
+  },
+  {
+   "text": "yerinde",
+   "start_ms": 15200,
+   "end_ms": 15500
+  },
+  {
+   "text": "kalıyor.",
+   "start_ms": 15500,
+   "end_ms": 16000
+  },
+  {
+   "text": "Oysa",
+   "start_ms": 16200,
+   "end_ms": 16500
+  },
+  {
+   "text": "kapı",
+   "start_ms": 16500,
+   "end_ms": 16700
+  },
+  {
+   "text": "değiştirmek",
+   "start_ms": 16700,
+   "end_ms": 17300
+  },
+  {
+   "text": "kazanma",
+   "start_ms": 17300,
+   "end_ms": 17700
+  },
+  {
+   "text": "şansını",
+   "start_ms": 17700,
+   "end_ms": 18200
+  },
+  {
+   "text": "2",
+   "start_ms": 18200,
+   "end_ms": 18400
+  },
+  {
+   "text": "katına",
+   "start_ms": 18400,
+   "end_ms": 18700
+  },
+  {
+   "text": "çıkarıyor.",
+   "start_ms": 18700,
+   "end_ms": 19100
+  },
+  {
+   "text": "Çünkü",
+   "start_ms": 19400,
+   "end_ms": 19600
+  },
+  {
+   "text": "ilk",
+   "start_ms": 19600,
+   "end_ms": 19800
+  },
+  {
+   "text": "seçimin",
+   "start_ms": 19800,
+   "end_ms": 20200
+  },
+  {
+   "text": "3",
+   "start_ms": 20200,
+   "end_ms": 20400
+  },
+  {
+   "text": "seferin",
+   "start_ms": 20400,
+   "end_ms": 20700
+  },
+  {
+   "text": "ikisinde",
+   "start_ms": 20700,
+   "end_ms": 21100
+  },
+  {
+   "text": "keçidir.",
+   "start_ms": 21100,
+   "end_ms": 21700
+  },
+  {
+   "text": "Sunucu",
+   "start_ms": 21900,
+   "end_ms": 22300
+  },
+  {
+   "text": "öbür",
+   "start_ms": 22300,
+   "end_ms": 22500
+  },
+  {
+   "text": "keçiyi",
+   "start_ms": 22500,
+   "end_ms": 22800
+  },
+  {
+   "text": "eleyince",
+   "start_ms": 22800,
+   "end_ms": 23200
+  },
+  {
+   "text": "de",
+   "start_ms": 23200,
+   "end_ms": 23400
+  },
+  {
+   "text": "geriye",
+   "start_ms": 23600,
+   "end_ms": 23800
+  },
+  {
+   "text": "araba",
+   "start_ms": 23800,
+   "end_ms": 24100
+  },
+  {
+   "text": "kalır.",
+   "start_ms": 24100,
+   "end_ms": 24500
+  },
+  {
+   "text": "Marilyn",
+   "start_ms": 24700,
+   "end_ms": 25000
+  },
+  {
+   "text": "vos",
+   "start_ms": 25000,
+   "end_ms": 25200
+  },
+  {
+   "text": "savant",
+   "start_ms": 25200,
+   "end_ms": 25500
+  },
+  {
+   "text": "bunu",
+   "start_ms": 25500,
+   "end_ms": 25700
+  },
+  {
+   "text": "köşesinde",
+   "start_ms": 25700,
+   "end_ms": 26200
+  },
+  {
+   "text": "anlatınca",
+   "start_ms": 26200,
+   "end_ms": 26700
+  },
+  {
+   "text": "binlerce",
+   "start_ms": 26700,
+   "end_ms": 27200
+  },
+  {
+   "text": "kişi",
+   "start_ms": 27200,
+   "end_ms": 27400
+  },
+  {
+   "text": "ona",
+   "start_ms": 27400,
+   "end_ms": 27600
+  },
+  {
+   "text": "yanıldığını",
+   "start_ms": 27600,
+   "end_ms": 28000
+  },
+  {
+   "text": "yazdı",
+   "start_ms": 28000,
+   "end_ms": 28500
+  },
+  {
+   "text": "ama",
+   "start_ms": 28600,
+   "end_ms": 28800
+  },
+  {
+   "text": "haklıydı.",
+   "start_ms": 28800,
+   "end_ms": 29400
+  },
+  {
+   "text": "Üstelik",
+   "start_ms": 29500,
+   "end_ms": 29900
+  },
+  {
+   "text": "bir",
+   "start_ms": 29900,
+   "end_ms": 30000
+  },
+  {
+   "text": "deneyde",
+   "start_ms": 30000,
+   "end_ms": 30400
+  },
+  {
+   "text": "güvercinler",
+   "start_ms": 30400,
+   "end_ms": 31200
+  },
+  {
+   "text": "kapı",
+   "start_ms": 31300,
+   "end_ms": 31500
+  },
+  {
+   "text": "değiştirmeyi",
+   "start_ms": 31500,
+   "end_ms": 32000
+  },
+  {
+   "text": "insanlardan",
+   "start_ms": 32000,
+   "end_ms": 32600
+  },
+  {
+   "text": "daha",
+   "start_ms": 32600,
+   "end_ms": 32800
+  },
+  {
+   "text": "iyi",
+   "start_ms": 32800,
+   "end_ms": 33000
+  },
+  {
+   "text": "öğrendi.",
+   "start_ms": 33000,
+   "end_ms": 33500
+  },
+  {
+   "text": "Peki",
+   "start_ms": 33800,
+   "end_ms": 34000
+  },
+  {
+   "text": "sen",
+   "start_ms": 34000,
+   "end_ms": 34200
+  },
+  {
+   "text": "kaldın",
+   "start_ms": 34200,
+   "end_ms": 34600
+  },
+  {
+   "text": "mı?",
+   "start_ms": 34600,
+   "end_ms": 34800
+  },
+  {
+   "text": "Değiştirdin",
+   "start_ms": 34900,
+   "end_ms": 35500
+  },
+  {
+   "text": "mi?",
+   "start_ms": 35500,
+   "end_ms": 35700
+  },
+  {
+   "text": "Yorumlara",
+   "start_ms": 35800,
+   "end_ms": 36200
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 36200,
+   "end_ms": 36500
+  }
+ ]
+}
