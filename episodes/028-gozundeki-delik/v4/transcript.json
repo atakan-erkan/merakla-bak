@@ -1,0 +1,449 @@
+{
+ "words": [
+  {
+   "text": "Gözünde",
+   "start_ms": 100,
+   "end_ms": 500
+  },
+  {
+   "text": "bir",
+   "start_ms": 500,
+   "end_ms": 600
+  },
+  {
+   "text": "delik",
+   "start_ms": 600,
+   "end_ms": 900
+  },
+  {
+   "text": "var",
+   "start_ms": 900,
+   "end_ms": 1100
+  },
+  {
+   "text": "ve",
+   "start_ms": 1100,
+   "end_ms": 1200
+  },
+  {
+   "text": "bunu",
+   "start_ms": 1200,
+   "end_ms": 1300
+  },
+  {
+   "text": "hiç",
+   "start_ms": 1300,
+   "end_ms": 1500
+  },
+  {
+   "text": "fark",
+   "start_ms": 1500,
+   "end_ms": 1750
+  },
+  {
+   "text": "etmedin.",
+   "start_ms": 1750,
+   "end_ms": 2200
+  },
+  {
+   "text": "Anlatılana",
+   "start_ms": 2800,
+   "end_ms": 3300
+  },
+  {
+   "text": "göre",
+   "start_ms": 3300,
+   "end_ms": 3500
+  },
+  {
+   "text": "İngiltere",
+   "start_ms": 3500,
+   "end_ms": 4000
+  },
+  {
+   "text": "Kralı",
+   "start_ms": 4000,
+   "end_ms": 4200
+  },
+  {
+   "text": "İkinci",
+   "start_ms": 4200,
+   "end_ms": 4600
+  },
+  {
+   "text": "Charles",
+   "start_ms": 4600,
+   "end_ms": 5000
+  },
+  {
+   "text": "bu",
+   "start_ms": 5000,
+   "end_ms": 5100
+  },
+  {
+   "text": "deliği",
+   "start_ms": 5100,
+   "end_ms": 5400
+  },
+  {
+   "text": "biliyor.",
+   "start_ms": 5400,
+   "end_ms": 5900
+  },
+  {
+   "text": "Tek",
+   "start_ms": 6200,
+   "end_ms": 6400
+  },
+  {
+   "text": "gözünü",
+   "start_ms": 6400,
+   "end_ms": 6700
+  },
+  {
+   "text": "kapatıp",
+   "start_ms": 6700,
+   "end_ms": 7200
+  },
+  {
+   "text": "karşısındakilerin",
+   "start_ms": 7300,
+   "end_ms": 7900
+  },
+  {
+   "text": "kafasını",
+   "start_ms": 7900,
+   "end_ms": 8300
+  },
+  {
+   "text": "yok",
+   "start_ms": 8300,
+   "end_ms": 8500
+  },
+  {
+   "text": "ediyordu.",
+   "start_ms": 8500,
+   "end_ms": 8900
+  },
+  {
+   "text": "Şimdi",
+   "start_ms": 9400,
+   "end_ms": 9700
+  },
+  {
+   "text": "sıra",
+   "start_ms": 9700,
+   "end_ms": 9900
+  },
+  {
+   "text": "sende.",
+   "start_ms": 9900,
+   "end_ms": 10500
+  },
+  {
+   "text": "Sol",
+   "start_ms": 10700,
+   "end_ms": 10900
+  },
+  {
+   "text": "gözünü",
+   "start_ms": 10900,
+   "end_ms": 11200
+  },
+  {
+   "text": "kapat",
+   "start_ms": 11200,
+   "end_ms": 11700
+  },
+  {
+   "text": "ve",
+   "start_ms": 11800,
+   "end_ms": 11900
+  },
+  {
+   "text": "sağ",
+   "start_ms": 11900,
+   "end_ms": 12200
+  },
+  {
+   "text": "gözünle",
+   "start_ms": 12200,
+   "end_ms": 12500
+  },
+  {
+   "text": "soldaki",
+   "start_ms": 12500,
+   "end_ms": 13000
+  },
+  {
+   "text": "artıya",
+   "start_ms": 13000,
+   "end_ms": 13300
+  },
+  {
+   "text": "bak.",
+   "start_ms": 13300,
+   "end_ms": 13600
+  },
+  {
+   "text": "Gözünü",
+   "start_ms": 14100,
+   "end_ms": 14400
+  },
+  {
+   "text": "artıdan",
+   "start_ms": 14400,
+   "end_ms": 14800
+  },
+  {
+   "text": "ayırmadan",
+   "start_ms": 14800,
+   "end_ms": 15300
+  },
+  {
+   "text": "telefonu",
+   "start_ms": 15300,
+   "end_ms": 15700
+  },
+  {
+   "text": "yavaşça",
+   "start_ms": 15700,
+   "end_ms": 16100
+  },
+  {
+   "text": "yüzüne",
+   "start_ms": 16100,
+   "end_ms": 16400
+  },
+  {
+   "text": "yaklaştır.",
+   "start_ms": 16400,
+   "end_ms": 17100
+  },
+  {
+   "text": "Bir",
+   "start_ms": 17400,
+   "end_ms": 17600
+  },
+  {
+   "text": "anda",
+   "start_ms": 17600,
+   "end_ms": 17800
+  },
+  {
+   "text": "adamın",
+   "start_ms": 17800,
+   "end_ms": 18100
+  },
+  {
+   "text": "kafası",
+   "start_ms": 18100,
+   "end_ms": 18400
+  },
+  {
+   "text": "kaybolacak.",
+   "start_ms": 18400,
+   "end_ms": 19200
+  },
+  {
+   "text": "Çünkü",
+   "start_ms": 19400,
+   "end_ms": 19600
+  },
+  {
+   "text": "görme",
+   "start_ms": 19600,
+   "end_ms": 20000
+  },
+  {
+   "text": "sinirinin",
+   "start_ms": 20000,
+   "end_ms": 20400
+  },
+  {
+   "text": "gözden",
+   "start_ms": 20400,
+   "end_ms": 20800
+  },
+  {
+   "text": "çıktığı",
+   "start_ms": 20800,
+   "end_ms": 21100
+  },
+  {
+   "text": "yerde",
+   "start_ms": 21100,
+   "end_ms": 21400
+  },
+  {
+   "text": "ışığı",
+   "start_ms": 21400,
+   "end_ms": 21800
+  },
+  {
+   "text": "algılayan",
+   "start_ms": 21800,
+   "end_ms": 22200
+  },
+  {
+   "text": "hücre",
+   "start_ms": 22200,
+   "end_ms": 22500
+  },
+  {
+   "text": "yok.",
+   "start_ms": 22500,
+   "end_ms": 22800
+  },
+  {
+   "text": "Beynin",
+   "start_ms": 23300,
+   "end_ms": 23600
+  },
+  {
+   "text": "o",
+   "start_ms": 23600,
+   "end_ms": 23700
+  },
+  {
+   "text": "boşluğu",
+   "start_ms": 23700,
+   "end_ms": 24100
+  },
+  {
+   "text": "çevredeki",
+   "start_ms": 24100,
+   "end_ms": 24600
+  },
+  {
+   "text": "renklerle",
+   "start_ms": 24600,
+   "end_ms": 25000
+  },
+  {
+   "text": "boyuyor.",
+   "start_ms": 25000,
+   "end_ms": 25600
+  },
+  {
+   "text": "öbür",
+   "start_ms": 25700,
+   "end_ms": 25900
+  },
+  {
+   "text": "gözün",
+   "start_ms": 25900,
+   "end_ms": 26180
+  },
+  {
+   "text": "de",
+   "start_ms": 26180,
+   "end_ms": 26300
+  },
+  {
+   "text": "eksiği",
+   "start_ms": 26300,
+   "end_ms": 26600
+  },
+  {
+   "text": "tamamlıyor.",
+   "start_ms": 26600,
+   "end_ms": 27200
+  },
+  {
+   "text": "Bir",
+   "start_ms": 27900,
+   "end_ms": 28000
+  },
+  {
+   "text": "de",
+   "start_ms": 28000,
+   "end_ms": 28100
+  },
+  {
+   "text": "tersini",
+   "start_ms": 28100,
+   "end_ms": 28600
+  },
+  {
+   "text": "dene.",
+   "start_ms": 28600,
+   "end_ms": 29000
+  },
+  {
+   "text": "Sağ",
+   "start_ms": 29200,
+   "end_ms": 29400
+  },
+  {
+   "text": "gözünü",
+   "start_ms": 29400,
+   "end_ms": 29700
+  },
+  {
+   "text": "kapatıp",
+   "start_ms": 29700,
+   "end_ms": 30100
+  },
+  {
+   "text": "adamın",
+   "start_ms": 30100,
+   "end_ms": 30400
+  },
+  {
+   "text": "kafasına",
+   "start_ms": 30400,
+   "end_ms": 30800
+  },
+  {
+   "text": "bak.",
+   "start_ms": 30800,
+   "end_ms": 31200
+  },
+  {
+   "text": "Bu",
+   "start_ms": 31300,
+   "end_ms": 31400
+  },
+  {
+   "text": "kez",
+   "start_ms": 31400,
+   "end_ms": 31600
+  },
+  {
+   "text": "artı",
+   "start_ms": 31600,
+   "end_ms": 31900
+  },
+  {
+   "text": "kaybolacak.",
+   "start_ms": 31900,
+   "end_ms": 32500
+  },
+  {
+   "text": "Sende",
+   "start_ms": 33100,
+   "end_ms": 33300
+  },
+  {
+   "text": "hangisi",
+   "start_ms": 33300,
+   "end_ms": 33700
+  },
+  {
+   "text": "kayboldu?",
+   "start_ms": 33700,
+   "end_ms": 34300
+  },
+  {
+   "text": "Yorumlara",
+   "start_ms": 34800,
+   "end_ms": 35200
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 35200,
+   "end_ms": 35500
+  }
+ ]
+}
