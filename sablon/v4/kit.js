@@ -9,6 +9,7 @@ function person(o, q) { // q: pos,yaw,look[yaw,pitch],talk,hL,hR (yerel hedef),w
   const t = q.t || 0, id = q.id || 0, br = Math.sin(t*2.3+id*2)*.008, h = (o.h || 1) * (q.sc || 1), sq = q.sq || 1;
   let bob = br, f = [[-.105,.05,.02],[.105,.05,.02]];
   if (q.walk != null) { bob += Math.abs(Math.sin(q.walk))*.03; f = [0,1].map(i => { const a = q.walk+i*Math.PI; return [i ? .1 : -.1, .05+Math.max(0, Math.cos(a))*.11, Math.sin(a)*.27]; }); }
+  if (q.feet) f = q.feet; // oturma vb. için ayak hedefleri (yerel)
   const M = mul(T(q.pos[0], (q.pos[1] || 0)+(q.up || 0), q.pos[2]), RY(q.yaw || 0), S(h/Math.sqrt(sq), h*sq, h/Math.sqrt(sq)));
   const B = mul(M, T(0, .74+bob, 0), RX(q.lean || 0), RZ(Math.sin(t*1.1+id)*.012), RY(q.twist || 0));
   // bacaklar

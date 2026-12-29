@@ -1,0 +1,449 @@
+{
+ "words": [
+  {
+   "text": "Bahçe",
+   "start_ms": 100,
+   "end_ms": 400
+  },
+  {
+   "text": "sandalyene",
+   "start_ms": 400,
+   "end_ms": 1000
+  },
+  {
+   "text": "balon",
+   "start_ms": 1000,
+   "end_ms": 1300
+  },
+  {
+   "text": "bağlasan",
+   "start_ms": 1300,
+   "end_ms": 1800
+  },
+  {
+   "text": "uçmazdın,",
+   "start_ms": 1800,
+   "end_ms": 2400
+  },
+  {
+   "text": "değil",
+   "start_ms": 2500,
+   "end_ms": 2700
+  },
+  {
+   "text": "mi?",
+   "start_ms": 2700,
+   "end_ms": 2900
+  },
+  {
+   "text": "1982'de",
+   "start_ms": 3300,
+   "end_ms": 4800
+  },
+  {
+   "text": "Los",
+   "start_ms": 4800,
+   "end_ms": 4900
+  },
+  {
+   "text": "Angeles'ta",
+   "start_ms": 4900,
+   "end_ms": 5500
+  },
+  {
+   "text": "Larry",
+   "start_ms": 5500,
+   "end_ms": 5800
+  },
+  {
+   "text": "Walters",
+   "start_ms": 5800,
+   "end_ms": 6200
+  },
+  {
+   "text": "adlı",
+   "start_ms": 6200,
+   "end_ms": 6500
+  },
+  {
+   "text": "bir",
+   "start_ms": 6500,
+   "end_ms": 6600
+  },
+  {
+   "text": "kamyon",
+   "start_ms": 6600,
+   "end_ms": 7000
+  },
+  {
+   "text": "şoförü",
+   "start_ms": 7000,
+   "end_ms": 7500
+  },
+  {
+   "text": "sandalyesine",
+   "start_ms": 7800,
+   "end_ms": 8500
+  },
+  {
+   "text": "42",
+   "start_ms": 8500,
+   "end_ms": 8900
+  },
+  {
+   "text": "dev",
+   "start_ms": 8900,
+   "end_ms": 9100
+  },
+  {
+   "text": "balon",
+   "start_ms": 9100,
+   "end_ms": 9500
+  },
+  {
+   "text": "bağladı.",
+   "start_ms": 9500,
+   "end_ms": 9900
+  },
+  {
+   "text": "Çok",
+   "start_ms": 10400,
+   "end_ms": 10600
+  },
+  {
+   "text": "yükselmeyi",
+   "start_ms": 10600,
+   "end_ms": 11100
+  },
+  {
+   "text": "düşünmüyordu",
+   "start_ms": 11100,
+   "end_ms": 11900
+  },
+  {
+   "text": "ama",
+   "start_ms": 12100,
+   "end_ms": 12300
+  },
+  {
+   "text": "ip",
+   "start_ms": 12300,
+   "end_ms": 12500
+  },
+  {
+   "text": "koptu",
+   "start_ms": 12500,
+   "end_ms": 13100
+  },
+  {
+   "text": "ve",
+   "start_ms": 13200,
+   "end_ms": 13400
+  },
+  {
+   "text": "sandalye",
+   "start_ms": 13400,
+   "end_ms": 13900
+  },
+  {
+   "text": "bir",
+   "start_ms": 13900,
+   "end_ms": 14100
+  },
+  {
+   "text": "anda",
+   "start_ms": 14100,
+   "end_ms": 14300
+  },
+  {
+   "text": "göğe",
+   "start_ms": 14300,
+   "end_ms": 14600
+  },
+  {
+   "text": "fırladı.",
+   "start_ms": 14600,
+   "end_ms": 15100
+  },
+  {
+   "text": "Yaklaşık",
+   "start_ms": 15500,
+   "end_ms": 15900
+  },
+  {
+   "text": "4.900",
+   "start_ms": 15900,
+   "end_ms": 16800
+  },
+  {
+   "text": "metreye",
+   "start_ms": 16800,
+   "end_ms": 17200
+  },
+  {
+   "text": "çıktı",
+   "start_ms": 17200,
+   "end_ms": 17600
+  },
+  {
+   "text": "ve",
+   "start_ms": 17900,
+   "end_ms": 18000
+  },
+  {
+   "text": "yolcu",
+   "start_ms": 18000,
+   "end_ms": 18400
+  },
+  {
+   "text": "uçağı",
+   "start_ms": 18400,
+   "end_ms": 18700
+  },
+  {
+   "text": "pilotları",
+   "start_ms": 18700,
+   "end_ms": 19300
+  },
+  {
+   "text": "gökyüzünde",
+   "start_ms": 19500,
+   "end_ms": 20100
+  },
+  {
+   "text": "sandalyede",
+   "start_ms": 20100,
+   "end_ms": 20600
+  },
+  {
+   "text": "oturan",
+   "start_ms": 20600,
+   "end_ms": 21000
+  },
+  {
+   "text": "bir",
+   "start_ms": 21000,
+   "end_ms": 21100
+  },
+  {
+   "text": "adam",
+   "start_ms": 21100,
+   "end_ms": 21400
+  },
+  {
+   "text": "gördü.",
+   "start_ms": 21400,
+   "end_ms": 21800
+  },
+  {
+   "text": "İnmek",
+   "start_ms": 21900,
+   "end_ms": 22200
+  },
+  {
+   "text": "için",
+   "start_ms": 22200,
+   "end_ms": 22400
+  },
+  {
+   "text": "birkaç",
+   "start_ms": 22400,
+   "end_ms": 22800
+  },
+  {
+   "text": "balonu",
+   "start_ms": 22800,
+   "end_ms": 23100
+  },
+  {
+   "text": "patlattı,",
+   "start_ms": 23100,
+   "end_ms": 23800
+  },
+  {
+   "text": "sonunda",
+   "start_ms": 24000,
+   "end_ms": 24400
+  },
+  {
+   "text": "elektrik",
+   "start_ms": 24400,
+   "end_ms": 24800
+  },
+  {
+   "text": "tellerine",
+   "start_ms": 24800,
+   "end_ms": 25200
+  },
+  {
+   "text": "takıldı",
+   "start_ms": 25200,
+   "end_ms": 25800
+  },
+  {
+   "text": "ve",
+   "start_ms": 25900,
+   "end_ms": 26000
+  },
+  {
+   "text": "sapasağlam",
+   "start_ms": 26000,
+   "end_ms": 26600
+  },
+  {
+   "text": "kurtuldu.",
+   "start_ms": 26600,
+   "end_ms": 27100
+  },
+  {
+   "text": "Peki",
+   "start_ms": 28000,
+   "end_ms": 28200
+  },
+  {
+   "text": "sen",
+   "start_ms": 28200,
+   "end_ms": 28400
+  },
+  {
+   "text": "parti",
+   "start_ms": 28400,
+   "end_ms": 28700
+  },
+  {
+   "text": "balonuyla",
+   "start_ms": 28700,
+   "end_ms": 29100
+  },
+  {
+   "text": "uçmak",
+   "start_ms": 29100,
+   "end_ms": 29400
+  },
+  {
+   "text": "istesen?",
+   "start_ms": 29400,
+   "end_ms": 29800
+  },
+  {
+   "text": "60",
+   "start_ms": 30800,
+   "end_ms": 31100
+  },
+  {
+   "text": "kiloysan",
+   "start_ms": 31100,
+   "end_ms": 31600
+  },
+  {
+   "text": "4.000'den",
+   "start_ms": 31600,
+   "end_ms": 32200
+  },
+  {
+   "text": "fazla",
+   "start_ms": 32200,
+   "end_ms": 32500
+  },
+  {
+   "text": "balon",
+   "start_ms": 32500,
+   "end_ms": 32800
+  },
+  {
+   "text": "gerekirdi.",
+   "start_ms": 32800,
+   "end_ms": 33400
+  },
+  {
+   "text": "Bu",
+   "start_ms": 34300,
+   "end_ms": 34400
+  },
+  {
+   "text": "arada",
+   "start_ms": 34400,
+   "end_ms": 34800
+  },
+  {
+   "text": "Larry",
+   "start_ms": 35000,
+   "end_ms": 35300
+  },
+  {
+   "text": "havadayken",
+   "start_ms": 35300,
+   "end_ms": 35900
+  },
+  {
+   "text": "elinden",
+   "start_ms": 35900,
+   "end_ms": 36300
+  },
+  {
+   "text": "bir",
+   "start_ms": 36300,
+   "end_ms": 36500
+  },
+  {
+   "text": "şey",
+   "start_ms": 36500,
+   "end_ms": 36700
+  },
+  {
+   "text": "düştü.",
+   "start_ms": 36700,
+   "end_ms": 37100
+  },
+  {
+   "text": "Gördüysen",
+   "start_ms": 37500,
+   "end_ms": 38100
+  },
+  {
+   "text": "tebrikler,",
+   "start_ms": 38100,
+   "end_ms": 38700
+  },
+  {
+   "text": "kaçırdıysan",
+   "start_ms": 38900,
+   "end_ms": 39700
+  },
+  {
+   "text": "başa",
+   "start_ms": 39700,
+   "end_ms": 39900
+  },
+  {
+   "text": "dön",
+   "start_ms": 39900,
+   "end_ms": 40200
+  },
+  {
+   "text": "ve",
+   "start_ms": 40200,
+   "end_ms": 40300
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 40300,
+   "end_ms": 40800
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 40800,
+   "end_ms": 41100
+  },
+  {
+   "text": "Ne",
+   "start_ms": 41100,
+   "end_ms": 41300
+  },
+  {
+   "text": "düştü?",
+   "start_ms": 41300,
+   "end_ms": 41600
+  }
+ ]
+}
