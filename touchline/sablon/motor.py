@@ -33,6 +33,7 @@ TEAMS = {  # forma renkleri: (ana, ikinci)
     "Leverkusen": ((227, 6, 19), (20, 20, 20)), "Kızılyıldız": ((200, 16, 46), (245, 245, 245)),
     "Antalyaspor": ((215, 10, 30), (245, 245, 245)),
     "Real Madrid": ((245, 245, 245), (200, 160, 60)), "Elche": ((245, 245, 245), (0, 120, 60)),
+    "Bursaspor": ((0, 135, 70), (245, 245, 245)), "Kayserispor": ((220, 20, 30), (250, 200, 0)),
 }
 def team(n): return TEAMS.get(n, ((60, 110, 80), (230, 230, 230)))
 
@@ -160,6 +161,7 @@ JDESEN = {  # forma deseni: stripes (dikey çubuk), halves (parçalı), plain (d
     "AEK": "plain", "Türkiye": "plain", "Başakşehir": "plain", "Samsunspor": "plain", "Göztepe": "halves",
     "Rizespor": "stripes", "Konyaspor": "plain", "Kocaelispor": "stripes", "Amedspor": "halves", "Leverkusen": "plain", "Eyüpspor": "plain", "Kasımpaşa": "plain",
     "Kızılyıldız": "stripes", "Antalyaspor": "stripes", "Real Madrid": "sleeves", "Elche": "plain",
+    "Bursaspor": "stripes", "Kayserispor": "halves",
 }
 _JC = {}
 def _jersey_shape(S):
