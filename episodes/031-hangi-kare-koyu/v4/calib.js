@@ -1,0 +1,6 @@
+// 6, 9 ve 12 numaralı karelerin bitmiş piksellerini eşitler (açılış kamerası) → tuned.js
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+(async () => { const dir = __dirname, data = JSON.parse(fs.readFileSync(path.join(dir, 'data.json'))); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.setDefaultTimeout(180000); p.on('pageerror', e => console.log('ERR', e.message));
+  await p.goto('file://' + path.join(dir, 'scene.html')); await p.evaluate(d => setup(d), data);
+  if (process.argv[2] !== 'check') { const tu = {}; for (const n of [6, 9]) tu[n] = [1, 1, 1]; for (let k = 0; k < 7; k++) { const m = await p.evaluate(tu => { Object.assign(TUNE, tu); return measure(2); }, tu); console.log(JSON.stringify(m)); for (const n of [6, 9]) for (let c = 0; c < 3; c++) tu[n][c] = +(tu[n][c] * Math.pow(m[12][c] / m[n][c], 2)).toFixed(4); } fs.writeFileSync(path.join(dir, 'tuned.js'), `const TUNED = ${JSON.stringify(tu)};\n`); console.log(JSON.stringify(tu)); }
+  for (const t of process.argv.slice(3).map(Number)) console.log(t, JSON.stringify(await p.evaluate(t => measure(t), t))); await b.close(); })();
