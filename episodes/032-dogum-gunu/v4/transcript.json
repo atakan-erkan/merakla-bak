@@ -1,0 +1,489 @@
+{
+ "words": [
+  {
+   "text": "Sence",
+   "start_ms": 100,
+   "end_ms": 400
+  },
+  {
+   "text": "bir",
+   "start_ms": 400,
+   "end_ms": 500
+  },
+  {
+   "text": "odaya",
+   "start_ms": 500,
+   "end_ms": 900
+  },
+  {
+   "text": "kaç",
+   "start_ms": 900,
+   "end_ms": 1100
+  },
+  {
+   "text": "kişi",
+   "start_ms": 1100,
+   "end_ms": 1300
+  },
+  {
+   "text": "toplarsan",
+   "start_ms": 1300,
+   "end_ms": 2000
+  },
+  {
+   "text": "ikisinin",
+   "start_ms": 2200,
+   "end_ms": 2700
+  },
+  {
+   "text": "aynı",
+   "start_ms": 2700,
+   "end_ms": 2900
+  },
+  {
+   "text": "gün",
+   "start_ms": 2900,
+   "end_ms": 3100
+  },
+  {
+   "text": "doğmuş",
+   "start_ms": 3100,
+   "end_ms": 3500
+  },
+  {
+   "text": "olma",
+   "start_ms": 3500,
+   "end_ms": 3700
+  },
+  {
+   "text": "ihtimali",
+   "start_ms": 3700,
+   "end_ms": 4200
+  },
+  {
+   "text": "yarıyı",
+   "start_ms": 4200,
+   "end_ms": 4400
+  },
+  {
+   "text": "geçer?",
+   "start_ms": 4400,
+   "end_ms": 4800
+  },
+  {
+   "text": "Bir",
+   "start_ms": 5700,
+   "end_ms": 5800
+  },
+  {
+   "text": "yılda",
+   "start_ms": 5800,
+   "end_ms": 6100
+  },
+  {
+   "text": "365",
+   "start_ms": 6100,
+   "end_ms": 6900
+  },
+  {
+   "text": "gün",
+   "start_ms": 6900,
+   "end_ms": 7100
+  },
+  {
+   "text": "var",
+   "start_ms": 7100,
+   "end_ms": 7400
+  },
+  {
+   "text": "diye",
+   "start_ms": 7400,
+   "end_ms": 7600
+  },
+  {
+   "text": "belki",
+   "start_ms": 7600,
+   "end_ms": 7900
+  },
+  {
+   "text": "180",
+   "start_ms": 7900,
+   "end_ms": 8400
+  },
+  {
+   "text": "dedin",
+   "start_ms": 8400,
+   "end_ms": 9000
+  },
+  {
+   "text": "ama",
+   "start_ms": 9100,
+   "end_ms": 9300
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 9300,
+   "end_ms": 9800
+  },
+  {
+   "text": "23",
+   "start_ms": 9800,
+   "end_ms": 10200
+  },
+  {
+   "text": "kişi",
+   "start_ms": 10200,
+   "end_ms": 10500
+  },
+  {
+   "text": "yetiyor.",
+   "start_ms": 10500,
+   "end_ms": 11000
+  },
+  {
+   "text": "2014",
+   "start_ms": 11300,
+   "end_ms": 12000
+  },
+  {
+   "text": "Dünya",
+   "start_ms": 12000,
+   "end_ms": 12300
+  },
+  {
+   "text": "Kupası'nda",
+   "start_ms": 12300,
+   "end_ms": 12800
+  },
+  {
+   "text": "32",
+   "start_ms": 12800,
+   "end_ms": 13200
+  },
+  {
+   "text": "takımın",
+   "start_ms": 13200,
+   "end_ms": 13600
+  },
+  {
+   "text": "hepsi",
+   "start_ms": 13600,
+   "end_ms": 13900
+  },
+  {
+   "text": "23",
+   "start_ms": 13900,
+   "end_ms": 14300
+  },
+  {
+   "text": "kişiydi",
+   "start_ms": 14300,
+   "end_ms": 14800
+  },
+  {
+   "text": "ve",
+   "start_ms": 15200,
+   "end_ms": 15300
+  },
+  {
+   "text": "tam",
+   "start_ms": 15300,
+   "end_ms": 15500
+  },
+  {
+   "text": "16'sında",
+   "start_ms": 15500,
+   "end_ms": 16100
+  },
+  {
+   "text": "aynı",
+   "start_ms": 16100,
+   "end_ms": 16400
+  },
+  {
+   "text": "gün",
+   "start_ms": 16400,
+   "end_ms": 16600
+  },
+  {
+   "text": "doğmuş",
+   "start_ms": 16600,
+   "end_ms": 17000
+  },
+  {
+   "text": "iki",
+   "start_ms": 17000,
+   "end_ms": 17200
+  },
+  {
+   "text": "oyuncu",
+   "start_ms": 17200,
+   "end_ms": 17500
+  },
+  {
+   "text": "vardı.",
+   "start_ms": 17500,
+   "end_ms": 17900
+  },
+  {
+   "text": "Şaşırıyorsun",
+   "start_ms": 18400,
+   "end_ms": 19100
+  },
+  {
+   "text": "çünkü",
+   "start_ms": 19400,
+   "end_ms": 19700
+  },
+  {
+   "text": "yalnızca",
+   "start_ms": 19700,
+   "end_ms": 20100
+  },
+  {
+   "text": "kendine",
+   "start_ms": 20100,
+   "end_ms": 20500
+  },
+  {
+   "text": "eş",
+   "start_ms": 20500,
+   "end_ms": 20700
+  },
+  {
+   "text": "arıyorsun.",
+   "start_ms": 20700,
+   "end_ms": 21200
+  },
+  {
+   "text": "Oysa",
+   "start_ms": 21500,
+   "end_ms": 21800
+  },
+  {
+   "text": "odadaki",
+   "start_ms": 21800,
+   "end_ms": 22200
+  },
+  {
+   "text": "herkes",
+   "start_ms": 22200,
+   "end_ms": 22600
+  },
+  {
+   "text": "birbiriyle",
+   "start_ms": 22600,
+   "end_ms": 23100
+  },
+  {
+   "text": "eşleşebilir.",
+   "start_ms": 23100,
+   "end_ms": 23900
+  },
+  {
+   "text": "23",
+   "start_ms": 24100,
+   "end_ms": 24400
+  },
+  {
+   "text": "kişiden",
+   "start_ms": 24400,
+   "end_ms": 24800
+  },
+  {
+   "text": "253",
+   "start_ms": 24800,
+   "end_ms": 25500
+  },
+  {
+   "text": "farklı",
+   "start_ms": 25500,
+   "end_ms": 25800
+  },
+  {
+   "text": "çift",
+   "start_ms": 25800,
+   "end_ms": 26000
+  },
+  {
+   "text": "çıkıyor.",
+   "start_ms": 26000,
+   "end_ms": 26500
+  },
+  {
+   "text": "Yani",
+   "start_ms": 26600,
+   "end_ms": 26800
+  },
+  {
+   "text": "253",
+   "start_ms": 26800,
+   "end_ms": 27500
+  },
+  {
+   "text": "ayrı",
+   "start_ms": 27500,
+   "end_ms": 27700
+  },
+  {
+   "text": "şans.",
+   "start_ms": 27700,
+   "end_ms": 28100
+  },
+  {
+   "text": "Ama",
+   "start_ms": 28600,
+   "end_ms": 28700
+  },
+  {
+   "text": "senin",
+   "start_ms": 28700,
+   "end_ms": 29000
+  },
+  {
+   "text": "doğum",
+   "start_ms": 29000,
+   "end_ms": 29200
+  },
+  {
+   "text": "gününü",
+   "start_ms": 29200,
+   "end_ms": 29500
+  },
+  {
+   "text": "paylaşan",
+   "start_ms": 29500,
+   "end_ms": 30000
+  },
+  {
+   "text": "birini",
+   "start_ms": 30000,
+   "end_ms": 30200
+  },
+  {
+   "text": "arıyorsan",
+   "start_ms": 30200,
+   "end_ms": 30800
+  },
+  {
+   "text": "23",
+   "start_ms": 31000,
+   "end_ms": 31400
+  },
+  {
+   "text": "kişi",
+   "start_ms": 31400,
+   "end_ms": 31600
+  },
+  {
+   "text": "yetmez.",
+   "start_ms": 31600,
+   "end_ms": 32200
+  },
+  {
+   "text": "Bu",
+   "start_ms": 32300,
+   "end_ms": 32400
+  },
+  {
+   "text": "sefer",
+   "start_ms": 32400,
+   "end_ms": 32700
+  },
+  {
+   "text": "253",
+   "start_ms": 32700,
+   "end_ms": 33300
+  },
+  {
+   "text": "kişi",
+   "start_ms": 33300,
+   "end_ms": 33500
+  },
+  {
+   "text": "lazım.",
+   "start_ms": 33500,
+   "end_ms": 33900
+  },
+  {
+   "text": "Şimdi",
+   "start_ms": 34400,
+   "end_ms": 34600
+  },
+  {
+   "text": "başa",
+   "start_ms": 34600,
+   "end_ms": 34900
+  },
+  {
+   "text": "dön.",
+   "start_ms": 34900,
+   "end_ms": 35200
+  },
+  {
+   "text": "Bu",
+   "start_ms": 35400,
+   "end_ms": 35500
+  },
+  {
+   "text": "partideki",
+   "start_ms": 35500,
+   "end_ms": 36000
+  },
+  {
+   "text": "23",
+   "start_ms": 36000,
+   "end_ms": 36400
+  },
+  {
+   "text": "kişiden",
+   "start_ms": 36400,
+   "end_ms": 36700
+  },
+  {
+   "text": "ikisi",
+   "start_ms": 36700,
+   "end_ms": 37100
+  },
+  {
+   "text": "aynı",
+   "start_ms": 37100,
+   "end_ms": 37400
+  },
+  {
+   "text": "gün",
+   "start_ms": 37400,
+   "end_ms": 37500
+  },
+  {
+   "text": "doğdu.",
+   "start_ms": 37500,
+   "end_ms": 38000
+  },
+  {
+   "text": "Hangi",
+   "start_ms": 38200,
+   "end_ms": 38500
+  },
+  {
+   "text": "gün",
+   "start_ms": 38500,
+   "end_ms": 38600
+  },
+  {
+   "text": "olduğunu",
+   "start_ms": 38600,
+   "end_ms": 39000
+  },
+  {
+   "text": "yorumlara",
+   "start_ms": 39000,
+   "end_ms": 39400
+  },
+  {
+   "text": "yaz.",
+   "start_ms": 39400,
+   "end_ms": 39700
+  }
+ ]
+}
